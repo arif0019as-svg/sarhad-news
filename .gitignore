@@ -1,0 +1,12 @@
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp
+.env
+*secret*
+*credential*

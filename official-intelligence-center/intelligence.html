@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Global News Monitoring & Intelligence Center</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1200px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:65px}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Global News Monitoring & Intelligence Center — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Real vs demonstration:</b> RSS feed list below was genuinely verified server-side (see check time); browser live sync may CORS-block and production sync must run server-side. No invented reporters/offices/partnerships/live connections. Unverified ≠ confirmed. Never auto-publish.</div>
+<section class="card"><select id="role"><option>Founder / Editor</option><option>Researcher</option><option>Viewer</option></select><span class="small">Only Founder/Editor confirm/transfer leads.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Connected RSS Feeds (verified list)</h2><div id="feeds">Loading verified feed list…</div><p class="small">Authorized sources only: RSS, official APIs, government/international organization updates, research publications. Attribution, publication date, original link, retrieval time required per lead.</p></section>
+<section class="card"><h2>Trusted Source Directory</h2>
+<input id="srcName" placeholder="Source name"><input id="srcSite" placeholder="Official website"><select id="srcCat"><option>Government</option><option>International organization</option><option>Research institution</option><option>Official company announcement</option><option>Court/public record</option><option>Established news organization</option><option>Verified expert</option></select>
+<input id="srcRegion" placeholder="Country/region"><select id="srcClass"><option>Primary source</option><option>Secondary source</option></select>
+<select id="srcReliability"><option>Not yet assessed</option><option>High — evidence based</option><option>Medium — use with corroboration</option><option>Low — leads only</option></select>
+<input id="srcVerified" type="date"><input id="srcNotes" placeholder="Editorial notes / contact where appropriate" style="width:94%">
+<button onclick="saveSource()">Add source</button><div id="sources"></div>
+<p class="small">Popularity alone never makes a source reliable.</p></section>
+<section class="card"><h2>News Lead / Breaking Monitoring</h2>
+<input id="leadTitle" placeholder="Story title" style="width:94%"><select id="leadCat"></select><input id="leadRegion" placeholder="Country/region">
+<input id="leadSource" placeholder="Original source name"><input id="leadLink" placeholder="Original link" style="width:94%">
+<input id="leadPublished" type="datetime-local"><span class="small">publication date</span>
+<select id="leadStatus"><option>New Lead</option><option>Under Verification</option><option>Partially Confirmed</option><option>Confirmed</option><option>Published</option><option>Rejected</option><option>Monitoring</option></select>
+<select id="leadImportance"><option>Normal</option><option>Important</option><option>Major</option><option>Emergency</option></select>
+<textarea id="leadEvidence" placeholder="Supporting evidence, uncertainty, conflicting accounts"></textarea>
+<h3>Verification Checklist</h3><div id="checklist"></div>
+<button onclick="saveLead()">Collect lead</button><div id="leads"></div></section>
+<section class="card"><h2>Global Event Directory</h2><input id="eventSearch" placeholder="Filter country/region/category/topic/status" oninput="render()" style="width:65%"><div id="events"></div>
+<p class="small">Geographical overview: region list from genuine leads only. Monitored country ≠ SARHAD correspondent present.</p><div id="geo"></div></section>
+<section class="card"><h2>Alerts & Notifications</h2>
+<select id="alertType"><option>Important breaking lead</option><option>Major government announcement</option><option>Significant economic development</option><option>International emergency</option><option>Scientific discovery</option><option>Developing story</option></select>
+<select id="alertPriority"><option>Normal</option><option>High</option><option>Critical</option></select>
+<input id="alertText" placeholder="Alert text" style="width:55%"><button onclick="addAlert()">Generate alert record</button><div id="alerts"></div>
+<p class="small">In-dashboard records only; real-time alerts only when source + notification integration actually connected.</p></section>
+<section class="card"><h2>AI-Assisted Intelligence</h2><textarea id="aiText" placeholder="Paste source document/report text for local organization"></textarea>
+<button class="ghost" onclick="aiAssist()">Extract claims / names / questions</button><div id="aiOut"></div>
+<p class="small">Local extraction aid only; AI never declares claims true or authorizes publication. Human verification mandatory. Full AI API requires secure server integration.</p></section>
+<section class="card"><h2>Assignment Integration</h2><p class="small">Confirmed leads transfer to Assignment System / Daily Workflow local records preserving source links, evidence, verification notes. Workflow: Discovery → Lead → Verification → Assessment → Assignment → Reporting → Fact-checking → Approval → Publication.</p><div id="transfers"></div></section>
+<section class="card"><h2>History & Audit Logs</h2><div id="history"></div>
+<p class="small">Secure auth, protected notes, secure API credentials, validation, backup/recovery, failure notifications require production backend. No API keys/confidential sources in frontend.</p></section>
+</main>
+<script>
+const CATS=['World News','Politics and Government','International Relations','Business and Economy','Science and Technology','Health and Medicine','Climate and Environment','Security and Conflict','Education','Sports','Culture and Society'];
+const CHECKS=['Original source identified','Publication date/context checked','Primary evidence found','Independent corroboration','Images/video authenticity','Names/locations/statistics verified','Conflicting accounts identified','Remaining uncertainty recorded','Editorial approval obtained'];
+let sources=JSON.parse(localStorage.getItem('sarhad-intel-sources')||'[]');
+let leads=JSON.parse(localStorage.getItem('sarhad-intel-leads')||'[]');
+let alerts=JSON.parse(localStorage.getItem('sarhad-intel-alerts')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-intel-logs')||'[]');
+const $=id=>document.getElementById(id);
+CATS.forEach(c=>$('leadCat').innerHTML+=`<option>${c}</option>`);
+CHECKS.forEach((c,i)=>$('checklist').innerHTML+=`<label class="small"><input type="checkbox" class="check" value="${i}"> ${c}</label><br>`);
+fetch('rss-feeds.json').then(r=>r.json()).then(d=>{$('feeds').innerHTML='<div class="small">Verified check: '+d.checked+'</div>'+d.feeds.map(f=>`<div class="small">${f.status==='OK'?'✅':'⚠️'} <b>${f.name}</b> (${f.category}) — ${f.items} items — ${f.url} — ${f.status}</div>`).join('')}).catch(e=>$('feeds').textContent='Feed list not loaded: '+e);
+function persist(){localStorage.setItem('sarhad-intel-sources',JSON.stringify(sources));localStorage.setItem('sarhad-intel-leads',JSON.stringify(leads));localStorage.setItem('sarhad-intel-alerts',JSON.stringify(alerts));localStorage.setItem('sarhad-intel-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function isEditor(){return $('role').value==='Founder / Editor'}
+function saveSource(){if(!$('srcName').value.trim())return alert('Source name required.');sources.unshift({name:$('srcName').value,site:$('srcSite').value,cat:$('srcCat').value,region:$('srcRegion').value,cls:$('srcClass').value,rel:$('srcReliability').value,verified:$('srcVerified').value,notes:$('srcNotes').value});log('Source added: '+$('srcName').value);persist();render()}
+function saveLead(){
+ const status=$('leadStatus').value,checks=[...document.querySelectorAll('.check:checked')].length;
+ if(!$('leadTitle').value.trim()||!$('leadLink').value.trim())return alert('Title + original link required.');
+ if(['Confirmed','Published'].includes(status)&&!isEditor())return alert('Blocked: editor confirmation required.');
+ if(status==='Confirmed'&&checks<CHECKS.length)return alert('Blocked: complete verification checklist before Confirmed. Unverified never labelled confirmed.');
+ leads.unshift({id:Date.now(),title:$('leadTitle').value,cat:$('leadCat').value,region:$('leadRegion').value,source:$('leadSource').value,link:$('leadLink').value,published:$('leadPublished').value,retrieved:new Date().toISOString(),status,importance:$('leadImportance').value,evidence:$('leadEvidence').value,checks});
+ log('Lead '+status+': '+$('leadTitle').value);persist();render();
+}
+function moveLead(id,status){if(['Confirmed','Published'].includes(status)&&!isEditor())return alert('Blocked: editor only.');const l=leads.find(x=>x.id===id);if(status==='Confirmed'&&l.checks<CHECKS.length)return alert('Blocked: checklist incomplete.');l.status=status;log('Lead '+status+': '+l.title);persist();render()}
+function transfer(id){
+ if(!isEditor())return alert('Blocked: editor only.');
+ const l=leads.find(x=>x.id===id);if(l.status!=='Confirmed')return alert('Blocked: only confirmed/approved leads transfer.');
+ let assignments=JSON.parse(localStorage.getItem('sarhad-contrib-assignments')||'[]');
+ assignments.unshift({id:Date.now(),title:l.title,desc:'Transferred from Intelligence Center. Source: '+l.source+' '+l.link+' Evidence: '+l.evidence,contributor:'',region:l.region,editor:'Muhammad Arif (Founder)',deadline:'',deliver:'Verified report',sources:l.link,risk:'Low risk',embargo:'',status:'Assigned'});
+ localStorage.setItem('sarhad-contrib-assignments',JSON.stringify(assignments));
+ log('Transferred to assignment: '+l.title);persist();render();alert('Transferred to Assignment System records with source/evidence preserved.');
+}
+function addAlert(){alerts.unshift({type:$('alertType').value,priority:$('alertPriority').value,text:$('alertText').value,at:new Date().toISOString()});log('Alert '+$('alertPriority').value+': '+$('alertText').value);persist();render()}
+function aiAssist(){
+ const t=$('aiText').value;if(!t.trim())return alert('Paste text first.');
+ const sentences=t.split(/[.!?]+/).filter(x=>x.trim()).slice(0,5);
+ const names=[...new Set(t.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)+\b/g)||[])].slice(0,12);
+ const numbers=t.match(/\d+(?:[.,]\d+)?%?/g)||[];
+ $('aiOut').innerHTML=`<div class="item"><b>Key claims (unverified extraction):</b><br>${sentences.map(s=>'• '+s.trim()).join('<br>')}<br><b>Names/organizations:</b> ${names.join(', ')||'none detected'}<br><b>Numbers:</b> ${numbers.join(', ')||'none'}<br><b>Follow-up:</b> Original source? Primary evidence? Independent corroboration? Conflicting accounts? What remains unknown?</div>`;
+ log('AI-assisted extraction run (human verification required)');
+}
+function render(){
+ const c=s=>leads.filter(l=>l.status===s).length;
+ $('stats').innerHTML=[['International leads',leads.length],['Developing/monitoring',c('Monitoring')+c('Partially Confirmed')],['Breaking alerts',alerts.length],['Awaiting verification',c('New Lead')+c('Under Verification')],['Confirmed',c('Confirmed')],['Published',c('Published')],['Sources',sources.length],['Rejected',c('Rejected')]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('sources').innerHTML=sources.map(s=>`<div class="item"><b>${s.name}</b> — ${s.rel}<br><span class="small">${s.cat} • ${s.region} • ${s.cls} • ${s.site} • Last verification ${s.verified||'—'} • ${s.notes}</span></div>`).join('')||'<p class="small">No sources added yet. RSS sources above are verified feed list.</p>';
+ $('leads').innerHTML=leads.map(l=>`<div class="item"><b>${l.title}</b> — ${l.status} • ${l.importance}<br><span class="small">${l.cat} • ${l.region} • Source ${l.source} • Published ${l.published||'—'} • Retrieved ${l.retrieved} • Checklist ${l.checks}/9</span><br><span class="small">${l.link} • ${l.evidence}</span><br><button class="ghost" onclick="moveLead(${l.id},'Under Verification')">Verify</button><button class="ghost" onclick="moveLead(${l.id},'Monitoring')">Monitor</button><button onclick="moveLead(${l.id},'Confirmed')">Confirm</button><button class="ghost" onclick="moveLead(${l.id},'Rejected')">Reject</button><button onclick="transfer(${l.id})">Transfer to assignment</button></div>`).join('')||'<p class="small">No leads collected yet.</p>';
+ let ev=leads.filter(l=>(l.region+l.cat+l.title+l.status).toLowerCase().includes($('eventSearch').value.toLowerCase()));
+ $('events').innerHTML=ev.map(l=>`<div class="small">${l.region} — ${l.cat} — ${l.title} — ${l.importance} — ${l.status}</div>`).join('')||'<p class="small">No events match.</p>';
+ $('geo').innerHTML=[...new Set(leads.map(l=>l.region).filter(Boolean))].map(r=>`<span class="item" style="display:inline-block">🌍 ${r}</span>`).join('')||'<span class="small">No monitored regions yet.</span>';
+ $('alerts').innerHTML=alerts.map(a=>`<div class="item">${a.priority}: ${a.type} — ${a.text}<br><span class="small">${a.at}</span></div>`).join('')||'<p class="small">No alerts.</p>';
+ $('transfers').innerHTML=logs.filter(h=>h.includes('Transferred')).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No transfers yet.</p>';
+ $('history').innerHTML=logs.slice(0,40).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history yet.</p>';
+}
+render();
+</script></body></html>

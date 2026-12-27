@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Updates — SARHAD NEWS</title><meta name="description" content="SARHAD NEWS live updates for developing events: chronological, time-stamped, source-attributed updates with editorial history.">
+<link rel="icon" href="assets/logo.png"><style>
+:root{--red:#CC0C21;--black:#282A2B;--deep:#17191A;--grey:#5C6063;--line:#e6e6e6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--black);background:#FDFDFD;line-height:1.55}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}:focus-visible{outline:3px solid var(--red)}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}header{border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:16px;align-items:center;padding:16px 0;flex-wrap:wrap}.brand img{width:76px;height:76px;object-fit:contain}
+.brand h1{font-family:Archivo,Arial,sans-serif;margin:0;font-size:40px}.brand p{margin:0;color:var(--grey);font-weight:bold;letter-spacing:2px;font-size:12px}
+nav{background:var(--black);color:#fff;position:sticky;top:0;z-index:5}nav .wrap{display:flex;gap:20px;overflow:auto;padding:12px 20px;white-space:nowrap;max-width:1240px}nav a{font-weight:bold}
+h2{font-family:Archivo,Arial,sans-serif;font-size:36px}h3{font-size:21px}.kicker{color:var(--red);font-weight:bold;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.sample{background:#fff3cd;border:1px solid #e6c65c;padding:10px 14px;border-radius:8px;margin:18px 0}
+.label{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:bold;background:#eee}
+.label.developing{background:var(--red);color:#fff}.label.live{background:var(--red);color:#fff;display:none}
+.timeline{border-left:4px solid var(--red);margin:24px 0;padding-left:22px}
+.update{position:relative;padding:16px 0;border-bottom:1px solid var(--line)}
+.update:before{content:"";position:absolute;left:-32px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff}
+.time{font-family:"IBM Plex Mono",monospace;color:var(--red);font-weight:bold}.meta{color:var(--grey);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid var(--line);border-radius:12px;padding:14px}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+section{padding:26px 0;border-top:3px solid var(--black)}footer{background:var(--deep);color:#ddd;padding:32px 0;margin-top:36px}footer a{color:#fff}
+button.primary{background:var(--red);color:#fff;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+button.light{background:#eee;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer;margin-right:8px}
+.admin{border:1px dashed var(--red);border-radius:12px;padding:16px;margin:22px 0}.admin input,.admin select,.admin textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px}
+.correction{background:#fff8f8;border-left:4px solid var(--red);padding:10px 14px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.brand h1{font-size:32px}h2{font-size:30px}}
+</style></head><body>
+<header><div class="wrap brand"><a href="index.html"><img src="assets/logo.png" alt="SARHAD NEWS logo"></a>
+<div><h1>SARHAD NEWS</h1><p>FACTS FIRST. THE WORLD INFORMED.</p></div></div></header>
+<nav aria-label="Main navigation"><div class="wrap"><a href="index.html">Home</a><a href="world.html">World</a><a href="videos.html">Video News</a><a href="live.html" aria-current="page">Live Updates</a></div></nav>
+<main class="wrap">
+<p class="kicker">Developing Events</p><h2 style="font-size:48px;margin:6px 0">Live Updates</h2>
+<p><span class="label developing">DEVELOPING STORY</span> <span class="label live" id="liveLabel">● LIVE</span> <span class="label" id="liveState">Not currently live — updates are not being published right now</span></p>
+<p class="sample"><b>Editorial safeguards:</b> Only authorized editors can publish live updates. Every update is attributed and time-stamped. Corrections/removals keep an audit trail. Unverified social media posts are never displayed automatically. The LIVE label appears only when an authorized editor switches publishing on.</p>
+
+<article><h2 id="storyTitle">SAMPLE Developing Story Title</h2>
+<p id="storySummary">Sample story summary. Replace with a verified developing event from the CMS. Do not publish unverified claims.</p>
+<p class="meta">By <span id="storyAuthor">Muhammad Arif, Founder</span> • Source attribution on every update below</p>
+<img src="assets/studio.jpg" alt="Supporting media for developing story" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover">
+<p class="meta">Supporting media: SAMPLE image — replace with authorized, credited media.</p></article>
+
+<section aria-labelledby="timeline"><h2 id="timeline">Chronological Updates</h2>
+<div class="timeline" id="timelineList" aria-live="polite"></div></section>
+
+<section aria-labelledby="related"><h2 id="related">Related Articles</h2><div class="grid" id="relatedGrid"></div></section>
+<section aria-labelledby="history"><h2 id="history">Editorial Update History</h2><div id="historyList"></div></section>
+
+<details class="admin"><summary><b>Authorized Editor — publish live update</b></summary>
+<p><small>Connected to SARHAD NEWS CMS storage. In production, this panel requires authorized editor login. Publishing switches the LIVE label on; stopping removes it.</small></p>
+<label>Editor name<input id="eName" value="Muhammad Arif, Founder"></label>
+<label>Update headline<input id="eTitle"></label>
+<label>Update text<textarea id="eText" rows="3"></textarea></label>
+<label>Source attribution<input id="eSource" placeholder="Required — e.g. official statement, named agency, SARHAD NEWS reporting"></label>
+<label>Supporting media URL (optional)<input id="eMedia"></label>
+<button class="primary" onclick="publishUpdate()">Publish Update + Go Live</button>
+<button class="light" onclick="stopLive()">Stop Live Publishing</button>
+</details>
+</main>
+<footer><div class="wrap"><h2 style="color:#fff">SARHAD NEWS</h2><p><a href="index.html">Home</a> • <a href="live.html">Live Updates</a></p>
+<p><small>© <span id="year"></span> SARHAD NEWS. Corrections and audit trail preserved.</small></p></div></footer>
+<script>
+const SAMPLE=[
+{id:2,time:'2026-12-27T09:00:00',title:'SAMPLE Update Two',text:'Sample chronological update. Verified facts only, with source attribution.',source:'SAMPLE Source',editor:'Sample Editor',media:'assets/breaking.png',history:['Published SAMPLE']},
+{id:1,time:'2026-12-27T08:00:00',title:'SAMPLE Update One',text:'Sample first update for a developing story.',source:'SAMPLE Source',editor:'Sample Editor',media:'assets/studio.jpg',history:['Published SAMPLE']}
+];
+let updates=JSON.parse(localStorage.getItem('sarhad-live-updates')||'null')||SAMPLE;
+let liveOn=localStorage.getItem('sarhad-live-on')==='1';
+function save(){localStorage.setItem('sarhad-live-updates',JSON.stringify(updates));localStorage.setItem('sarhad-live-on',liveOn?'1':'0')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(t){return new Date(t).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
+function render(){
+ document.getElementById('liveLabel').style.display=liveOn?'inline-block':'none';
+ document.getElementById('liveState').textContent=liveOn?'Updates are being published by an authorized editor':'Not currently live — updates are not being published right now';
+ const sorted=[...updates].sort((a,b)=>new Date(b.time)-new Date(a.time));
+ document.getElementById('timelineList').innerHTML=sorted.map(u=>`<article class="update" id="update-${u.id}">
+ <p class="time"><time datetime="${u.time}">${fmt(u.time)}</time></p><h3>${esc(u.title)}</h3>
+ ${u.removed?`<p class="correction"><b>Removed:</b> ${esc(u.removed)}</p>`:`<p>${esc(u.text)}</p>`}
+ ${u.correction?`<p class="correction"><b>Correction:</b> ${esc(u.correction)}</p>`:''}
+ ${u.media?`<img src="${esc(u.media)}" alt="Supporting media" style="width:100%;max-width:560px;border-radius:10px;aspect-ratio:16/9;object-fit:cover" loading="lazy">`:''}
+ <p class="meta">Source: ${esc(u.source)} • Editor: ${esc(u.editor)}</p>
+ <button class="light" onclick="correctUpdate(${u.id})">Add Correction</button>
+ <button class="light" onclick="removeUpdate(${u.id})">Remove Inaccurate Info</button></article>`).join('')||'<p>No updates yet.</p>';
+ document.getElementById('relatedGrid').innerHTML=[['World News','world.html'],['Video News','videos.html'],['Investigations','investigations.html']].map(x=>`<article class="card"><img src="assets/studio.jpg" alt="Related article image"><h3><a href="${x[1]}">SAMPLE Related: ${x[0]}</a></h3><p class="meta">Related article placeholder</p></article>`).join('');
+ document.getElementById('historyList').innerHTML=sorted.map(u=>`<p class="meta"><b>${esc(u.title)}</b> — ${esc((u.history||[]).join(' • '))}</p>`).join('');
+}
+function publishUpdate(){
+ const title=document.getElementById('eTitle').value.trim(),text=document.getElementById('eText').value.trim(),source=document.getElementById('eSource').value.trim(),editor=document.getElementById('eName').value.trim();
+ if(!title||!text||!source||!editor){alert('Headline, text, source attribution and editor are all required.');return}
+ updates.unshift({id:Date.now(),time:new Date().toISOString(),title,text,source,editor,media:document.getElementById('eMedia').value.trim(),history:['Published '+new Date().toLocaleString()+' by '+editor]});
+ liveOn=true;save();render();alert('Update published. LIVE label is now on.')}
+function stopLive(){liveOn=false;save();render();alert('Live publishing stopped. LIVE label removed.')}
+function correctUpdate(id){const c=prompt('Correction text (audit trail will keep original history):');if(!c)return;const u=updates.find(x=>x.id===id);u.correction=c;u.history.push('Correction '+new Date().toLocaleString()+': '+c);save();render()}
+function removeUpdate(id){const r=prompt('Reason for removal (shown publicly, audit trail preserved):');if(!r)return;const u=updates.find(x=>x.id===id);u.removed=r;u.history.push('Removed '+new Date().toLocaleString()+': '+r);save();render()}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script></body></html>

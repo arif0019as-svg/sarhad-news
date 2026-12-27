@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Politics and Current Affairs — SARHAD NEWS</title><meta name="description" content="SARHAD NEWS Politics: elections, governments, policy, diplomacy, human rights, security and current affairs.">
+<link rel="icon" href="assets/logo.png"><style>
+:root{--red:#CC0C21;--black:#282A2B;--deep:#17191A;--grey:#5C6063;--line:#e6e6e6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--black);line-height:1.55;background:#FDFDFD}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}:focus-visible{outline:3px solid var(--red)}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}header{border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:16px;align-items:center;padding:16px 0;flex-wrap:wrap}.brand img{width:76px;height:76px;object-fit:contain}
+.brand h1{font-family:Archivo,Arial,sans-serif;margin:0;font-size:40px}.brand p{margin:0;color:var(--grey);font-weight:bold;letter-spacing:2px;font-size:12px}
+nav{background:var(--black);color:#fff;position:sticky;top:0;z-index:5}nav .wrap{display:flex;gap:20px;overflow:auto;padding:12px 20px;white-space:nowrap}nav a{font-weight:bold}
+.breaking{background:var(--red);color:#fff}.breaking .wrap{padding:11px 20px;display:flex;gap:14px}.breaking b{background:#fff;color:var(--red);padding:4px 12px;border-radius:999px}
+h2{font-family:Archivo,Arial,sans-serif;font-size:34px}h3{font-size:21px;line-height:1.25}.kicker{color:var(--red);font-weight:bold;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.sample{background:#fff3cd;border:1px solid #e6c65c;padding:10px 14px;border-radius:8px;margin:18px 0}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding:24px 0}.hero img,.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid var(--line);border-radius:12px;padding:14px}
+.meta{color:var(--grey);font-size:14px}section{padding:26px 0;border-top:3px solid var(--black)}
+.regions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.regions button{background:#eee;border:0;padding:10px 16px;border-radius:999px;font-weight:bold;cursor:pointer}
+.regions button.active{background:var(--red);color:#fff}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.search input,.search select{padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button.primary{background:var(--red);color:#fff;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+footer{background:var(--deep);color:#ddd;padding:32px 0;margin-top:36px}footer a{color:#fff}
+.admin{border:1px dashed var(--red);border-radius:12px;padding:16px;margin:22px 0}.admin input,.admin select,.admin textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px}
+@media(max-width:850px){.hero,.grid{grid-template-columns:1fr}.brand h1{font-size:32px}}
+</style></head><body>
+<header><div class="wrap brand"><a href="index.html"><img src="assets/logo.png" alt="SARHAD NEWS logo"></a>
+<div><h1>SARHAD NEWS</h1><p>FACTS FIRST. THE WORLD INFORMED.</p></div></div></header>
+<nav aria-label="Main navigation"><div class="wrap"><a href="index.html">Home</a><a href="world.html" aria-current="page">World</a><a href="index.html#politics">Politics</a><a href="index.html#business">Business</a><a href="index.html#technology">Technology</a><a href="index.html#sports">Sports</a><a href="index.html#climate">Climate</a><a href="index.html#investigations">Investigations</a><a href="index.html#videos">Videos</a></div></nav>
+<div class="breaking"><div class="wrap"><b>BREAKING</b><span>SAMPLE — Verified politics updates will appear here. No fabricated claims.</span></div></div>
+<main class="wrap">
+<p class="kicker">Politics</p><h2 style="font-size:48px;margin:6px 0">Politics and Current Affairs</h2>
+<p>Politics and current affairs with source attribution on every story. Verified facts, attributed claims and opinion are labelled separately. Right of reply sought for criticism.</p>
+<p class="sample"><b>Development preview:</b> SAMPLE articles only. Only Approved + Published Politics articles from the CMS are displayed.</p>
+
+<nav class="regions" aria-label="Regional news navigation" id="regionNav"></nav>
+<form class="search" role="search" onsubmit="return doSearch(event)">
+<input id="q" type="search" placeholder="Search politics news…" aria-label="Search politics news">
+<select id="regionFilter" aria-label="Filter by topic"></select>
+<input id="countryFilter" placeholder="Country / institution filter" aria-label="Filter by country">
+<button class="primary">Search / Filter</button></form>
+<div id="results" aria-live="polite"></div>
+
+<div class="hero"><article id="featured"></article>
+<aside><p class="kicker">Latest Politics Headlines</p><div id="latest"></div></aside></div>
+
+<div id="regionSections"></div>
+
+<section aria-labelledby="videos"><p class="kicker">Watch</p><h2 id="videos">Politics Video Reports</h2><div class="grid" id="videoGrid"></div></section>
+
+<details class="admin"><summary><b>CMS Admin — Politics article (topic + country)</b></summary>
+<p><small>Connected to existing SARHAD NEWS CMS storage. Only Approved + Published appears.</small></p>
+<label>Headline<input id="aTitle"></label>
+<label>Region<select id="aRegion"></select></label>
+<label>Country<input id="aCountry" placeholder="e.g. United Kingdom"></label>
+<label>Short description<textarea id="aSummary" rows="3"></textarea></label>
+<label>Author<input id="aAuthor" value="Muhammad Arif, Founder"></label>
+<label>Source attribution<input id="aSource" value="SARHAD NEWS"></label>
+<label>Status<select id="aStatus"><option>Draft</option><option>Approved</option><option>Published</option><option>Approved + Published</option></select></label>
+<button class="primary" onclick="addArticle()">Save Politics Article</button></details>
+</main>
+<footer><div class="wrap"><h2 style="color:#fff">SARHAD NEWS</h2><p><a href="index.html">Home</a> • <a href="world.html">World News</a></p>
+<p><small>© <span id="year"></span> SARHAD NEWS. Sample content during development.</small></p></div></footer>
+<script>
+const REGIONS=['Elections','Governments','Policy','Diplomacy','Human Rights','Security','KPK and Pakistan','International Politics'];
+const SAMPLE=REGIONS.map((r,i)=>({id:100+i,cat:'politics',region:r,country:'Sample Country',title:`SAMPLE ${r} Story Placeholder`,summary:`Sample ${r} summary. Facts / attributed claims / opinion labelled separately. Source and right-of-reply required.`,author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:i%2?'assets/breaking.png':'assets/studio.jpg',status:'Approved + Published'}));
+SAMPLE[0].lead=true;
+SAMPLE.push({id:999,cat:'politics',region:'Europe',country:'Sample',title:'DRAFT World — Should Not Appear',summary:'Draft test',author:'Sample',source:'Sample',date:'2026-12-27',img:'assets/studio.jpg',status:'Draft'});
+let cms=JSON.parse(localStorage.getItem('sarhad-cms-articles')||'[]');
+function articles(){return [...cms,...SAMPLE].filter(a=>a.cat==='politics'&&a.status==='Approved + Published')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(a){return `<article class="card"><a href="#article-${a.id}" onclick="openArticle(${a.id});return false"><img src="${a.img||'assets/studio.jpg'}" alt="Featured image for ${esc(a.title)}" loading="lazy"><p class="kicker">${esc(a.region||'World')} • ${esc(a.country||'')}</p><h3>${esc(a.title)}</h3></a><p>${esc(a.summary)}</p><p class="meta">By ${esc(a.author)} • Category: Politics • Source: ${esc(a.source)} • <time datetime="${a.date}">${a.date}</time></p></article>`}
+let activeRegion='';
+function render(){
+ const arts=articles(),lead=arts.find(a=>a.lead)||arts[0];
+ document.getElementById('featured').innerHTML=lead?`<p class="kicker">Featured Politics Story</p><a href="#article-${lead.id}" onclick="openArticle(${lead.id});return false"><img src="${lead.img}" alt="Featured international story image"><h2>${esc(lead.title)}</h2></a><p>${esc(lead.summary)}</p><p class="meta">By ${esc(lead.author)} • ${esc(lead.region)} • Source: ${esc(lead.source)} • ${lead.date}</p>`:'No approved published politics articles.';
+ document.getElementById('latest').innerHTML=arts.slice(0,6).map(a=>`<article style="padding:12px 0;border-bottom:1px solid #e6e6e6"><a href="#article-${a.id}" onclick="openArticle(${a.id});return false"><h3>${esc(a.title)}</h3></a><p class="meta">${esc(a.region||'World')} • ${a.date} • Source: ${esc(a.source)}</p></article>`).join('');
+ document.getElementById('regionSections').innerHTML=REGIONS.map(r=>{
+  const items=arts.filter(a=>a.region===r);const show=items.length?items:arts.slice(0,3);
+  return `<section id="${r.toLowerCase().replace(/[^a-z]+/g,'-')}" aria-labelledby="h-${r}"><p class="kicker">Coverage</p><h2 id="h-${r}">${r} Coverage</h2><div class="grid">${show.slice(0,3).map(card).join('')}</div></section>`}).join('');
+ document.getElementById('videoGrid').innerHTML=arts.slice(0,3).map(a=>`<article class="card"><img src="${a.img}" alt="Video report thumbnail" loading="lazy"><h3>▶ SAMPLE Video: ${esc(a.title)}</h3><p class="meta">${esc(a.region||'World')} • Source: ${esc(a.source)} • ${a.date}</p></article>`).join('');
+}
+function setRegion(r){activeRegion=r;document.querySelectorAll('#regionNav button').forEach(b=>b.classList.toggle('active',b.textContent===r||(r===''&&b.textContent==='All Regions')));doSearch()}
+function doSearch(e){if(e)e.preventDefault();
+ const q=(document.getElementById('q').value||'').toLowerCase(),reg=document.getElementById('regionFilter').value||activeRegion,country=(document.getElementById('countryFilter').value||'').toLowerCase();
+ const hits=articles().filter(a=>(!q||(a.title+a.summary).toLowerCase().includes(q))&&(!reg||a.region===reg)&&(!country||(a.country||'').toLowerCase().includes(country)));
+ document.getElementById('results').innerHTML=(q||reg||country)?`<section><h2>Results (${hits.length})</h2><div class="grid">${hits.map(card).join('')||'<p>No approved published politics articles found.</p>'}</div></section>`:'';
+ return false}
+function openArticle(id){const a=articles().find(x=>x.id===id);if(!a)return;
+ document.getElementById('results').innerHTML=`<article class="card"><p class="kicker">${esc(a.region||'World')} • ${esc(a.country||'')}</p><h2>${esc(a.title)}</h2><img src="${a.img}" style="width:100%;border-radius:12px" alt="Article featured image"><p>${esc(a.summary)}</p><p class="meta">By ${esc(a.author)} • Category: Politics • Source: ${esc(a.source)} • Published ${a.date}</p><button class="primary" onclick="document.getElementById('results').innerHTML=''">Close</button></article>`;window.scrollTo({top:0,behavior:'smooth'})}
+function addArticle(){const a={id:Date.now(),cat:'politics',title:document.getElementById('aTitle').value,region:document.getElementById('aRegion').value,country:document.getElementById('aCountry').value,summary:document.getElementById('aSummary').value,author:document.getElementById('aAuthor').value,source:document.getElementById('aSource').value,date:new Date().toISOString().slice(0,10),img:'assets/studio.jpg',status:document.getElementById('aStatus').value};
+ if(!a.title){alert('Enter headline');return}cms.unshift(a);localStorage.setItem('sarhad-cms-articles',JSON.stringify(cms));render();alert(a.status==='Approved + Published'?'Published in Politics.':'Saved — hidden until Approved + Published.')}
+document.getElementById('regionNav').innerHTML=`<button class="active" onclick="setRegion('')">All Regions</button>`+REGIONS.map(r=>`<button onclick="setRegion('${r}')">${r}</button>`).join('');
+document.getElementById('regionFilter').innerHTML='<option value="">All Regions</option>'+REGIONS.map(r=>`<option>${r}</option>`).join('');
+document.getElementById('aRegion').innerHTML=REGIONS.map(r=>`<option>${r}</option>`).join('');
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script></body></html>

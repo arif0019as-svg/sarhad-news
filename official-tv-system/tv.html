@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Television Production & Broadcasting</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px;cursor:grab}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:90px}.studio{width:100%;border-radius:14px}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:10px 14px;border-radius:10px;margin:4px;text-decoration:none;font-weight:700}
+#prompter{background:#000;color:#fff;height:420px;overflow:hidden;border-radius:14px;padding:30px;position:relative}#prompterText{position:absolute;left:30px;right:30px;top:420px;line-height:1.5;white-space:pre-wrap}
+@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Television News Production & Broadcasting — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Founder-led digital production:</b> programmes are planned/produced here, not claimed broadcast/live until genuine distribution/streaming confirms. No invented TV channel, presenters, studios or partnerships. Genuine records only.</div>
+<section class="card"><select id="role"><option>Founder / Editor</option><option>Producer</option><option>Viewer</option></select><span class="small">Only Founder/Editor approve scripts/broadcast.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Virtual Studio & Broadcast Graphics</h2><img class="studio" src="studio.jpg" alt="Official Orbital Studio v7">
+<p class="small">Official Orbital Studio v7 presenter background/desk/screens. Graphics control links to real official assets:</p>
+<a class="mod" href="../official-opening/SARHAD-NEWS-WORLD-UPDATE-OFFICIAL-OPENING-preview.mp4" target="_blank">Opening v17</a>
+<a class="mod" href="../official-closing/SARHAD-NEWS-WORLD-UPDATE-OFFICIAL-CLOSING-preview.mp4" target="_blank">Closing v2</a>
+<a class="mod" href="../official-ticker/ticker-animated-preview.mp4" target="_blank">Ticker v2</a>
+<a class="mod" href="../official-lower-thirds/lower-thirds-animated-preview.mp4" target="_blank">Lower-Thirds</a>
+<a class="mod" href="../official-breaking/breaking-package-animated-preview.mp4" target="_blank">Breaking Package</a>
+<a class="mod" href="../official-command-center/command.html" target="_blank">Command Center</a>
+<p class="small">Opening/closing titles, presenter ID, breaking banners, location labels, headlines, charts, weather graphics, tickers, programme titles use approved brand set. Virtual studio software integration not claimed.</p></section>
+<section class="card"><h2>Bulletin Management</h2>
+<select id="bType"><option>Morning News</option><option>Afternoon News</option><option>Evening News</option><option>Nightly News</option><option>Special News Bulletin</option><option>Breaking News Special</option><option>Weekly News Review</option></select>
+<input id="bTitle" placeholder="Bulletin title"><input id="bWhen" type="datetime-local">
+<select id="bStatus"><option>Planned</option><option>In production</option><option>Ready to broadcast</option><option>Scheduled</option><option>Published (confirmed)</option><option>Archived</option></select>
+<button onclick="saveBulletin()">Create bulletin</button><div id="bulletins"></div></section>
+<section class="card"><h2>Professional Rundown Builder</h2>
+<select id="segType"><option>Opening sequence</option><option>Headlines</option><option>Main news story</option><option>International report</option><option>Business update</option><option>Technology/science</option><option>Sports</option><option>Weather (verified only)</option><option>Closing sequence</option></select>
+<input id="segTitle" placeholder="Story/segment title"><input id="segPresenter" value="Muhammad Arif (Founder)" placeholder="Presenter">
+<input id="segDuration" type="number" value="60" min="1"><span class="small">seconds</span>
+<input id="segFootage" placeholder="Video footage reference"><input id="segGraphics" placeholder="Graphics reference">
+<select id="segStatus"><option>Story Approved</option><option>Script Written</option><option>Script Approved</option><option>Recording</option><option>Video Editing</option><option>Graphics Integration</option><option>Final Quality Review</option><option>Broadcast Approval</option></select>
+<select id="segApproval"><option>Awaiting editorial approval</option><option>Approved</option><option>Rejected</option></select>
+<textarea id="segScript" placeholder="Segment script"></textarea>
+<button onclick="addSegment()">Add segment</button><div class="small" id="rundownTotal"></div><div id="rundown"></div>
+<p class="small">Drag segments to reorder. Duration auto-calculated.</p></section>
+<section class="card"><h2>Scriptwriting Studio</h2>
+<textarea id="script" placeholder="Presenter introduction / headline summary / full script / narration / voice-over / reporter package / interview questions / closing remarks" oninput="scriptStats()"></textarea>
+<div class="small" id="scriptStats">0 words • ~0 seconds speaking</div>
+<label class="small"><input type="checkbox" id="scriptChecked"> Fact-checked</label>
+<button onclick="approveScript()">Approve script</button><button class="ghost" onclick="sendPrompter()">Send to teleprompter</button>
+<p class="small">AI may draft; editor fact-check/approval mandatory.</p></section>
+<section class="card"><h2>Teleprompter</h2>
+<label class="small">Speed <input id="speed" type="range" min="1" max="10" value="3"></label>
+<label class="small">Text size <input id="textSize" type="range" min="24" max="72" value="42" oninput="prompterStyle()"></label>
+<button onclick="togglePrompter()">▶ Start / Pause (Space)</button><button class="ghost" onclick="resetPrompter()">Reset</button><button class="ghost" onclick="fullscreenPrompter()">Full-screen</button>
+<div id="prompter"><div id="prompterText">SARHAD NEWS\nFacts First. The World Informed.\n\nSend a script to the teleprompter.</div></div></section>
+<section class="card"><h2>Production Files & Quality Control</h2>
+<input id="prodFiles" type="file" multiple accept="video/*,audio/*,image/*"><span class="small">Video/audio/images/captions/supporting materials</span><div id="qc"></div>
+<button onclick="markReady()">Mark broadcast-ready</button><div id="readyOut"></div></section>
+<section class="card"><h2>Broadcast Scheduling & Distribution</h2>
+<input id="schTitle" placeholder="Programme title"><input id="schWhen" type="datetime-local"><input id="schDuration" type="number" placeholder="Duration minutes">
+<input id="schFile" placeholder="Video file reference"><select id="schPlatform"><option>YouTube</option><option>Facebook</option><option>Website Video Portal</option><option>Streaming (not connected)</option></select>
+<select id="schStatus"><option>Scheduled</option><option>Ready</option><option>Published (confirmed)</option><option>Failed</option></select>
+<button onclick="saveSchedule()">Schedule programme</button><div id="schedules"></div>
+<p class="small">LIVE only when genuine streaming connection confirms it — no live status claimed here.</p></section>
+<section class="card"><h2>Video Archive & Analytics</h2><input id="archiveSearch" placeholder="Search archive" oninput="render()" style="width:60%"><div id="archive"></div><div id="analytics"></div>
+<p class="small">Actual recorded production only; no invented reach/ratings/audience.</p></section>
+<section class="card"><h2>Production Tasks & Technical Issues</h2><input id="taskText" placeholder="Task or technical issue" style="width:65%"><select id="taskType"><option>Production task</option><option>Technical issue</option></select><button onclick="addTask()">Add</button><div id="tasks"></div></section>
+<section class="card"><h2>History</h2><div id="history"></div></section>
+</main>
+<script>
+const QC=['Audio clarity','Video resolution','Aspect ratio 16:9 / 9:16','Lighting','Presenter framing','Captions','Graphics accuracy','Spelling/pronunciation','Copyright/licensing','Editorial approval'];
+let bulletins=JSON.parse(localStorage.getItem('sarhad-tv-bulletins')||'[]');
+let segments=JSON.parse(localStorage.getItem('sarhad-tv-segments')||'[]');
+let schedules=JSON.parse(localStorage.getItem('sarhad-tv-schedules')||'[]');
+let tasks=JSON.parse(localStorage.getItem('sarhad-tv-tasks')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-tv-logs')||'[]');
+const $=id=>document.getElementById(id);
+QC.forEach((q,i)=>$('qc').innerHTML+=`<label class="small"><input type="checkbox" class="qc"> ${q}</label><br>`);
+function persist(){localStorage.setItem('sarhad-tv-bulletins',JSON.stringify(bulletins));localStorage.setItem('sarhad-tv-segments',JSON.stringify(segments));localStorage.setItem('sarhad-tv-schedules',JSON.stringify(schedules));localStorage.setItem('sarhad-tv-tasks',JSON.stringify(tasks));localStorage.setItem('sarhad-tv-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function isEditor(){return $('role').value==='Founder / Editor'}
+function saveBulletin(){if(!$('bTitle').value.trim())return alert('Bulletin title required.');bulletins.unshift({id:Date.now(),type:$('bType').value,title:$('bTitle').value,when:$('bWhen').value,status:$('bStatus').value});log('Bulletin '+$('bStatus').value+': '+$('bTitle').value);persist();render()}
+function addSegment(){
+ if($('segApproval').value==='Approved'&&!isEditor())return alert('Blocked: editor approval only.');
+ segments.push({id:Date.now(),type:$('segType').value,title:$('segTitle').value,presenter:$('segPresenter').value,duration:+$('segDuration').value||0,footage:$('segFootage').value,graphics:$('segGraphics').value,status:$('segStatus').value,approval:$('segApproval').value,script:$('segScript').value});
+ log('Rundown segment: '+$('segTitle').value);persist();render();
+}
+function removeSegment(id){segments=segments.filter(s=>s.id!==id);persist();render()}
+function scriptStats(){const w=$('script').value.trim()?$('script').value.trim().split(/\s+/).length:0;$('scriptStats').textContent=w+' words • ~'+Math.round(w/2.5)+' seconds speaking (150 wpm)'}
+function approveScript(){if(!isEditor())return alert('Blocked: editor only.');if(!$('scriptChecked').checked)return alert('Blocked: fact-check required.');log('Script approved');alert('Script approved and recorded.');render()}
+function sendPrompter(){$('prompterText').textContent=$('script').value||'No script.';resetPrompter()}
+let prompterTimer=null,prompterY=420;
+function prompterStyle(){$('prompterText').style.fontSize=$('textSize').value+'px'}
+function togglePrompter(){
+ if(prompterTimer){clearInterval(prompterTimer);prompterTimer=null;return}
+ prompterTimer=setInterval(()=>{prompterY-=$('speed').value;$('prompterText').style.top=prompterY+'px';if(prompterY<-$('prompterText').offsetHeight)togglePrompter()},50);
+}
+function resetPrompter(){prompterY=420;$('prompterText').style.top=prompterY+'px';prompterStyle()}
+function fullscreenPrompter(){$('prompter').requestFullscreen&&$('prompter').requestFullscreen()}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();togglePrompter()}});
+function markReady(){
+ const done=[...document.querySelectorAll('.qc:checked')].length;
+ if(done<QC.length)return alert('Blocked: QC '+done+'/'+QC.length+' — complete all checks before broadcast-ready.');
+ log('Production marked broadcast-ready');$('readyOut').innerHTML='<div class="warn">✅ Broadcast-ready QC complete. Distribution/live still requires genuine platform confirmation.</div>';render();
+}
+function saveSchedule(){schedules.unshift({title:$('schTitle').value,when:$('schWhen').value,duration:$('schDuration').value,file:$('schFile').value,platform:$('schPlatform').value,status:$('schStatus').value});log('Scheduled: '+$('schTitle').value);persist();render()}
+function addTask(){tasks.unshift({type:$('taskType').value,text:$('taskText').value,status:'Open'});log($('taskType').value+': '+$('taskText').value);persist();render()}
+function render(){
+ const today=new Date().toISOString().slice(0,10);
+ $('stats').innerHTML=[['Today bulletins',bulletins.filter(b=>(b.when||'').startsWith(today)).length],['Upcoming programmes',bulletins.length+schedules.length],['Reports in production',segments.filter(s=>!['Broadcast Approval'].includes(s.status)).length],['Scripts awaiting approval',segments.filter(s=>s.approval.includes('Awaiting')).length],['Recorded segments',segments.filter(s=>['Recording','Video Editing','Graphics Integration'].includes(s.status)).length],['Ready to broadcast',segments.filter(s=>s.status==='Broadcast Approval').length],['Scheduled broadcasts',schedules.length],['Production tasks',tasks.filter(t=>t.type==='Production task').length],['Technical issues',tasks.filter(t=>t.type==='Technical issue').length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('bulletins').innerHTML=bulletins.map(b=>`<div class="item"><b>${b.title}</b> — ${b.type} — ${b.status}<br><span class="small">${b.when||''} • Not claimed broadcast until distribution confirms</span></div>`).join('')||'<p class="small">No bulletins planned.</p>';
+ const total=segments.reduce((a,s)=>a+s.duration,0);
+ $('rundownTotal').textContent='Total rundown duration: '+Math.floor(total/60)+'m '+(total%60)+'s • '+segments.length+' segments';
+ $('rundown').innerHTML=segments.map((s,i)=>`<div class="item" draggable="true" ondragstart="dragId=${s.id}" ondragover="event.preventDefault()" ondrop="dropSegment(${s.id})"><b>${i+1}. ${s.type}: ${s.title}</b> — ${s.duration}s — ${s.status} — ${s.approval}<br><span class="small">Presenter ${s.presenter} • Footage ${s.footage} • Graphics ${s.graphics}</span><br><span class="small">${s.script}</span><br><button class="ghost" onclick="removeSegment(${s.id})">Remove</button></div>`).join('')||'<p class="small">No rundown segments.</p>';
+ $('schedules').innerHTML=schedules.map(s=>`<div class="item"><b>${s.title}</b> — ${s.status}<br><span class="small">${s.when} • ${s.duration} min • ${s.platform} • ${s.file}</span></div>`).join('')||'<p class="small">No schedules.</p>';
+ let arch=[...bulletins,...schedules].filter(x=>(x.title+x.type+x.platform).toLowerCase().includes($('archiveSearch').value.toLowerCase()));
+ $('archive').innerHTML=arch.map(x=>`<div class="small">🎬 ${x.title} — ${x.type||x.platform} — ${x.status} — ${x.when||''}</div>`).join('')||'<p class="small">Archive empty.</p>';
+ $('analytics').innerHTML=`<p class="small">Videos/segments produced: ${segments.length} • Bulletins: ${bulletins.length} • Scheduled: ${schedules.length} • Published confirmed: ${schedules.filter(s=>s.status.includes('Published')).length} • Delays/issues: ${tasks.filter(t=>t.type==='Technical issue').length}</p>`;
+ $('tasks').innerHTML=tasks.map(t=>`<div class="small">${t.type}: ${t.text} — ${t.status}</div>`).join('')||'<p class="small">No tasks/issues.</p>';
+ $('history').innerHTML=logs.slice(0,40).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history.</p>';
+}
+let dragId=null;
+function dropSegment(targetId){const from=segments.findIndex(s=>s.id===dragId),to=segments.findIndex(s=>s.id===targetId);const [m]=segments.splice(from,1);segments.splice(to,0,m);log('Rundown reordered');persist();render()}
+prompterStyle();render();
+</script></body></html>

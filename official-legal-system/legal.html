@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Legal, Compliance & Risk Management</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1200px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:65px}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Legal, Compliance & Risk Management — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Founder-operated, no in-house legal department:</b> this is tracking/escalation only, not legal advice. Legal advice must come from qualified professionals in the relevant jurisdiction. Genuine records only — no invented cases/statistics/certifications. Production needs secure backend auth, encrypted storage, backups.</div>
+<section class="card"><select id="role"><option>Founder / Administrator</option><option>Editor</option><option>Contributor</option><option>Public</option></select><span class="small">Restricted legal records: Founder/Editor only.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Pre-Publication Legal Risk Assessment</h2>
+<input id="rTitle" placeholder="Story title" style="width:94%"><select id="rType"></select>
+<select id="rLevel"><option>Low Risk</option><option>Medium Risk</option><option>High Risk</option><option>Critical Risk</option></select>
+<textarea id="rNotes" placeholder="Allegations, evidence, right-of-reply, privacy/copyright/safety notes"></textarea>
+<label class="small"><input type="checkbox" id="rQualified"> Qualified legal review completed (high/critical)</label>
+<select id="rStatus"><option>Story Submitted</option><option>Risk Assessment</option><option>Editorial Review</option><option>Legal Review Required</option><option>Approved</option><option>Rejected</option><option>Published (editor confirmed)</option></select>
+<button onclick="saveRisk()">Save risk assessment</button><div id="risks"></div>
+<p class="small">Workflow: Submitted → Risk Assessment → Editorial Review → Legal Review When Required → Approval/Rejection → Publication. Never auto-approve high-risk.</p></section>
+<section class="card"><h2>Copyright & Licensing</h2>
+<input id="lItem" placeholder="Photo/video/music/agency/stock item"><select id="lType"><option>Photograph</option><option>Video</option><option>News agency</option><option>Music/audio</option><option>Stock media</option><option>Contributor agreement</option><option>Permission document</option></select>
+<input id="lOwner" placeholder="Rights owner"><input id="lAttribution" placeholder="Attribution required"><input id="lExpiry" type="date"><input id="lRestrictions" placeholder="Usage restrictions">
+<select id="lStatus"><option>Licensed</option><option>Missing / unclear — DO NOT USE</option><option>Expired</option><option>Permission requested</option></select>
+<button onclick="saveLicense()">Record licence</button><div id="licenses"></div>
+<p class="small">⚠️ Public internet content is not free to reuse. Missing/unclear licence = do not publish.</p></section>
+<section class="card"><h2>Defamation & Right-of-Reply Records</h2>
+<input id="dAllegation" placeholder="Allegation requiring review" style="width:94%"><textarea id="dEvidence" placeholder="Supporting evidence + source documentation (restricted)"></textarea>
+<input id="dRequest" placeholder="Right-of-reply request sent to / date"><input id="dResponse" placeholder="Response received / unanswered">
+<input id="dDecision" placeholder="Editorial decision + legal review notes" style="width:94%">
+<button onclick="saveDefamation()">Save restricted record</button><div id="defamations"></div></section>
+<section class="card"><h2>Complaints & Legal Notices</h2>
+<select id="cType"><option>Reader complaint</option><option>Correction request</option><option>Copyright complaint</option><option>Privacy complaint</option><option>Formal legal notice</option><option>Removal/clarification request</option></select>
+<input id="cArticle" placeholder="Relevant article/URL"><input id="cReviewer" value="Muhammad Arif (Founder)" placeholder="Assigned reviewer">
+<textarea id="cText" placeholder="Complaint details + supporting documents reference"></textarea>
+<select id="cStatus"><option>Received</option><option>Investigating</option><option>Response sent</option><option>Resolved</option><option>Escalated to qualified professional</option></select>
+<button onclick="saveCase()">Create case</button><div id="cases"></div>
+<p class="small">Do not automatically delete/alter published material because a complaint is received.</p></section>
+<section class="card"><h2>Privacy & Personal Data</h2><p class="small">Collect responsibly, limit access, protect reader/contributor records, handle data requests, secure storage, retention/deletion, incident reporting. Support applicable jurisdiction requirements; do not claim compliance without assessment.</p>
+<input id="pRequest" placeholder="Privacy/data request or incident" style="width:65%"><button onclick="addPrivacy()">Record</button><div id="privacy"></div></section>
+<section class="card"><h2>International Compliance Tracking</h2>
+<input id="jCountry" placeholder="Country/jurisdiction"><input id="jLaws" placeholder="Media/privacy/copyright/election/regulatory notes" style="width:55%"><input id="jAdviser" placeholder="Local legal adviser (if any)"><input id="jReview" type="date">
+<button onclick="saveJurisdiction()">Record jurisdiction</button><div id="jurisdictions"></div>
+<p class="small">Reference/tracking only, not automated legal advice.</p></section>
+<section class="card"><h2>Legal Document Repository</h2>
+<select id="docType"><option>Contributor agreement</option><option>Freelance contract</option><option>Copyright permission</option><option>Privacy policy</option><option>Terms of use</option><option>Advertising agreement</option><option>Editorial policy</option><option>Legal correspondence</option></select>
+<input id="docName" placeholder="Document name"><input id="docVersion" placeholder="Version"><input id="docExpiry" type="date"><input id="docFile" type="file">
+<select id="docAccess"><option>Founder only</option><option>Founder + Editor</option><option>Public policy</option></select>
+<button onclick="saveDoc()">Record document</button><div id="docs"></div></section>
+<section class="card"><h2>Public Policies (DRAFT until qualified review)</h2><div id="policies"></div>
+<p class="small">Clearly marked DRAFT until reviewed/approved by qualified professionals. No invented certifications/approvals/endorsements.</p></section>
+<section class="card"><h2>Security & Audit Trail</h2><p class="small">Secure auth, role access, restricted records, encrypted storage, backups, access history, incident reporting require production backend. Local audit below; confidential legal info never public/contributor-visible.</p><div id="history"></div></section>
+</main>
+<script>
+const RTYPES=['Serious allegations','Defamation/reputation','Elections/politics','Court/legal dispute','Children/vulnerable','Confidential documents','Privacy-sensitive','Graphic/sensitive','Copyright content','Conflict/security'];
+let risks=JSON.parse(localStorage.getItem('sarhad-legal-risks')||'[]');
+let licenses=JSON.parse(localStorage.getItem('sarhad-legal-licenses')||'[]');
+let defamations=JSON.parse(localStorage.getItem('sarhad-legal-defamation')||'[]');
+let cases=JSON.parse(localStorage.getItem('sarhad-legal-cases')||'[]');
+let privacy=JSON.parse(localStorage.getItem('sarhad-legal-privacy')||'[]');
+let jurisdictions=JSON.parse(localStorage.getItem('sarhad-legal-jurisdictions')||'[]');
+let docs=JSON.parse(localStorage.getItem('sarhad-legal-docs')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-legal-logs')||'[]');
+const POLICIES=['Privacy Policy','Terms of Use','Cookie Policy','Copyright and Content Usage Policy','Corrections Policy','Reader Complaints Policy','Editorial Independence Statement'];
+const $=id=>document.getElementById(id);
+RTYPES.forEach(t=>$('rType').innerHTML+=`<option>${t}</option>`);
+function persist(){localStorage.setItem('sarhad-legal-risks',JSON.stringify(risks));localStorage.setItem('sarhad-legal-licenses',JSON.stringify(licenses));localStorage.setItem('sarhad-legal-defamation',JSON.stringify(defamations));localStorage.setItem('sarhad-legal-cases',JSON.stringify(cases));localStorage.setItem('sarhad-legal-privacy',JSON.stringify(privacy));localStorage.setItem('sarhad-legal-jurisdictions',JSON.stringify(jurisdictions));localStorage.setItem('sarhad-legal-docs',JSON.stringify(docs));localStorage.setItem('sarhad-legal-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function isEditor(){return ['Founder / Administrator','Editor'].includes($('role').value)}
+function guard(){if(!isEditor()){alert('Blocked: restricted legal records, Founder/Editor only.');return false}return true}
+function saveRisk(){
+ if(!guard())return;if(!$('rTitle').value.trim())return alert('Story title required.');
+ if(['High Risk','Critical Risk'].includes($('rLevel').value)&&['Approved','Published (editor confirmed)'].includes($('rStatus').value)&&!$('rQualified').checked)return alert('Blocked: high/critical requires qualified legal review, never auto-approve.');
+ risks.unshift({id:Date.now(),title:$('rTitle').value,type:$('rType').value,level:$('rLevel').value,notes:$('rNotes').value,status:$('rStatus').value});
+ log('Risk '+$('rLevel').value+'/'+$('rStatus').value+': '+$('rTitle').value);persist();render();
+}
+function moveRisk(id,status){if(!guard())return;const r=risks.find(x=>x.id===id);if(['Approved','Published (editor confirmed)'].includes(status)&&['High Risk','Critical Risk'].includes(r.level)&&!confirm('Qualified legal review completed?'))return;r.status=status;log('Risk '+status+': '+r.title);persist();render()}
+function saveLicense(){if(!guard())return;licenses.unshift({item:$('lItem').value,type:$('lType').value,owner:$('lOwner').value,attribution:$('lAttribution').value,expiry:$('lExpiry').value,restrictions:$('lRestrictions').value,status:$('lStatus').value});log('Licence '+$('lStatus').value+': '+$('lItem').value);persist();render()}
+function saveDefamation(){if(!guard())return;defamations.unshift({allegation:$('dAllegation').value,evidence:$('dEvidence').value,request:$('dRequest').value,response:$('dResponse').value,decision:$('dDecision').value});log('Defamation record: '+$('dAllegation').value);persist();render()}
+function saveCase(){const ref='SN-LEGAL-'+(1000+cases.length+1);cases.unshift({ref,type:$('cType').value,article:$('cArticle').value,reviewer:$('cReviewer').value,text:$('cText').value,status:$('cStatus').value,date:new Date().toISOString().slice(0,10),history:[]});log('Case '+ref+' '+$('cType').value);persist();render()}
+function moveCase(ref,status){if(!guard())return;const c=cases.find(x=>x.ref===ref);c.history.push(c.status+' → '+status+' '+new Date().toISOString());c.status=status;log('Case '+ref+' '+status);persist();render()}
+function addPrivacy(){privacy.unshift({text:$('pRequest').value,at:new Date().toISOString()});log('Privacy record');persist();render()}
+function saveJurisdiction(){if(!guard())return;jurisdictions.unshift({country:$('jCountry').value,laws:$('jLaws').value,adviser:$('jAdviser').value,review:$('jReview').value});log('Jurisdiction: '+$('jCountry').value);persist();render()}
+function saveDoc(){if(!guard())return;const f=$('docFile').files[0];docs.unshift({type:$('docType').value,name:$('docName').value,version:$('docVersion').value,expiry:$('docExpiry').value,file:f?f.name:'',access:$('docAccess').value,uploaded:new Date().toISOString().slice(0,10)});log('Document: '+$('docName').value);persist();render()}
+function render(){
+ const open=cases.filter(c=>c.status!=='Resolved').length;
+ $('stats').innerHTML=[['Open legal concerns',open],['Pending reviews',risks.filter(r=>r.status.includes('Review')).length],['Copyright issues',licenses.filter(l=>l.status!=='Licensed').length],['Complaints investigating',cases.filter(c=>c.status==='Investigating').length],['Privacy requests',privacy.length],['High-risk awaiting',risks.filter(r=>['High Risk','Critical Risk'].includes(r.level)&&r.status!=='Approved').length],['Resolved cases',cases.filter(c=>c.status==='Resolved').length],['Jurisdictions tracked',jurisdictions.length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('risks').innerHTML=isEditor()?(risks.map(r=>`<div class="item"><b>${r.title}</b> — ${r.level} — ${r.status}<br><span class="small">${r.type}: ${r.notes}</span><br><button class="ghost" onclick="moveRisk(${r.id},'Legal Review Required')">Escalate legal review</button><button onclick="moveRisk(${r.id},'Approved')">Approve</button><button class="ghost" onclick="moveRisk(${r.id},'Rejected')">Reject</button></div>`).join('')||'<p class="small">No risk assessments.</p>'):'<p class="small">Restricted.</p>';
+ $('licenses').innerHTML=licenses.map(l=>`<div class="item">${l.status==='Licensed'?'✅':'⚠️'} <b>${l.item}</b> (${l.type}) — ${l.status}<br><span class="small">Owner ${l.owner} • Attribution ${l.attribution} • Expiry ${l.expiry||'—'} • Restrictions ${l.restrictions}</span></div>`).join('')||'<p class="small">No licences recorded.</p>';
+ $('defamations').innerHTML=isEditor()?(defamations.map(d=>`<div class="item"><b>${d.allegation}</b><br><span class="small">Evidence: ${d.evidence} • Reply request: ${d.request} • Response: ${d.response||'unanswered'} • Decision: ${d.decision}</span></div>`).join('')||'<p class="small">No records.</p>'):'<p class="small">Restricted.</p>';
+ $('cases').innerHTML=cases.map(c=>`<div class="item"><b>${c.ref}</b> ${c.type} — ${c.status}<br><span class="small">${c.date} • ${c.article} • Reviewer ${c.reviewer}</span><br><span class="small">${c.text} History: ${(c.history||[]).join('; ')}</span><br><button class="ghost" onclick="moveCase('${c.ref}','Investigating')">Investigate</button><button class="ghost" onclick="moveCase('${c.ref}','Escalated to qualified professional')">Escalate</button><button onclick="moveCase('${c.ref}','Resolved')">Resolve</button></div>`).join('')||'<p class="small">No cases.</p>';
+ $('privacy').innerHTML=privacy.map(p=>`<div class="small">${p.text} — ${p.at}</div>`).join('')||'<p class="small">No privacy requests.</p>';
+ $('jurisdictions').innerHTML=jurisdictions.map(j=>`<div class="small"><b>${j.country}</b>: ${j.laws} • Adviser: ${j.adviser||'none recorded'} • Last review: ${j.review||'—'}</div>`).join('')||'<p class="small">No jurisdictions tracked.</p>';
+ $('docs').innerHTML=isEditor()?(docs.map(d=>`<div class="small">${d.type}: <b>${d.name}</b> v${d.version} uploaded ${d.uploaded} expiry ${d.expiry||'—'} access ${d.access} file ${d.file}</div>`).join('')||'<p class="small">No documents.</p>'):'<p class="small">Restricted.</p>';
+ $('policies').innerHTML=POLICIES.map(p=>`<div class="small">📄 <b>${p}</b> — DRAFT, qualified professional review required before publishing as final.</div>`).join('');
+ $('history').innerHTML=isEditor()?(logs.slice(0,40).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No audit history.</p>'):'<p class="small">Restricted.</p>';
+}
+$('role').onchange=render;render();
+</script></body></html>

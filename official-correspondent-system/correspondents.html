@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Correspondent & Contributor Management</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1200px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:70px}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">International Correspondent & Contributor Management — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Founder-led today:</b> no contributors, offices, bureaus or partnerships are invented. Dashboard counts only genuine records you enter. Production needs secure backend auth/database/file storage/backup; this local version uses persistent browser storage, role gates and audit logs. Payments are tracking only, no payment processing. External messaging not connected.</div>
+<section class="card"><select id="role"><option>Founder / Administrator</option><option>Editor</option><option>Contributor</option><option>Viewer</option></select><span class="small">Least-privilege: only Founder/Editor approve contributors/submissions; personal info admin-only.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Contributor Application / Profile</h2>
+<input id="name" placeholder="Full name"><input id="contact" placeholder="Professional contact (admin only)"><input id="country" placeholder="Country"><input id="region" placeholder="General working region">
+<input id="languages" placeholder="Languages"><input id="experience" placeholder="Journalism experience"><input id="expertise" placeholder="Areas of expertise">
+<input id="portfolio" placeholder="Portfolio / previous work URL" style="width:94%"><br>
+<select id="type"><option>Freelance journalist</option><option>Regional contributor</option><option>Expert contributor</option><option>Stringer</option><option>International correspondent (future)</option></select>
+<select id="availability"><option>Available</option><option>Limited</option><option>Unavailable</option></select>
+<select id="cstatus"><option>Pending application</option><option>Pending verification</option><option>Active</option><option>Suspended</option><option>Archived</option><option>Rejected</option><option>More information requested</option></select>
+<select id="contract"><option>No agreement</option><option>Agreement sent</option><option>Agreement signed</option></select><br>
+<label class="small"><input type="checkbox" id="ethics"> Ethics/editorial standards acknowledged</label>
+<label class="small"><input type="checkbox" id="ack"> Copyright/confidentiality/privacy/source-protection acknowledged</label>
+<input id="conflict" placeholder="Conflict-of-interest declaration" style="width:94%"><br>
+<button onclick="saveContributor()">Submit / Save contributor</button>
+<div id="contributors"></div></section>
+<section class="card"><h2>International Directory</h2><input id="dSearch" placeholder="Search country/language/expertise/type" oninput="render()"><select id="dStatus" onchange="render()"><option value="">All statuses</option><option>Active</option><option>Pending application</option><option>Pending verification</option></select><div id="directory"></div><p class="small">General regions only, no precise personal locations, no fictional bureaus.</p></section>
+<section class="card"><h2>Assignment Management</h2>
+<input id="aTitle" placeholder="Assignment title" style="width:94%"><textarea id="aDesc" placeholder="Story description + editorial purpose"></textarea>
+<input id="aContributor" placeholder="Assigned contributor"><input id="aRegion" placeholder="Country/region"><input id="aEditor" value="Muhammad Arif (Founder)" placeholder="Assigned editor">
+<input id="aDeadline" type="datetime-local"><input id="aDeliver" placeholder="Required deliverables"><input id="aSources" placeholder="Source requirements">
+<select id="aRisk"><option>Low risk</option><option>Medium risk</option><option>High risk — check-ins required</option><option>STOP — unsafe</option></select>
+<input id="aEmbargo" placeholder="Embargo/confidentiality instructions" style="width:94%">
+<select id="aStatus"><option>Draft</option><option>Assigned</option><option>Accepted</option><option>In Progress</option><option>Submitted</option><option>Under Review</option><option>Approved</option><option>Rejected</option><option>Completed</option></select>
+<button onclick="saveAssignment()">Save assignment</button><div id="assignments"></div></section>
+<section class="card"><h2>Story & Media Submission + Editorial Review</h2>
+<input id="sTitle" placeholder="Submission title" style="width:94%"><textarea id="sBody" placeholder="Article/report/research notes (never expose confidential source identity here)"></textarea>
+<input id="sLinks" placeholder="Source links" style="width:94%"><input id="sMedia" type="file" multiple accept="image/*,video/*,audio/*"><span class="small">Photos/videos/audio + captions/timestamps in notes</span><br>
+<input id="sConsent" placeholder="Consent + licensing information" style="width:94%"><br>
+<label class="small"><input type="checkbox" class="fact"> Fact-check complete</label>
+<label class="small"><input type="checkbox" class="fact"> Sources verified</label>
+<label class="small"><input type="checkbox" class="fact"> Evidence reviewed</label>
+<label class="small"><input type="checkbox" class="fact"> Right-of-reply tracked (serious allegations)</label>
+<label class="small"><input type="checkbox" class="fact"> Copyright/licensing checked</label><br>
+<select id="sStatus"><option>Submitted</option><option>Fact-checking</option><option>Editorial Review</option><option>Approved</option><option>Rejected</option><option>Published (editor confirmed)</option></select>
+<input id="sFeedback" placeholder="Editorial feedback / correction history" style="width:94%"><br>
+<button onclick="saveSubmission()">Submit / Save review</button><div id="submissions"></div>
+<p class="small">Workflow: Assignment → Research → Submission → Fact-checking → Editorial Review → Approval/Rejection → Publication. Never auto-publish.</p></section>
+<section class="card"><h2>Communication</h2><input id="msg" placeholder="Assignment notification/reminder/feedback/clarification/safety check-in" style="width:65%"><select id="msgType"><option>Assignment notification</option><option>Deadline reminder</option><option>Editorial feedback</option><option>Clarification request</option><option>Assignment update</option><option>Safety check-in</option></select><button onclick="addMsg()">Record internal message</button><div id="messages"></div><p class="small">Internal record only; secure external integrations not connected, no fake messages.</p></section>
+<section class="card"><h2>Journalist Safety & Source Protection</h2><p class="small">Risk assessment per assignment, safety instructions, emergency escalation to Founder/Editor, check-ins for higher-risk work, secure sensitive-document handling, confidential source protection, stop-work when unsafe. Never require unnecessary personal risk.</p></section>
+<section class="card"><h2>Payments & Expenses (tracking only)</h2><input id="payWho" placeholder="Contributor"><input id="payAmount" placeholder="Agreed compensation"><select id="payStatus"><option>Unpaid</option><option>Invoice received</option><option>Approved</option><option>Paid (confirmed externally)</option></select><input id="payExpense" placeholder="Approved expenses / invoice record"><button onclick="addPay()">Record</button><div id="payments"></div></section>
+<section class="card"><h2>Security, Audit & History</h2><p class="small">Secure auth, role permissions, protected personal info, secure uploads, backup/recovery, retention/deletion, restricted source info require production backend. Local audit log below.</p><div id="history"></div></section>
+</main>
+<script>
+let contributors=JSON.parse(localStorage.getItem('sarhad-contributors')||'[]');
+let assignments=JSON.parse(localStorage.getItem('sarhad-contrib-assignments')||'[]');
+let submissions=JSON.parse(localStorage.getItem('sarhad-contrib-submissions')||'[]');
+let messages=JSON.parse(localStorage.getItem('sarhad-contrib-messages')||'[]');
+let payments=JSON.parse(localStorage.getItem('sarhad-contrib-payments')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-contrib-logs')||'[]');
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('sarhad-contributors',JSON.stringify(contributors));localStorage.setItem('sarhad-contrib-assignments',JSON.stringify(assignments));localStorage.setItem('sarhad-contrib-submissions',JSON.stringify(submissions));localStorage.setItem('sarhad-contrib-messages',JSON.stringify(messages));localStorage.setItem('sarhad-contrib-payments',JSON.stringify(payments));localStorage.setItem('sarhad-contrib-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function isEditor(){return ['Founder / Administrator','Editor'].includes($('role').value)}
+function saveContributor(){
+ if(!$('name').value.trim())return alert('Full name required.');
+ if($('cstatus').value==='Active'&&!isEditor())return alert('Blocked: applicants never auto-approved; editor approval required.');
+ if($('cstatus').value==='Active'&&!($('ethics').checked&&$('ack').checked))return alert('Blocked: ethics + copyright/confidentiality acknowledgement required before Active.');
+ contributors.unshift({id:Date.now(),name:$('name').value,contact:$('contact').value,country:$('country').value,region:$('region').value,languages:$('languages').value,experience:$('experience').value,expertise:$('expertise').value,portfolio:$('portfolio').value,type:$('type').value,availability:$('availability').value,status:$('cstatus').value,contract:$('contract').value,conflict:$('conflict').value});
+ log('Contributor '+$('cstatus').value+': '+$('name').value);persist();render();
+}
+function moveContributor(id,status){if(!isEditor())return alert('Blocked: editor/admin only.');const c=contributors.find(x=>x.id===id);c.status=status;log('Contributor '+status+': '+c.name);persist();render()}
+function saveAssignment(){
+ if(!$('aTitle').value.trim())return alert('Assignment title required.');
+ if($('aRisk').value.startsWith('STOP'))alert('STOP-WORK: assignment unsafe, do not proceed.');
+ assignments.unshift({id:Date.now(),title:$('aTitle').value,desc:$('aDesc').value,contributor:$('aContributor').value,region:$('aRegion').value,editor:$('aEditor').value,deadline:$('aDeadline').value,deliver:$('aDeliver').value,sources:$('aSources').value,risk:$('aRisk').value,embargo:$('aEmbargo').value,status:$('aStatus').value});
+ log('Assignment '+$('aStatus').value+': '+$('aTitle').value);persist();render();
+}
+function moveAssignment(id,status){const a=assignments.find(x=>x.id===id);a.status=status;log('Assignment '+status+': '+a.title);persist();render()}
+function saveSubmission(){
+ const status=$('sStatus').value,facts=[...document.querySelectorAll('.fact:checked')].length;
+ if(!$('sTitle').value.trim())return alert('Submission title required.');
+ if(['Approved','Published (editor confirmed)'].includes(status)&&!isEditor())return alert('Blocked: authorized editor review required, never auto-publish.');
+ if(['Approved','Published (editor confirmed)'].includes(status)&&facts<5)return alert('Blocked: complete fact-check/source/evidence/right-of-reply/copyright checklist.');
+ const files=[...$('sMedia').files].map(f=>f.name).join(', ');
+ submissions.unshift({id:Date.now(),title:$('sTitle').value,body:$('sBody').value,links:$('sLinks').value,media:files,consent:$('sConsent').value,facts,status,feedback:$('sFeedback').value});
+ log('Submission '+status+': '+$('sTitle').value);persist();render();
+}
+function moveSubmission(id,status){if(['Approved','Published (editor confirmed)','Rejected'].includes(status)&&!isEditor())return alert('Blocked: editor only.');const s=submissions.find(x=>x.id===id);if(status.startsWith('Published')&&s.status!=='Approved')return alert('Blocked: approval before publication.');s.status=status;log('Submission '+status+': '+s.title);persist();render()}
+function addMsg(){if($('msg').value.trim()){messages.unshift({type:$('msgType').value,text:$('msg').value,at:new Date().toISOString()});log('Message: '+$('msgType').value);persist();render()}}
+function addPay(){payments.unshift({who:$('payWho').value,amount:$('payAmount').value,status:$('payStatus').value,expense:$('payExpense').value});log('Payment record: '+$('payWho').value);persist();render()}
+function render(){
+ const cc=s=>contributors.filter(c=>c.status===s).length;
+ $('stats').innerHTML=[['Total contributors',contributors.length],['Pending applications',cc('Pending application')],['Pending verification',cc('Pending verification')],['Active',cc('Active')],['Suspended',cc('Suspended')],['Archived',cc('Archived')],['Assignments in progress',assignments.filter(a=>['Assigned','Accepted','In Progress'].includes(a.status)).length],['Awaiting review',submissions.filter(s=>['Submitted','Fact-checking','Editorial Review'].includes(s.status)).length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('contributors').innerHTML=contributors.length?contributors.map(c=>`<div class="item"><b>${c.name}</b> — ${c.status}<br><span class="small">${c.type} • ${c.country}/${c.region} • ${c.languages} • ${c.expertise} • ${c.availability} • Contract: ${c.contract}</span><br><span class="small">${isEditor()?'Contact: '+c.contact+' • ':''}Portfolio: ${c.portfolio||'—'} • Conflict: ${c.conflict||'none declared'}</span><br><button class="ghost" onclick="moveContributor(${c.id},'Pending verification')">Verify</button><button onclick="moveContributor(${c.id},'Active')">Approve Active</button><button class="ghost" onclick="moveContributor(${c.id},'Rejected')">Reject</button><button class="ghost" onclick="moveContributor(${c.id},'Suspended')">Suspend</button><button class="ghost" onclick="moveContributor(${c.id},'Archived')">Archive</button></div>`).join(''):'<p>No contributors yet — founder-led, recruitment open for future.</p>';
+ let dir=contributors.filter(c=>(c.country+c.region+c.languages+c.expertise+c.type).toLowerCase().includes($('dSearch').value.toLowerCase())&&(!$('dStatus').value||c.status===$('dStatus').value));
+ $('directory').innerHTML=dir.map(c=>`<div class="small">${c.status==='Active'?'✅ Verified contributor':'Applicant'}: ${c.name} — ${c.country}/${c.region} — ${c.languages} — ${c.expertise} — ${c.availability}</div>`).join('')||'<p class="small">No directory records.</p>';
+ $('assignments').innerHTML=assignments.map(a=>`<div class="item"><b>${a.title}</b> — ${a.status}<br><span class="small">${a.contributor} • ${a.region} • Editor ${a.editor} • Deadline ${a.deadline||'—'} • ${a.risk}</span><br><span class="small">${a.desc} Deliver: ${a.deliver} Sources: ${a.sources} Embargo: ${a.embargo}</span><br>${['Assigned','Accepted','In Progress','Submitted','Under Review','Approved','Rejected','Completed'].map(s=>`<button class="ghost" onclick="moveAssignment(${a.id},'${s}')">${s}</button>`).join('')}</div>`).join('')||'<p class="small">No assignments.</p>';
+ $('submissions').innerHTML=submissions.map(s=>`<div class="item"><b>${s.title}</b> — ${s.status} • Checklist ${s.facts}/5<br><span class="small">Sources: ${s.links} • Media: ${s.media||'—'} • Consent/licence: ${s.consent} • Feedback: ${s.feedback}</span><br><button class="ghost" onclick="moveSubmission(${s.id},'Fact-checking')">Fact-check</button><button class="ghost" onclick="moveSubmission(${s.id},'Editorial Review')">Review</button><button onclick="moveSubmission(${s.id},'Approved')">Approve</button><button class="ghost" onclick="moveSubmission(${s.id},'Rejected')">Reject</button><button onclick="moveSubmission(${s.id},'Published (editor confirmed)')">Publish confirmed</button></div>`).join('')||'<p class="small">No submissions.</p>';
+ $('messages').innerHTML=messages.map(m=>`<div class="item">${m.type}: ${m.text}<br><span class="small">${m.at}</span></div>`).join('')||'<p class="small">No messages.</p>';
+ $('payments').innerHTML=payments.map(p=>`<div class="small">${p.who} — ${p.amount} — ${p.status} — ${p.expense}</div>`).join('')||'<p class="small">No payment records.</p>';
+ $('history').innerHTML=logs.slice(0,40).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No audit history yet.</p>';
+}
+render();
+</script></body></html>

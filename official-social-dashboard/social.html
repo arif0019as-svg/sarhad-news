@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS Social Media Dashboard</title><link rel="icon" href="logo.png"><style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--red:#CC0C21;--bg:#f4f6f9;--line:#dfe5ee;--grey:#5c6063}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#17233b;line-height:1.5}
+button{background:var(--red);color:#fff;border:0;padding:10px 15px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
+button.navy{background:var(--navy)}button.light{background:#e8edf5;color:var(--navy)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;margin:5px 0 13px;background:#fff}
+label{font-weight:bold}.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:22px}aside img{width:70px;background:#fff;border-radius:10px;padding:4px}
+aside a{display:block;color:#fff;text-decoration:none;padding:11px 8px;border-radius:8px;font-weight:bold}aside a:hover{background:var(--navy2)}
+main{padding:24px;overflow:auto}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.stat b{font-size:34px;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#e8edf5;font-weight:bold;font-size:13px}
+.badge.red{background:var(--red);color:#fff}.badge.green{background:#137333;color:#fff}.badge.amber{background:#f9ab00}
+.warn{background:#fff3cd;border:1px solid #e6c65c;padding:12px;border-radius:10px}.meta,small{color:var(--grey)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:90px;font-size:14px}
+.checks label{display:inline-block;margin:6px 14px 6px 0;font-weight:normal}.checks input{width:auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}.cal{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="layout">
+<aside><img src="logo.png" alt="SARHAD NEWS logo"><h2>SARHAD NEWS</h2><p>Social Media Dashboard<br><small style="color:#cbd5e1">Founder-operated newsroom</small></p>
+<a href="#overview">Overview</a><a href="#accounts">Accounts</a><a href="#planner">Content Planner</a><a href="#composer">Post Composer</a><a href="#posts">Posts & Publishing</a><a href="#analytics">Analytics</a><a href="#safeguards">Safeguards & Logs</a></aside>
+<main>
+<section id="overview"><h1>Social Media Management</h1>
+<p class="warn"><b>Integration status — honest:</b> Platform APIs are <b>not connected inside this dashboard yet</b>. Accounts below show real SARHAD NEWS handles with “Requires connection” status. Direct publishing is unsupported until official OAuth/API authorization is connected server-side. Manual publishing workflow is provided. Never enter social passwords here. No API credentials in frontend code.</p>
+<div class="stats" id="stats"></div>
+<div class="grid2"><div class="card"><h2>Content Awaiting Publication</h2><div id="awaiting"></div></div>
+<div class="card"><h2>Recent Activity</h2><div id="activity"></div></div></div></section>
+
+<section id="accounts" class="card"><h2>Connected Social Media Accounts</h2><div class="grid" id="accountGrid"></div></section>
+
+<section id="planner" class="card"><h2>Content Planner / Calendar</h2>
+<button class="navy" onclick="setView('daily')">Daily View</button><button class="navy" onclick="setView('weekly')">Weekly View</button><button class="navy" onclick="setView('monthly')">Monthly View</button>
+<p class="meta" id="calTitle"></p><div class="cal" id="calendar"></div></section>
+
+<section id="composer" class="card"><h2>Post Composer</h2><input type="hidden" id="pId">
+<label>Headline</label><input id="pTitle">
+<label>Caption / Text post</label><textarea id="pText" rows="4"></textarea>
+<label>Hashtags</label><input id="pTags" placeholder="#SarhadNews #WorldNews">
+<label>Link (source attribution preserved)</label><input id="pLink" placeholder="https://…">
+<div class="grid2"><div><label>Image URL / path</label><input id="pImg"></div>
+<div><label>Video attachment URL / path</label><input id="pVideo"></div></div>
+<label>Upload image/video (validated, max 10MB local)</label><input type="file" accept="image/*,video/*" onchange="handleFile(this)">
+<div class="grid2"><div><label>Category</label><select id="pCat"></select></div>
+<div><label>Planned publication date/time</label><input id="pWhen" type="datetime-local"></div></div>
+<label>Platforms (select one or multiple)</label><div class="checks" id="platformChecks"></div>
+<label>Platform-specific version note</label><textarea id="pVariant" rows="2" placeholder="e.g. TikTok: vertical cover + short caption; X: short post; YouTube: title + description"></textarea>
+<label><input type="checkbox" id="pApproved" style="width:auto"> Human editorial approval confirmed</label><br>
+<label><input type="checkbox" id="pSensitive" style="width:auto"> Sensitive / potentially defamatory — flag for additional review</label><br>
+<label><input type="checkbox" id="pRights" style="width:auto"> Copyright / image-video licensing checked</label><br>
+<button class="navy" onclick="savePost('DRAFT')">Save Draft</button>
+<button onclick="savePost('SCHEDULED')">Schedule Post</button>
+<button class="light" onclick="previewPost()">Preview Post</button>
+<button class="light" onclick="clearForm()">New Post</button>
+<div id="preview"></div></section>
+
+<section id="posts" class="card"><h2>Posts & Publishing Workflow</h2>
+<p>Publish requires confirmation + editorial approval. Success is shown only when a platform confirms it. Until APIs are connected, “Publish Now” prepares a manual package and clearly reports <b>not directly published</b>.</p>
+<div style="overflow:auto"><table><thead><tr><th>Post</th><th>Platforms</th><th>Category</th><th>Planned</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<section id="analytics" class="card"><h2>Performance Analytics</h2>
+<p class="warn"><b>No connected analytics data available in this dashboard.</b> Views, reach, impressions, likes, comments, shares, engagement rate and follower growth will appear here only when real platform analytics are connected, labelled by platform and reporting period. No fabricated or sample values are presented as real results.</p>
+<div class="grid" id="analyticsGrid"></div></section>
+
+<section id="safeguards" class="card"><h2>Editorial Safeguards, Security & Logs</h2>
+<ul><li>Human editorial approval required before publishing news.</li><li>Source links and attribution preserved in composer.</li>
+<li>Unverified breaking-news claims must not be published.</li><li>Sensitive/defamatory content flagged for additional review.</li>
+<li>Edits and publishing actions recorded below.</li><li>Copyright and licensing check required.</li>
+<li>Production: secure OAuth authorization, protected admin access, server-side credential/token storage, safe API integration and error handling required — not faked in frontend.</li></ul>
+<h3>Publishing Status Logs</h3><div id="logs"></div>
+<button class="light" onclick="exportData()">Export Backup JSON</button></section>
+</main></div>
+<script>
+const PLATFORMS=[
+{name:'Facebook',icon:'f',handle:'Sarhad News — facebook.com/thesarhadnews',url:'https://www.facebook.com/thesarhadnews'},
+{name:'Instagram',icon:'◎',handle:'@sarhadnews7',url:'https://www.instagram.com/sarhadnews7'},
+{name:'YouTube',icon:'▶',handle:'@thesarhadnews',url:'https://www.youtube.com/@thesarhadnews'},
+{name:'TikTok',icon:'♪',handle:'@sarhad_news',url:'https://www.tiktok.com/@sarhad_news'},
+{name:'X',icon:'𝕏',handle:'@sarhad_news',url:'https://x.com/sarhad_news'}];
+const CATS=['World News','Politics','Business','Technology','Science','Sports','Climate and Environment','Investigations','Breaking News','Video News'];
+let posts=JSON.parse(localStorage.getItem('sarhad-social-posts')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-social-logs')||'[]');
+let view='weekly';
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(id){return document.getElementById(id).value.trim()}
+function log(action,post){logs.unshift({at:new Date().toISOString(),action,post:post||''});localStorage.setItem('sarhad-social-logs',JSON.stringify(logs))}
+function persist(){localStorage.setItem('sarhad-social-posts',JSON.stringify(posts))}
+function selectedPlatforms(){return [...document.querySelectorAll('#platformChecks input:checked')].map(x=>x.value)}
+function formData(){return{id:document.getElementById('pId').value?+document.getElementById('pId').value:Date.now(),title:val('pTitle'),text:val('pText'),tags:val('pTags'),link:val('pLink'),img:val('pImg'),video:val('pVideo'),cat:val('pCat'),when:val('pWhen'),platforms:selectedPlatforms(),variant:val('pVariant'),approved:document.getElementById('pApproved').checked,sensitive:document.getElementById('pSensitive').checked,rights:document.getElementById('pRights').checked}}
+function savePost(status){
+ const d=formData();
+ if(!d.title||!d.text){alert('Headline and caption/text required.');return}
+ if(!d.platforms.length){alert('Select at least one platform.');return}
+ if(status==='SCHEDULED'&&!d.when){alert('Set planned publication date/time to schedule.');return}
+ let p=posts.find(x=>x.id===d.id);
+ if(p){Object.assign(p,d,{status,updated:new Date().toISOString()});p.history.push({at:p.updated,action:'Edited → '+status})}
+ else{p={...d,status,created:new Date().toISOString(),updated:new Date().toISOString(),history:[{at:new Date().toISOString(),action:'Created as '+status}]};posts.unshift(p)}
+ log('Saved '+status,p.title);persist();render();alert('Saved: '+status)}
+function previewPost(){const d=formData();
+ document.getElementById('preview').innerHTML=`<article class="card"><p class="badge">PREVIEW — not published</p><h3>${esc(d.title||'Untitled')}</h3>
+ ${d.img?`<img src="${esc(d.img)}" style="width:100%;border-radius:10px" alt="">`:''}
+ <p>${esc(d.text).replace(/\n/g,'<br>')}</p><p>${esc(d.tags)}</p>
+ <p class="meta">${esc(d.cat)} • Platforms: ${esc(d.platforms.join(', ')||'none selected')} • Planned: ${esc(d.when||'—')}<br>Source/link: ${esc(d.link||'—')}<br>Variant: ${esc(d.variant||'—')}</p></article>`}
+function editPost(id){const p=posts.find(x=>x.id===id);if(!p)return;
+ const map={pId:p.id,pTitle:p.title,pText:p.text,pTags:p.tags,pLink:p.link,pImg:p.img,pVideo:p.video,pCat:p.cat,pWhen:p.when,pVariant:p.variant};
+ Object.entries(map).forEach(([k,v])=>document.getElementById(k).value=v||'');
+ document.querySelectorAll('#platformChecks input').forEach(c=>c.checked=p.platforms.includes(c.value));
+ document.getElementById('pApproved').checked=!!p.approved;document.getElementById('pSensitive').checked=!!p.sensitive;document.getElementById('pRights').checked=!!p.rights;
+ location.hash='#composer'}
+function clearForm(){document.querySelectorAll('#composer input,#composer textarea').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''})}
+function publishNow(id){const p=posts.find(x=>x.id===id);if(!p)return;
+ if(!p.approved){alert('Blocked: human editorial approval required before publishing.');log('Publish blocked — no editorial approval',p.title);render();return}
+ if(p.sensitive){alert('Flagged sensitive/defamatory: additional review required before publishing.');log('Publish blocked — sensitive review',p.title);render();return}
+ if(!confirm('Confirm publishing “'+p.title+'” to '+p.platforms.join(', ')+'?'))return;
+ // No API connected: honest failure + manual workflow, never fake success
+ p.status='FAILED — API NOT CONNECTED';p.updated=new Date().toISOString();
+ p.history.push({at:p.updated,action:'Publish attempted — failed: platform API not connected. Manual publishing required.'});
+ log('FAILED publishing (API not connected) — manual workflow required',p.title);persist();render();
+ alert('Not directly published: platform API is not connected. Use manual publishing: open each platform, paste caption/hashtags/link, attach media, publish there, then mark manually published here.')}
+function markManual(id){const p=posts.find(x=>x.id===id);if(!confirm('Confirm you manually published this on the platform(s) and platform confirmed it?'))return;
+ p.status='PUBLISHED (MANUAL)';p.updated=new Date().toISOString();p.history.push({at:p.updated,action:'Manually published and confirmed by editor'});log('Manually published (editor confirmed)',p.title);persist();render()}
+function cancelPost(id){const p=posts.find(x=>x.id===id);if(!confirm('Cancel scheduled post?'))return;p.status='CANCELLED';p.updated=new Date().toISOString();p.history.push({at:p.updated,action:'Scheduled post cancelled'});log('Cancelled scheduled post',p.title);persist();render()}
+function handleFile(input){const f=input.files[0];if(!f)return;
+ if(!(f.type.startsWith('image/')||f.type.startsWith('video/'))){alert('Only image/video files allowed.');input.value='';return}
+ if(f.size>10*1024*1024){alert('File too large (max 10MB local).');input.value='';return}
+ const r=new FileReader();r.onload=()=>{if(f.type.startsWith('image/'))document.getElementById('pImg').value=r.result;else document.getElementById('pVideo').value='[local video attached: '+f.name+']'};r.readAsDataURL(f)}
+function setView(v){view=v;renderCalendar()}
+function renderCalendar(){
+ const now=new Date();let days=[];
+ if(view==='daily')days=[now];
+ else if(view==='weekly'){const s=new Date(now);s.setDate(now.getDate()-now.getDay());days=[...Array(7)].map((_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d})}
+ else{const y=now.getFullYear(),m=now.getMonth(),n=new Date(y,m+1,0).getDate();days=[...Array(n)].map((_,i)=>new Date(y,m,i+1))}
+ document.getElementById('calTitle').textContent=view.toUpperCase()+' view — planned content by publication date';
+ document.getElementById('calendar').innerHTML=days.map(d=>{
+  const key=d.toISOString().slice(0,10);
+  const items=posts.filter(p=>(p.when||'').slice(0,10)===key);
+  return `<div class="day"><b>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</b>${items.map(p=>`<p><span class="badge ${p.status==='SCHEDULED'?'amber':''}">${esc(p.status)}</span><br>${esc(p.title)}<br><small>${esc(p.cat)} • ${esc(p.platforms.join(', '))}</small></p>`).join('')||'<p class="meta">No planned content</p>'}</div>`}).join('')}
+function badge(s){return s.startsWith('PUBLISHED')?'green':s.startsWith('FAILED')?'red':s==='SCHEDULED'?'amber':''}
+function render(){
+ const c={awaiting:posts.filter(p=>['DRAFT','SCHEDULED'].includes(p.status)).length,scheduled:posts.filter(p=>p.status==='SCHEDULED').length,published:posts.filter(p=>p.status.startsWith('PUBLISHED')).length,draft:posts.filter(p=>p.status==='DRAFT').length};
+ document.getElementById('stats').innerHTML=[['Accounts Listed',PLATFORMS.length],['Awaiting Publication',c.awaiting],['Scheduled Posts',c.scheduled],['Published Posts',c.published],['Draft Posts',c.draft]].map(x=>`<div class="stat"><b>${x[1]}</b>${x[0]}</div>`).join('');
+ document.getElementById('awaiting').innerHTML=posts.filter(p=>['DRAFT','SCHEDULED'].includes(p.status)).slice(0,6).map(p=>`<p><b>${esc(p.title)}</b> <span class="badge ${badge(p.status)}">${esc(p.status)}</span><br><small>${esc(p.platforms.join(', '))} • ${esc(p.when||'no date')}</small></p>`).join('')||'<p class="meta">Empty — no content awaiting publication.</p>';
+ document.getElementById('activity').innerHTML=logs.slice(0,8).map(x=>`<p><b>${esc(x.action)}</b> ${esc(x.post)}<br><small>${new Date(x.at).toLocaleString()}</small></p>`).join('')||'<p class="meta">No recent activity yet.</p>';
+ document.getElementById('accountGrid').innerHTML=PLATFORMS.map(p=>`<article class="card"><h3>${p.icon} ${p.name}</h3>
+ <p><span class="badge amber">Requires connection</span></p><p>${esc(p.handle)}</p>
+ <p class="meta">Connection status: API not connected in dashboard<br>Last synchronization: Never</p>
+ <button class="navy" onclick="alert('Connect via official ${p.name} OAuth/API authorization server-side. Never enter your password here.')">Connect / Reconnect</button>
+ <a href="${p.url}" target="_blank" rel="noopener"><button class="light">Open Account</button></a></article>`).join('');
+ document.getElementById('rows').innerHTML=posts.map(p=>`<tr><td><b>${esc(p.title)}</b><br><small>${esc(p.text.slice(0,90))}</small></td>
+ <td>${esc(p.platforms.join(', '))}</td><td>${esc(p.cat)}</td><td>${esc(p.when||'—')}</td>
+ <td><span class="badge ${badge(p.status)}">${esc(p.status)}</span></td>
+ <td><button class="light" onclick="editPost(${p.id})">Edit</button><button onclick="publishNow(${p.id})">Publish Now</button>
+ <button class="light" onclick="markManual(${p.id})">Mark Manually Published</button>
+ <button class="navy" onclick="cancelPost(${p.id})">Cancel Scheduled</button></td></tr>`).join('')||'<tr><td colspan="6">No posts yet. Prepare a draft in the composer.</td></tr>';
+ document.getElementById('analyticsGrid').innerHTML=PLATFORMS.map(p=>`<article class="card"><h3>${p.icon} ${p.name}</h3><p class="meta">Platform: ${p.name}<br>Reporting period: —<br>Views / Reach / Impressions / Likes / Comments / Shares / Engagement / Growth: <b>No connected data</b></p></article>`).join('');
+ document.getElementById('logs').innerHTML=logs.slice(0,40).map(x=>`<p><b>${esc(x.action)}</b> — ${esc(x.post)}<br><small>${new Date(x.at).toLocaleString()}</small></p>`).join('')||'<p class="meta">No logs yet.</p>';
+ renderCalendar()}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({posts,logs},null,2)],{type:'application/json'}));a.download='sarhad-social-backup.json';a.click()}
+document.getElementById('pCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+document.getElementById('platformChecks').innerHTML=PLATFORMS.map(p=>`<label><input type="checkbox" value="${p.name}"> ${p.icon} ${p.name}</label>`).join('');
+render();
+</script></body></html>

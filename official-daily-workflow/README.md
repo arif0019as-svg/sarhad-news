@@ -1,0 +1,3 @@
+# SARHAD NEWS Daily Workflow
+Open workflow.html. Dashboard real counts, discovery, 10-point verification gate, writing workspace + revisions, production platforms incl website, approval states + rejected/hold/update/correction, sensitive flag, daily board, corrections history, performance real-data only, roles, search, activity log, persistent localStorage, responsive.
+Limitations: no external API/database/platform connection; published only on platform/manual confirmation. Production secure auth/server permissions/database require backend. Integrates by workflow with CMS/social/calendar (same stages/templates), no live sync claimed.

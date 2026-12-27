@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — YouTube Channel Strategy & Management</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1200px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:80px}.thumb{width:300px;max-width:90%;border-radius:10px;margin:6px}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">YouTube @thesarhadnews — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>YouTube API/OAuth not connected to this dashboard:</b> no videos are uploaded/published from here and analytics are empty until authorized connection. Connect YouTube Data API + Analytics API via secure OAuth server-side, protect credentials, respect quotas. Custom thumbnails also need channel phone verification. No subscriber/award/partnership claims.</div>
+<section class="card"><h2>Channel Identity</h2><img src="youtube-profile-800x800.png" class="thumb" alt="Profile"><img src="youtube-banner-2560x1440.png" class="thumb" alt="Banner">
+<p class="small">Profile 800×800 • Banner 2560×1440 (safe area) • Watermark: official logo • Description: English-language global news. Facts First. The World Informed. • Social: Facebook facebook.com/thesarhadnews, Instagram @sarhadnews7, TikTok @sarhad_news, X @sarhad_news • Website link only when real URL configured.</p>
+<select id="role"><option>Founder / Editor-in-Chief</option><option>Editor</option><option>Producer</option><option>Viewer</option></select><span class="small">Only Founder/Editor can approve/publish.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Playlists</h2><div id="playlists"></div><input id="newPlaylist" placeholder="New playlist"><button onclick="addPlaylist()">Add playlist</button></section>
+<section class="card"><h2>Content Strategy</h2><p class="small"><b>Daily Bulletin:</b> official opening, headlines, international, business/tech, sports, closing. <b>Breaking:</b> verified only, clear headline, relevant footage, attribution, updates. <b>Explainers:</b> context, facts, timeline, evidence, uncertainty. <b>Interviews:</b> experts, guest ID, evidence. <b>Shorts:</b> concise verified updates, subtitles, branding, link longer coverage. No daily/24-7 claim until operational.</p></section>
+<section class="card"><h2>Video Publishing Workspace</h2>
+<input id="title" placeholder="Video title (search-friendly, accurate)" style="width:94%"><textarea id="desc" placeholder="Description + chapters + sources + credits"></textarea><br>
+<select id="playlist"></select><input id="tags" placeholder="Tags/keywords (relevant only)"><select id="category"><option>News & Politics</option><option>Education</option><option>Science & Technology</option><option>Sports</option></select>
+<select id="status"></select><select id="visibility"><option>Private</option><option>Unlisted</option><option>Public</option></select>
+<input id="schedule" type="datetime-local"><input id="thumb" type="file" accept="image/*"><span class="small">Thumbnail 1280×720</span><br>
+<label class="small"><input type="checkbox" id="subs"> Subtitles/captions ready</label>
+<label class="small"><input type="checkbox" id="rights"> Footage/music licensed + attributed, AI visuals labelled</label>
+<label class="small"><input type="checkbox" id="verified"> Claims verified, corrections history preserved</label><br>
+<button onclick="save()">Save video</button><button class="ghost" onclick="seo()">SEO check</button><div id="seoOut"></div>
+<div id="videos"></div></section>
+<section class="card"><h2>Thumbnail System 1280×720</h2><div id="thumbs"></div><p class="small">SAMPLE headlines only. Mobile-readable, logo clear, authentic imagery, no misleading/sensational visuals.</p></section>
+<section class="card"><h2>Publishing Calendar</h2><div id="calendar"></div><p class="small">Flexible by editorial priority/resources: daily videos, weekly programs, special reports, Shorts, interviews, scheduled broadcasts where supported.</p></section>
+<section class="card"><h2>Audience Engagement</h2><input id="engage" placeholder="Comment/question/community post/poll/FAQ item" style="width:70%"><select id="engageType"><option>Comment review</option><option>Audience question</option><option>Community post</option><option>Poll</option><option>Feedback</option><option>FAQ</option></select><button onclick="addEngage()">Add</button><div id="engagements"></div><p class="small">Moderate spam/harassment/abuse. Never auto-reply sensitive editorial questions without human review.</p></section>
+<section class="card"><h2>Analytics</h2><p class="small">Reporting period: <b>Not connected</b>. Views, watch time, average duration, retention, impressions, CTR, subscribers gained/lost, traffic sources, geography, video performance appear only from authorized YouTube Analytics. No sample figures as results.</p><div id="analytics"></div></section>
+<section class="card"><h2>Live Broadcasting Preparation</h2>
+<input id="liveTitle" placeholder="Planned live title"><input id="liveWhen" type="datetime-local"><input id="presenter" placeholder="Presenter">
+<select id="liveStatus"><option>PLANNED — not live</option><option>READY — tested</option><option>LIVE</option><option>ENDED</option></select>
+<label class="small"><input type="checkbox" id="liveReady"> Permissions + encoder + connection tested, moderation ready</label>
+<button onclick="saveLive()">Save live plan</button><div id="lives"></div>
+<p class="small">Planned ≠ live. LIVE status blocked until readiness checklist confirmed.</p></section>
+<section class="card"><h2>History</h2><div id="history"></div></section>
+</main>
+<script>
+const DEFAULT_PLAYLISTS=['World News','Breaking News','International Politics','Business and Economy','Technology and Science','Sports News','Climate and Environment','News Explainers','Daily News Bulletins','Interviews and Analysis','YouTube Shorts','Special Reports'];
+const STATUSES=['Draft','Editorial review','Approved','Scheduled','Published','Unlisted','Private'];
+let playlists=JSON.parse(localStorage.getItem('sarhad-yt-playlists')||JSON.stringify(DEFAULT_PLAYLISTS));
+let videos=JSON.parse(localStorage.getItem('sarhad-yt-videos')||'[]');
+let engagements=JSON.parse(localStorage.getItem('sarhad-yt-engage')||'[]');
+let lives=JSON.parse(localStorage.getItem('sarhad-yt-lives')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-yt-logs')||'[]');
+const $=id=>document.getElementById(id);
+STATUSES.forEach(s=>$('status').innerHTML+=`<option>${s}</option>`);
+['breaking-news','world-news','politics','business','technology','sports','interviews','explainer'].forEach(t=>$('thumbs').innerHTML+=`<img class="thumb" src="thumbnails/${t}-1280x720.png" alt="${t} thumbnail template">`);
+function persist(){localStorage.setItem('sarhad-yt-playlists',JSON.stringify(playlists));localStorage.setItem('sarhad-yt-videos',JSON.stringify(videos));localStorage.setItem('sarhad-yt-engage',JSON.stringify(engagements));localStorage.setItem('sarhad-yt-lives',JSON.stringify(lives));localStorage.setItem('sarhad-yt-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canPublish(){return ['Founder / Editor-in-Chief','Editor'].includes($('role').value)}
+function addPlaylist(){const v=$('newPlaylist').value.trim();if(v&&!playlists.includes(v)){playlists.push(v);log('Playlist added: '+v);persist();render()}}
+function seo(){const t=$('title').value;let w=[];if(t.length<20)w.push('Title short — add accurate context.');if(t.length>100)w.push('Title over 100 chars.');if(!$('desc').value.includes('Source'))w.push('Add source attribution.');if(!$('tags').value)w.push('Add relevant keywords/hashtags only.');$('seoOut').innerHTML='<div class="warn">'+(w.join('<br>')||'✅ SEO basics OK. No misleading keywords.')+'</div>'}
+function save(){
+ const title=$('title').value.trim(),status=$('status').value;if(!title)return alert('Title required.');
+ if(['Approved','Scheduled','Published'].includes(status)&&!canPublish())return alert('Blocked: unauthorized user cannot approve/publish.');
+ if(['Scheduled','Published'].includes(status)&&!($('rights').checked&&$('verified').checked))return alert('Blocked: licensing + verification required.');
+ if(status==='Published'&&!confirm('Human approval confirmed? Note: API not connected, this records status only — confirm actual YouTube publication separately.'))return;
+ const f=$('thumb').files[0];
+ videos.unshift({id:Date.now(),title,desc:$('desc').value,playlist:$('playlist').value,tags:$('tags').value,category:$('category').value,status,visibility:$('visibility').value,schedule:$('schedule').value,thumb:f?f.name:'template',subs:$('subs').checked,updated:new Date().toISOString()});
+ log('Video '+status+': '+title);persist();render();
+}
+function move(id,status){const v=videos.find(x=>x.id===id);if(['Approved','Published'].includes(status)&&!canPublish())return alert('Blocked: unauthorized.');if(status==='Published'&&v.status!=='Approved'&&v.status!=='Scheduled')return alert('Blocked: approval workflow required.');v.status=status;log('Video '+status+': '+v.title);persist();render()}
+function addEngage(){if($('engage').value.trim()){engagements.unshift({type:$('engageType').value,text:$('engage').value,status:'Needs human review'});log('Engagement: '+$('engageType').value);persist();render()}}
+function saveLive(){if($('liveStatus').value==='LIVE'&&!$('liveReady').checked)return alert('Blocked: live not falsely reported — test permissions/encoder/connection first.');lives.unshift({title:$('liveTitle').value,when:$('liveWhen').value,presenter:$('presenter').value,status:$('liveStatus').value});log('Live plan: '+$('liveTitle').value+' ['+$('liveStatus').value+']');persist();render()}
+function render(){
+ $('playlists').innerHTML=playlists.map(p=>`<span class="item" style="display:inline-block">${p}</span>`).join('');
+ $('playlist').innerHTML=playlists.map(p=>`<option>${p}</option>`).join('');
+ const c=s=>videos.filter(v=>v.status===s).length;
+ $('stats').innerHTML=[['Playlists',playlists.length],['Drafts',c('Draft')],['Review',c('Editorial review')],['Approved',c('Approved')],['Scheduled',c('Scheduled')],['Published',c('Published')]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('videos').innerHTML=videos.length?videos.map(v=>`<div class="item"><b>${v.title}</b> — ${v.status} / ${v.visibility}<br><span class="small">${v.playlist} • ${v.category} • Tags: ${v.tags||'—'} • Thumb: ${v.thumb} • Subtitles: ${v.subs?'yes':'no'} • Schedule: ${v.schedule||'—'}</span><br><button class="ghost" onclick="move(${v.id},'Editorial review')">Review</button><button onclick="move(${v.id},'Approved')">Approve</button><button onclick="move(${v.id},'Scheduled')">Schedule</button><button onclick="move(${v.id},'Published')">Publish</button></div>`).join(''):'<p>No videos prepared yet.</p>';
+ $('calendar').innerHTML=videos.filter(v=>v.schedule).map(v=>`<div class="small">${v.schedule} — ${v.title} (${v.status})</div>`).join('')||'<p class="small">No scheduled videos.</p>';
+ $('engagements').innerHTML=engagements.map(e=>`<div class="item">${e.type}: ${e.text} — ${e.status}</div>`).join('')||'<p class="small">No engagement items.</p>';
+ $('analytics').innerHTML='<p class="small">No connected analytics data.</p>';
+ $('lives').innerHTML=lives.map(l=>`<div class="item">${l.title} — ${l.status} • ${l.when||''} • ${l.presenter||''}</div>`).join('')||'<p class="small">No live plans.</p>';
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history yet.</p>';
+}
+render();
+</script></body></html>

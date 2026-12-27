@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Global Audience Growth & Community</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:28px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:80px}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:10px 14px;border-radius:10px;margin:4px;text-decoration:none;font-weight:700}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Global Audience Growth & Community — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Genuine data only:</b> website/social analytics and email provider are not connected yet, so visitor/follower/engagement figures show “—”, never invented. Local records below are real entries created in this system. Public news stays free; reader account optional.</div>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Connected Systems</h2>
+<a class="mod" href="../official-website/index.html" target="_blank">Website</a><a class="mod" href="../official-cms-admin/admin.html" target="_blank">CMS</a><a class="mod" href="../official-social-dashboard/social.html" target="_blank">Social Dashboard</a><a class="mod" href="../official-website/videos.html" target="_blank">Video Portal</a><a class="mod" href="../official-command-center/command.html" target="_blank">Command Center</a>
+<p class="small">Social: YouTube @thesarhadnews • Facebook thesarhadnews • Instagram @sarhadnews7 • TikTok @sarhad_news • X @sarhad_news. No fake followers/bots/misleading headlines/artificial engagement.</p></section>
+<section class="card"><h2>Audience Segmentation & Personalization</h2>
+<select id="segCountry"><option>Country/region not collected</option><option>United States</option><option>Pakistan / KPK</option><option>Europe</option><option>Middle East</option><option>Other international</option></select>
+<select id="segLanguage"><option>English</option><option>Urdu</option><option>Pashto</option><option>Arabic</option><option>Other</option></select>
+<select id="interest"><option>World</option><option>Politics</option><option>Business</option><option>Technology</option><option>Sports</option><option>Climate</option><option>Investigations</option><option>Video</option></select>
+<button onclick="savePrefs()">Save reader interests</button><div id="recs"></div>
+<p class="small">Recommendations from reader-selected interests/language/region + recent published stories. Important public-interest reporting is never hidden. Privacy: collect minimum, no unnecessary personal information.</p></section>
+<section class="card"><h2>Global Newsletter System</h2>
+<select id="newsType"><option>Daily Global News Briefing</option><option>Morning Headlines</option><option>Evening News Digest</option><option>Weekly World Review</option><option>Business and Economy Newsletter</option><option>Technology and Science Newsletter</option><option>Special News Alerts</option></select>
+<input id="newsSubject" placeholder="Subject line" style="width:55%"><textarea id="newsContent" placeholder="Select approved content / template text. SAMPLE placeholders only until real stories selected."></textarea>
+<input id="newsWhen" type="datetime-local"><button onclick="saveNewsletter()">Save newsletter draft/schedule</button><div id="newsletters"></div>
+<h3>Subscriber Management</h3><input id="subEmail" type="email" placeholder="Subscriber email"><label class="small"><input type="checkbox" id="subConsent"> Explicit consent given</label>
+<button onclick="addSubscriber()">Subscribe (confirmation pending)</button><div id="subscribers"></div>
+<p class="small">Never send without consent. Email provider not connected: confirmation/delivery analytics pending provider; unsubscribe works locally and must be honoured by provider.</p></section>
+<section class="card"><h2>Reader Registration & Membership (Optional)</h2>
+<input id="readerName" placeholder="Reader name"><input id="readerEmail" type="email" placeholder="Reader email">
+<button onclick="registerReader()">Create local reader profile</button><button class="ghost" onclick="logoutReader()">Logout</button><div id="reader"></div>
+<input id="savedArticle" placeholder="Saved article title/link" style="width:60%"><button onclick="saveArticle()">Save article</button><div id="saved"></div>
+<p class="small">Secure registration/email verification/password recovery/deletion require production backend auth; local profile only here, no password stored. Public news separate from optional account.</p></section>
+<section class="card"><h2>Reader Trust & Feedback Center</h2>
+<select id="fbType"><option>Contact newsroom</option><option>Report an error</option><option>Request correction</option><option>Suggest story idea</option><option>Submit question</option><option>Report inappropriate content</option><option>Reader feedback</option></select>
+<input id="fbTitle" placeholder="Title" style="width:55%"><textarea id="fbText" placeholder="Details. Do not include sensitive personal information."></textarea>
+<button onclick="submitFeedback()">Submit</button><div id="feedback"></div>
+<p class="small">Moderation prevents harassment/spam/threats/misinformation. Submission status transparent: Received → Under review → Actioned/Closed. Share tools on website articles.</p></section>
+<section class="card"><h2>Audience Growth Campaign Manager</h2>
+<select id="campType"><option>Website launch</option><option>Newsletter promotion</option><option>Major news coverage</option><option>Special reporting project</option><option>Video series</option><option>Social media campaign</option><option>International audience outreach</option></select>
+<input id="campTitle" placeholder="Campaign title"><input id="campObjective" placeholder="Objective"><input id="campStart" type="date"><input id="campEnd" type="date">
+<select id="campPlatform"><option>Website</option><option>YouTube</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>X</option><option>Newsletter</option></select>
+<input id="campResult" placeholder="Actual result (only when measured)">
+<button onclick="saveCampaign()">Save campaign</button><div id="campaigns"></div></section>
+<section class="card"><h2>Retention, Privacy & Performance Reports</h2><div id="reports"></div>
+<button class="ghost" onclick="deleteMyData()">Request account/data deletion</button>
+<p class="small">Retention: newsletter engagement, returning readers, saved articles, preferences, satisfaction surveys — no deceptive notifications/dark patterns. Privacy: consent, minimization, unsubscribe, role access, deletion workflow, audit. Every metric needs period/source/methodology.</p>
+<div id="history"></div></section>
+</main>
+<script>
+let subs=JSON.parse(localStorage.getItem('sarhad-audience-subs')||'[]');
+let newsletters=JSON.parse(localStorage.getItem('sarhad-audience-newsletters')||'[]');
+let feedback=JSON.parse(localStorage.getItem('sarhad-audience-feedback')||'[]');
+let campaigns=JSON.parse(localStorage.getItem('sarhad-audience-campaigns')||'[]');
+let reader=JSON.parse(localStorage.getItem('sarhad-audience-reader')||'null');
+let saved=JSON.parse(localStorage.getItem('sarhad-audience-saved')||'[]');
+let prefs=JSON.parse(localStorage.getItem('sarhad-audience-prefs')||'{}');
+let logs=JSON.parse(localStorage.getItem('sarhad-audience-logs')||'[]');
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('sarhad-audience-subs',JSON.stringify(subs));localStorage.setItem('sarhad-audience-newsletters',JSON.stringify(newsletters));localStorage.setItem('sarhad-audience-feedback',JSON.stringify(feedback));localStorage.setItem('sarhad-audience-campaigns',JSON.stringify(campaigns));localStorage.setItem('sarhad-audience-reader',JSON.stringify(reader));localStorage.setItem('sarhad-audience-saved',JSON.stringify(saved));localStorage.setItem('sarhad-audience-prefs',JSON.stringify(prefs));localStorage.setItem('sarhad-audience-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function savePrefs(){prefs={country:$('segCountry').value,language:$('segLanguage').value,interest:$('interest').value};log('Reader interests saved: '+prefs.interest);persist();render()}
+function saveNewsletter(){newsletters.unshift({type:$('newsType').value,subject:$('newsSubject').value,content:$('newsContent').value,when:$('newsWhen').value,status:'Draft/Scheduled — provider not connected'});log('Newsletter saved: '+$('newsSubject').value);persist();render()}
+function addSubscriber(){
+ if(!$('subConsent').checked)return alert('Blocked: explicit consent required.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('subEmail').value))return alert('Valid email required.');
+ if(subs.some(s=>s.email===$('subEmail').value&&s.status!=='Unsubscribed'))return alert('Already subscribed/pending.');
+ subs.unshift({email:$('subEmail').value,status:'Confirmation pending — email provider not connected',date:new Date().toISOString().slice(0,10)});log('Subscriber confirmation pending');persist();render();
+}
+function unsubscribe(i){subs[i].status='Unsubscribed';log('Subscriber unsubscribed');persist();render()}
+function registerReader(){reader={name:$('readerName').value,email:$('readerEmail').value,status:'Local profile — email verification pending backend'};log('Reader profile created');persist();render()}
+function logoutReader(){reader=null;log('Reader logout');persist();render()}
+function saveArticle(){saved.unshift($('savedArticle').value);log('Article saved');persist();render()}
+function submitFeedback(){feedback.unshift({type:$('fbType').value,title:$('fbTitle').value,text:$('fbText').value,status:'Received',date:new Date().toISOString().slice(0,10)});log('Feedback received: '+$('fbType').value);persist();render()}
+function saveCampaign(){campaigns.unshift({type:$('campType').value,title:$('campTitle').value,objective:$('campObjective').value,start:$('campStart').value,end:$('campEnd').value,platform:$('campPlatform').value,result:$('campResult').value||'Not measured yet'});log('Campaign saved: '+$('campTitle').value);persist();render()}
+function deleteMyData(){if(confirm('Record deletion request and clear local reader/saved/preferences?')){reader=null;saved=[];prefs={};log('Data deletion requested/completed locally');persist();render()}}
+function render(){
+ $('stats').innerHTML=[['Website visitors','—'],['Returning visitors','—'],['Newsletter subscribers',subs.filter(s=>s.status!=='Unsubscribed').length],['Registered readers',reader?1:0],['Social followers','—'],['Engagement','—'],['Popular categories',prefs.interest||'—'],['Top articles','—'],['Geography',prefs.country||'—'],['Reader feedback',feedback.length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}<br><span class="small">Source: ${x[1]==='—'?'analytics not connected':'local records'}</span></div>`).join('');
+ $('recs').innerHTML=prefs.interest?`<div class="item">Recommended section: <b>${prefs.interest}</b> • ${prefs.language} • ${prefs.country}<br><span class="small">Plus important public-interest reporting always shown.</span></div>`:'<p class="small">No interests selected.</p>';
+ $('newsletters').innerHTML=newsletters.map(n=>`<div class="item"><b>${n.subject}</b> — ${n.type} — ${n.status}<br><span class="small">${n.when} • ${n.content}</span></div>`).join('')||'<p class="small">No newsletters.</p>';
+ $('subscribers').innerHTML=subs.map((s,i)=>`<div class="small">${s.email} — ${s.status} — ${s.date} ${s.status!=='Unsubscribed'?`<button class="ghost" onclick="unsubscribe(${i})">Unsubscribe</button>`:''}</div>`).join('')||'<p class="small">No subscribers.</p>';
+ $('reader').innerHTML=reader?`<div class="item"><b>${reader.name}</b> ${reader.email}<br><span class="small">${reader.status} • Newsletter preferences: ${prefs.interest||'not set'} • Reading history local only</span></div>`:'<p class="small">Not logged in. Public news remains open.</p>';
+ $('saved').innerHTML=saved.map(s=>`<div class="small">🔖 ${s}</div>`).join('');
+ $('feedback').innerHTML=feedback.map(f=>`<div class="item"><b>${f.title}</b> — ${f.type} — ${f.status}<br><span class="small">${f.date} • ${f.text}</span></div>`).join('')||'<p class="small">No feedback submissions.</p>';
+ $('campaigns').innerHTML=campaigns.map(c=>`<div class="item"><b>${c.title}</b> — ${c.type} — ${c.platform}<br><span class="small">${c.start} to ${c.end} • Objective ${c.objective} • Result ${c.result}</span></div>`).join('')||'<p class="small">No campaigns.</p>';
+ $('reports').innerHTML=`<p class="small">Monthly active/returning/article/social/retention/geography/campaign reports: analytics not connected — period/source/methodology will be shown when genuine data exists. Local: subscribers ${subs.length}, feedback ${feedback.length}, campaigns ${campaigns.length}, saved ${saved.length}.</p>`;
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('');
+}
+render();
+</script></body></html>

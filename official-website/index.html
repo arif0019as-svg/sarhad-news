@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Facts First. The World Informed.</title>
+<meta name="description" content="SARHAD NEWS is an international English-language digital news network. World headlines, regional voices, business, technology, sports and investigations.">
+<meta property="og:title" content="SARHAD NEWS"><meta property="og:description" content="Facts First. The World Informed."><meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--red:#CC0C21;--black:#282A2B;--deep:#17191A;--white:#FDFDFD;--grey:#5C6063;--line:#e6e6e6;--bg:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--black);background:var(--white);line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:var(--deep);color:#fff;font-size:14px}.wrap{max-width:1240px;margin:auto;padding:0 20px}
+.top .wrap{display:flex;justify-content:space-between;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)} .brand{display:flex;align-items:center;gap:18px;padding:18px 0}
+.brand img{width:92px;height:92px;object-fit:contain;background:#fff}.brand h1{font-family:Archivo,Arial,sans-serif;font-size:52px;margin:0;letter-spacing:.5px}
+.brand p{margin:2px 0;color:var(--grey);font-weight:bold;letter-spacing:2px;font-size:13px}
+.search{margin-left:auto;display:flex;gap:8px}.search input{padding:12px;border:1px solid #ccc;border-radius:8px;min-width:220px}
+button,.btn{background:var(--red);color:#fff;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+nav{background:var(--black);color:#fff;position:sticky;top:0;z-index:10}nav .wrap{display:flex;gap:22px;overflow:auto;padding-top:13px;padding-bottom:13px;white-space:nowrap}
+nav a{font-weight:bold;font-size:15px}nav a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+.breaking{background:var(--red);color:#fff}.breaking .wrap{display:flex;gap:16px;align-items:center;padding-top:12px;padding-bottom:12px}
+.breaking b{background:#fff;color:var(--red);padding:5px 12px;border-radius:999px}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding:30px 0}.lead img,.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#ddd}
+.kicker{color:var(--red);font-weight:bold;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+h2{font-family:Archivo,Arial,sans-serif;font-size:34px;line-height:1.15;margin:10px 0}h3{font-size:21px;line-height:1.25;margin:8px 0}
+.meta{color:var(--grey);font-size:14px}.sample{background:#fff3cd;border:1px solid #e6c65c;padding:10px 14px;border-radius:8px;margin:18px 0}
+section{padding:28px 0;border-top:3px solid var(--black)}section>h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.list article{padding:14px 0;border-bottom:1px solid var(--line)}
+.programme{background:var(--deep);color:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.programme img{width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.newsletter{background:var(--bg);border-radius:16px;padding:28px}.newsletter form{display:flex;gap:10px;flex-wrap:wrap}.newsletter input{flex:1;min-width:240px;padding:13px;border:1px solid #ccc;border-radius:8px}
+footer{background:var(--deep);color:#ddd;margin-top:40px;padding:36px 0}footer a{color:#fff}
+.admin{background:#fff8f8;border:1px dashed var(--red);border-radius:12px;padding:18px;margin:24px 0}
+.admin input,.admin select,.admin textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px}
+@media(max-width:850px){.hero,.programme{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.brand h1{font-size:36px}.search{margin:0;width:100%}.brand{flex-wrap:wrap}}
+</style></head><body>
+<div class="top"><div class="wrap"><span id="today"></span><span>International Edition • English</span></div></div>
+<header><div class="wrap brand">
+<a href="#" aria-label="Sarhad News home"><img src="assets/logo.png" alt="SARHAD NEWS logo"></a>
+<div><h1>SARHAD NEWS</h1><p>FACTS FIRST. THE WORLD INFORMED.</p></div>
+<form class="search" role="search" onsubmit="return doSearch(event)"><label class="sr" for="q">Search news</label><input id="q" type="search" placeholder="Search news…" aria-label="Search news"><button>Search</button></form>
+</div></header>
+<nav aria-label="Main navigation"><div class="wrap" id="nav"></div></nav>
+<div class="breaking" role="region" aria-label="Breaking news"><div class="wrap"><b>BREAKING</b><span id="breakingText">SAMPLE — Breaking news area. Replace with verified, approved updates only.</span></div></div>
+<main class="wrap">
+<p class="sample"><b>Development preview:</b> All stories below are clearly labelled SAMPLE content. No real breaking news, reporters, awards or audience statistics are claimed.</p>
+<div id="searchResults" aria-live="polite"></div>
+<div class="hero"><article class="lead" id="lead"></article>
+<aside aria-labelledby="topHeadlines"><p class="kicker">Top World Headlines</p><h2 id="topHeadlines" style="font-size:26px">Most Read</h2><div class="list" id="topList"></div></aside></div>
+<div id="sections"></div>
+
+<section aria-labelledby="videos"><p class="kicker">Watch</p><h2 id="videos">Featured Videos</h2><div class="grid" id="videoGrid"></div></section>
+<section aria-labelledby="programme"><div class="programme"><div><p class="kicker">Programme</p><h2 id="programme">SARHAD NEWS World Update</h2>
+<p>Our daily international bulletin from the Orbital Studio — world headlines, regional voices and verified reporting.</p>
+<p class="meta" style="color:#ccc">SAMPLE programme information during development.</p><button onclick="alert('SAMPLE: World Update player will connect here.')">Watch World Update</button></div>
+<img src="assets/studio.jpg" alt="SARHAD NEWS Orbital Studio"></div></section>
+
+<section class="newsletter" aria-labelledby="newsletter"><h2 id="newsletter">Newsletter</h2>
+<p>Get the day's verified headlines in your inbox. SAMPLE signup during development.</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<b>Thank you — SAMPLE signup recorded locally.</b>';localStorage.setItem('sarhad-newsletter',document.getElementById('email')?.value||'saved')">
+<label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"><button>Subscribe</button></form></section>
+
+<section aria-labelledby="social"><h2 id="social">Follow SARHAD NEWS</h2>
+<p><a href="https://www.facebook.com/thesarhadnews" target="_blank" rel="noopener">Facebook</a> •
+<a href="https://www.youtube.com/@thesarhadnews" target="_blank" rel="noopener">YouTube</a> •
+<a href="https://x.com/sarhad_news" target="_blank" rel="noopener">X</a> •
+<a href="https://www.tiktok.com/@sarhad_news" target="_blank" rel="noopener">TikTok</a> •
+<a href="https://www.instagram.com/sarhadnews7" target="_blank" rel="noopener">Instagram</a></p></section>
+
+<details class="admin"><summary><b>CMS Admin — add article (approved + published only appear)</b></summary>
+<p><small>Local CMS demo with persistent browser storage. Connect this form to your production CMS API later; homepage filter already enforces approved + published.</small></p>
+<label>Headline<input id="aTitle"></label><label>Category<select id="aCat"></select></label>
+<label>Summary<textarea id="aSummary" rows="3"></textarea></label>
+<label>Author<input id="aAuthor" value="Muhammad Arif, Founder"></label>
+<label>Source<input id="aSource" value="SARHAD NEWS"></label>
+<label>Status<select id="aStatus"><option>Draft</option><option>Approved</option><option>Published</option><option>Approved + Published</option></select></label>
+<button onclick="addArticle()">Save Article</button></details>
+</main>
+<footer><div class="wrap"><h2 style="color:#fff">SARHAD NEWS</h2>
+<p>Facts First. The World Informed.</p>
+<p><a href="#world">World</a> • <a href="#politics">Politics</a> • <a href="#business">Business</a> • <a href="#technology">Technology</a> • <a href="#sports">Sports</a> • <a href="#climate">Climate</a> • <a href="#investigations">Investigations</a></p>
+<p><small>© <span id="year"></span> SARHAD NEWS. Sample homepage during development. Editorial standards: verified facts, labelled allegations, source attribution, corrections.</small></p></div></footer>
+<script>
+const CATEGORIES=[['world.html','World'],['politics.html','Politics'],['business.html','Business'],['technology.html','Technology'],['sports.html','Sports'],['climate.html','Climate'],['investigations.html','Investigations'],['videos.html','Video News'],['live.html','Live Updates'],['about.html','About'],['contact.html','Contact']];
+const SAMPLE=[
+{id:1,cat:'world',title:'SAMPLE Lead Story: Global Headline Placeholder',summary:'Sample summary for the main international lead story. Replace with an approved, published article from the CMS.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/studio.jpg',status:'Approved + Published',lead:true},
+{id:2,cat:'world',title:'SAMPLE World Headline One',summary:'Sample world news summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/breaking.png',status:'Approved + Published'},
+{id:3,cat:'latest',title:'SAMPLE Latest Update',summary:'Sample latest news summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/studio.jpg',status:'Approved + Published'},
+{id:4,cat:'politics',title:'SAMPLE Politics and Current Affairs Story',summary:'Sample politics summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/breaking.png',status:'Approved + Published'},
+{id:5,cat:'business',title:'SAMPLE Business and Economy Story',summary:'Sample business summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/studio.jpg',status:'Approved + Published'},
+{id:6,cat:'technology',title:'SAMPLE Technology and Science Story',summary:'Sample technology summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/breaking.png',status:'Approved + Published'},
+{id:7,cat:'sports',title:'SAMPLE Sports Story',summary:'Sample sports summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/studio.jpg',status:'Approved + Published'},
+{id:8,cat:'climate',title:'SAMPLE Climate and Environment Story',summary:'Sample climate summary.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/breaking.png',status:'Approved + Published'},
+{id:9,cat:'investigations',title:'SAMPLE Investigation Placeholder',summary:'Sample investigations summary. Evidence and sources will be shown here.',author:'Sample Author',source:'Sample Source',date:'2026-12-27',img:'assets/studio.jpg',status:'Approved + Published'},
+{id:10,cat:'world',title:'DRAFT — Should Not Appear',summary:'Draft filter test.',author:'Sample',source:'Sample',date:'2026-12-27',img:'assets/studio.jpg',status:'Draft'}
+];
+let cms=JSON.parse(localStorage.getItem('sarhad-cms-articles')||'[]');
+function articles(){return [...cms,...SAMPLE].filter(a=>a.status==='Approved + Published')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(a){return `<article class="card"><a href="#article-${a.id}" onclick="openArticle(${a.id});return false"><img src="${a.img}" alt="Featured image for ${esc(a.title)}" loading="lazy"><p class="kicker">${esc(a.cat)}</p><h3>${esc(a.title)}</h3></a><p>${esc(a.summary)}</p><p class="meta">By ${esc(a.author)} • Source: ${esc(a.source)} • <time datetime="${a.date}">${a.date}</time></p></article>`}
+function render(){
+ const arts=articles(),lead=arts.find(a=>a.lead)||arts[0];
+ document.getElementById('lead').innerHTML=lead?`<a href="#article-${lead.id}" onclick="openArticle(${lead.id});return false"><img src="${lead.img}" alt="Lead story featured image"><p class="kicker">Main International Lead Story</p><h2>${esc(lead.title)}</h2></a><p>${esc(lead.summary)}</p><p class="meta">By ${esc(lead.author)} • Source: ${esc(lead.source)} • ${lead.date}</p>`:'No approved published articles.';
+ document.getElementById('topList').innerHTML=arts.slice(0,5).map(a=>`<article><a href="#article-${a.id}" onclick="openArticle(${a.id});return false"><h3>${esc(a.title)}</h3></a><p class="meta">${esc(a.cat)} • ${a.date}</p></article>`).join('');
+ const names={latest:'Latest News',politics:'Politics and Current Affairs',business:'Business and Economy',technology:'Technology and Science',sports:'Sports',climate:'Climate and Environment',investigations:'Investigations',world:'World News'};
+ document.getElementById('sections').innerHTML=['latest','politics','business','technology','sports','climate','investigations'].map(cat=>{
+  const items=arts.filter(a=>a.cat===cat); const show=items.length?items:arts.slice(1,4);
+  return `<section id="${cat}" aria-labelledby="h-${cat}"><p class="kicker">${cat}</p><h2 id="h-${cat}">${names[cat]}</h2><div class="grid">${show.slice(0,3).map(card).join('')}</div></section>`}).join('');
+ document.getElementById('videoGrid').innerHTML=arts.slice(0,3).map(a=>`<article class="card"><img src="${a.img}" alt="Video thumbnail" loading="lazy"><h3>▶ SAMPLE Video: ${esc(a.title)}</h3><p class="meta">Source: ${esc(a.source)} • ${a.date}</p></article>`).join('');
+}
+function openArticle(id){const a=articles().find(x=>x.id===id);if(!a)return;
+ document.getElementById('searchResults').innerHTML=`<article class="card" id="article-${a.id}"><p class="kicker">${esc(a.cat)}</p><h2>${esc(a.title)}</h2><img src="${a.img}" style="width:100%;border-radius:12px" alt="Article featured image"><p>${esc(a.summary)}</p><p class="meta">By ${esc(a.author)} • Source: ${esc(a.source)} • Published ${a.date} • Status: ${a.status}</p><button onclick="document.getElementById('searchResults').innerHTML=''">Close article</button></article>`;
+ window.scrollTo({top:0,behavior:'smooth'})}
+function doSearch(e){e.preventDefault();const q=document.getElementById('q').value.toLowerCase();
+ const hits=articles().filter(a=>(a.title+a.summary+a.cat).toLowerCase().includes(q));
+ document.getElementById('searchResults').innerHTML=`<section><h2>Search results (${hits.length})</h2><div class="grid">${hits.map(card).join('')||'<p>No approved published articles found.</p>'}</div></section>`;return false}
+function addArticle(){const a={id:Date.now(),title:document.getElementById('aTitle').value,cat:document.getElementById('aCat').value,summary:document.getElementById('aSummary').value,author:document.getElementById('aAuthor').value,source:document.getElementById('aSource').value,date:new Date().toISOString().slice(0,10),img:'assets/studio.jpg',status:document.getElementById('aStatus').value};
+ if(!a.title){alert('Enter headline');return}cms.unshift(a);localStorage.setItem('sarhad-cms-articles',JSON.stringify(cms));render();alert(a.status==='Approved + Published'?'Published on homepage.':'Saved — not shown until Approved + Published.')}
+document.getElementById('nav').innerHTML='<a href="index.html">Home</a>'+CATEGORIES.map(c=>`<a href="${c[0]}">${c[1]}</a>`).join('');
+document.getElementById('aCat').innerHTML=CATEGORIES.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script></body></html>

@@ -1,0 +1,41 @@
+OFFICIAL_DIRS 32
+official-assignment-system 3
+official-audience-system 4
+official-breaking 7
+official-breaking-monitoring 6
+official-closing 2
+official-cms-admin 4
+official-command-center 4
+official-content-calendar 4
+official-correspondent-system 4
+official-daily-workflow 4
+official-editorial-planning 5
+official-editorial-standards 5
+official-intelligence-center 6
+official-legal-system 4
+official-live-system 5
+official-logo 41
+official-lower-thirds 10
+official-meta-system 7
+official-opening 3
+official-org-structure 4
+official-revenue-system 4
+official-seo-system 4
+official-social-brand 12
+official-social-dashboard 4
+official-social-templates 9
+official-ticker 6
+official-tiktok-x-system 7
+official-translation-system 4
+official-tv-system 5
+official-video-templates 4
+official-website 22
+official-youtube-system 7
+OFFICIAL_HTML 35
+JS_BAD []
+MISSING_LINKS 0
+SECRET_PATTERN_FILES []
+MEDIA SARHAD-NEWS-WORLD-UPDATE-OFFICIAL-OPENING-1920x1080.mp4 {     "streams": [         {             "codec_type": "video",             "width": 1920,             "height": 1080         },         {             "codec_type": "audio"         }     ],     "format": {         "duration": "14.000000",         "size": "14206774"     } }  
+MEDIA SARHAD-NEWS-WORLD-UPDATE-OFFICIAL-CLOSING-1920x1080.mp4 {     "streams": [         {             "codec_type": "video",             "width": 1920,             "height": 1080         },         {             "codec_type": "audio"         }     ],     "format": {         "duration": "7.000000",         "size": "8009639"     } }  
+ZIPS 28 BAD []
+WEBSITE_PAGES ['404.html', 'about.html', 'business.html', 'climate.html', 'contact.html', 'editorial-policy.html', 'index.html', 'investigations.html', 'live.html', 'politics.html', 'sports.html', 'technology.html', 'videos.html', 'world.html']

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Editorial Standards, Ethics & Journalism Policy Center</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1150px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #0001;margin:12px 0}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.policy{border-left:6px solid #cc0c21;background:#f8f9fb;padding:14px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:70px}nav a{margin-right:12px;color:#cc0c21;font-weight:700}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Editorial Standards, Ethics & Journalism Policy Center — Facts First. The World Informed.</div></div></header>
+<main>
+<nav class="card"><a href="#policies">Policies</a><a href="#public">Public Transparency</a><a href="#ack">Acknowledgement</a><a href="#corrections">Corrections</a><a href="#versions">Versions</a></nav>
+<section class="card"><h2>Official Editorial Constitution</h2><p><b>Motto: “Facts First. The World Informed.”</b></p>
+<p><b>Accuracy</b> — verified facts, correct context. <b>Independence</b> — no political/corporate/advertiser control. <b>Fairness</b> — relevant voices and right of reply. <b>Transparency</b> — sources, uncertainty, corrections visible. <b>Accountability</b> — editors responsible, errors owned. <b>Public interest</b> — reporting that serves people, not spectacle. <b>Human dignity</b> — respect victims, privacy, vulnerable people. <b>Responsible journalism</b> — speed never overrides accuracy or safety.</p>
+<p class="small">Founder-led today, designed for a future international newsroom. No invented memberships, awards, certifications, regulatory approvals or partnerships.</p></section>
+<section class="card" id="policies"><h2>Policy Library</h2><input id="search" placeholder="Search policies" oninput="render()" style="width:60%"><select id="filter" onchange="render()"><option value="">All policies</option></select><div id="list"></div></section>
+<section class="card" id="public"><h2>Public Transparency Page</h2><p>SARHAD NEWS is a founder-led English-language digital news network. Our mission is accurate, independent, fair reporting in the public interest. We verify original sources, seek primary evidence, corroborate important claims, distinguish confirmed facts from allegations, and communicate uncertainty. Corrections are visible and preserved; readers can report concerns below. News, opinion, analysis and sponsored content are clearly distinguished and labelled; advertising never controls journalism.</p></section>
+<section class="card" id="ack"><h2>Policy Acknowledgement & Enforcement</h2>
+<select id="role"><option>Founder / Editor</option><option>Contributor</option><option>Staff (future)</option><option>Public reader</option></select>
+<input id="ackName" placeholder="Full name"><label class="small"><input type="checkbox" id="ackCheck"> I have read and acknowledge Editorial Standards v1.0</label>
+<button onclick="acknowledge()">Record acknowledgement</button><div id="acks"></div>
+<p class="small">No person is claimed to have accepted until they actually record acknowledgement here.</p></section>
+<section class="card" id="corrections"><h2>Report a Possible Error / Correction</h2>
+<input id="corrTitle" placeholder="Article/video title or URL" style="width:94%"><textarea id="corrText" placeholder="What may be wrong? Evidence/source link"></textarea>
+<input id="corrContact" placeholder="Contact (optional)"><button onclick="reportCorrection()">Submit correction report</button><div id="corrs"></div>
+<p class="small">Material corrections explained, original details recorded, history preserved, corrections distinguished from updates. Never silently remove material errors.</p></section>
+<section class="card" id="versions"><h2>Version History</h2><div id="versionList"></div>
+<input id="changeNote" placeholder="Change log note (Founder/Editor only)" style="width:65%"><button class="ghost" onclick="addVersion()">Add version note</button></section>
+</main>
+<script>
+const POLICIES=[
+['News Verification Policy','Identify original source; check credibility; seek primary evidence; corroborate important claims independently; verify dates, locations, names, figures, context; distinguish confirmed facts from allegations; communicate uncertainty; never fabricate. Social posts and anonymous tips are leads, not evidence.'],
+['Source and Attribution Policy','Named sources preferred. Anonymous only when necessary, editor documents why, identity protected. Government statements attributed as claims, official documents checked for authenticity/context, experts identified by expertise, eyewitnesses corroborated, social material verified for origin/date/place, leaked documents authenticated and legally/ethically reviewed.'],
+['Independence and Conflict of Interest','Political, corporate and advertiser independence. Declare financial conflicts, gifts/hospitality, personal relationships, sponsored content and affiliations. Advertising, sponsored material, opinion and independent journalism clearly separated and labelled.'],
+['Fairness and Right of Reply','For serious allegations seek subject response, allow reasonable time, represent responses accurately, include context, avoid prejudging guilt, document attempts.'],
+['Breaking News Policy','1 Receive information. 2 Assess source reliability. 3 Verify essential facts. 4 Editorial approval. 5 Publish only sufficiently verified. 6 Update as facts emerge. 7 Correct transparently. Speed never overrides accuracy.'],
+['AI-Assisted Journalism Policy','AI may assist research, transcription, translation, summarization, organization. AI claims independently verified. Never fabricate quotes, sources, images, interviews, statistics. No AI news without human editorial review. Protect confidential sources/unpublished material. Disclose synthetic/materially AI-generated media when relevant. Human editors responsible.'],
+['Photography, Video and Copyright Policy','Verify photo/video origin, date, place, context. No manipulation presented as authentic; illustrative/AI visuals labelled. Copyright/licensing and attribution required. Graphic content restrained with warnings. Consent and privacy respected.'],
+['Sensitive Journalism Policy','Extra review for children/minors, victims of violence, sexual violence, suicide/self-harm, terrorism/violent incidents, conflict/war, medical/public-health claims, private individuals, vulnerable communities. Minimize harm, protect dignity and safety.'],
+['Corrections and Accountability Policy','Visible correction mechanism, original publication details recorded, material corrections explained, history preserved, corrections distinguished from updates, readers may report errors. Never silently remove material errors.'],
+['Editorial Approval and Enforcement','Founder/editor approves official policies. Contributors and future staff acknowledge before work. Version history, effective/review dates and change logs maintained. Breaches reviewed by editor; serious breaches may suspend assignments/publication.']
+];
+let acks=JSON.parse(localStorage.getItem('sarhad-policy-acks')||'[]');
+let corrs=JSON.parse(localStorage.getItem('sarhad-corrections')||'[]');
+let versions=JSON.parse(localStorage.getItem('sarhad-policy-versions')||JSON.stringify([{v:'1.0',effective:'2026-12-27',review:'2027-06-27',note:'Initial Editorial Standards, Ethics & Journalism Policy Center.'}]));
+const $=id=>document.getElementById(id);
+POLICIES.forEach(p=>$('filter').innerHTML+=`<option>${p[0]}</option>`);
+function persist(){localStorage.setItem('sarhad-policy-acks',JSON.stringify(acks));localStorage.setItem('sarhad-corrections',JSON.stringify(corrs));localStorage.setItem('sarhad-policy-versions',JSON.stringify(versions))}
+function acknowledge(){if(!$('ackName').value.trim()||!$('ackCheck').checked)return alert('Name + acknowledgement checkbox required.');acks.unshift({name:$('ackName').value,role:$('role').value,version:'1.0',at:new Date().toISOString()});persist();render()}
+function reportCorrection(){if(!$('corrTitle').value.trim()||!$('corrText').value.trim())return alert('Article + possible error required.');corrs.unshift({title:$('corrTitle').value,text:$('corrText').value,contact:$('corrContact').value,status:'Received — editor review',at:new Date().toISOString()});persist();render()}
+function addVersion(){if($('role').value!=='Founder / Editor')return alert('Blocked: Founder/Editor only.');if(!$('changeNote').value.trim())return;versions.unshift({v:'1.'+versions.length,effective:new Date().toISOString().slice(0,10),review:'6 months',note:$('changeNote').value});persist();render()}
+function render(){
+ let list=POLICIES.filter(p=>(p[0]+p[1]).toLowerCase().includes($('search').value.toLowerCase())&&(!$('filter').value||p[0]===$('filter').value));
+ $('list').innerHTML=list.map(p=>`<div class="policy"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')||'<p>No policy matches.</p>';
+ $('acks').innerHTML=acks.map(a=>`<div class="small">✅ ${a.name} (${a.role}) acknowledged v${a.version} — ${a.at}</div>`).join('')||'<p class="small">No acknowledgements recorded yet.</p>';
+ $('corrs').innerHTML=corrs.map(c=>`<div class="policy"><b>${c.title}</b> — ${c.status}<br><span class="small">${c.text} • ${c.at}</span></div>`).join('')||'<p class="small">No correction reports yet.</p>';
+ $('versionList').innerHTML=versions.map(v=>`<div class="small"><b>v${v.v}</b> effective ${v.effective}, review ${v.review} — ${v.note}</div>`).join('');
+}
+render();
+</script></body></html>

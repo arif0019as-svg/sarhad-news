@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Editorial Command Center</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:60px}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:12px 16px;border-radius:10px;margin:5px;text-decoration:none;font-weight:700}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Professional Newsroom Editorial Command Center — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Founder-operated:</b> figures come from genuine local records across modules when opened on same origin; no invented staff/stories/audience/revenue. Production secure login/API/database/backup requires backend. Priority never overrides verification. Never auto-publish breaking.</div>
+<section class="card"><select id="role"><option>Founder / Editor-in-Chief</option><option>Editor</option><option>Producer</option><option>Viewer</option></select><span class="small">Only Founder/Editor approve/publish.</span> <button class="ghost" onclick="render()">Refresh module data</button></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Central Newsroom Workspace — Real Modules</h2><div id="modules"></div>
+<p class="small">Links open actual official module files. Shared local records integrate when served from same origin/folder structure.</p></section>
+<section class="card"><h2>Complete News Production Workflow</h2>
+<input id="sTitle" placeholder="Story / lead title" style="width:94%"><select id="sStage"></select>
+<select id="sPriority"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select>
+<input id="sReason" placeholder="Priority reason"><input id="sAssignee" value="Muhammad Arif (Founder)" placeholder="Assigned person">
+<input id="sDeadline" type="datetime-local"><select id="sCategory"><option>World</option><option>Politics</option><option>Business</option><option>Technology</option><option>Sports</option><option>Climate</option><option>Investigations</option><option>Breaking</option></select>
+<textarea id="sNotes" placeholder="Sources, evidence, verification, legal, editorial notes (protected)"></textarea>
+<label class="small"><input type="checkbox" id="sVerified"> Facts independently verified</label>
+<label class="small"><input type="checkbox" id="sLegal"> Legal review completed / not required</label>
+<label class="small"><input type="checkbox" id="sHighRisk"> High-risk story</label><br>
+<button onclick="saveStory()">Register / Save story</button><div id="stories"></div></section>
+<section class="card"><h2>Breaking News Command View</h2><div id="breaking"></div>
+<p class="small">Confirmed vs unconfirmed separated in notes; original sources, verification, assigned editor, decision, update history recorded per story.</p></section>
+<section class="card"><h2>Editorial Calendar</h2><select id="calView" onchange="render()"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>List</option></select><div id="calendar"></div>
+<p class="small">Coverage, deadlines, reviews, publication, video and social schedules from genuine story/task records.</p></section>
+<section class="card"><h2>Newsroom Tasks</h2>
+<input id="tTitle" placeholder="Task title"><input id="tDesc" placeholder="Description"><input id="tAssignee" value="Muhammad Arif (Founder)">
+<select id="tPriority"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select>
+<input id="tDue" type="datetime-local"><input id="tStory" placeholder="Related story">
+<select id="tStatus"><option>To do</option><option>In progress</option><option>Blocked</option><option>Completed</option></select>
+<button onclick="saveTask()">Add task</button><div id="tasks"></div></section>
+<section class="card"><h2>Corrections & Updates</h2><input id="corrStory" placeholder="Published story"><input id="corrText" placeholder="Correction/update details" style="width:55%"><button onclick="addCorrection()">Record correction</button><div id="corrections"></div></section>
+<section class="card"><h2>Performance & Operational Analytics</h2><div id="analytics"></div>
+<p class="small">Actual recorded operations only. No invented readership/reach/revenue/engagement.</p></section>
+<section class="card"><h2>Notifications & Reminders</h2><div id="notifications"></div>
+<p class="small">Generated only from actual pending approvals, deadlines, legal/high-risk, breaking and task records.</p></section>
+<section class="card"><h2>Activity History & Audit</h2><div id="history"></div>
+<p class="small">Secure login, protected notes, secure APIs, backups, recovery require production backend.</p></section>
+</main>
+<script>
+const STAGES=['1 Lead discovered','2 Lead registered','3 Importance evaluated','4 Assigned for research','5 Sources/evidence collected','6 Facts verified','7 Article drafted','8 Editorial review','9 Legal review','10 Final approval','11 Published','12 Social distribution','13 Performance monitored','14 Corrections/updates','Rejected'];
+const MODULES=[
+['Global Monitoring & Intelligence','../official-intelligence-center/intelligence.html'],
+['Breaking Monitoring','../official-breaking-monitoring/monitoring.html'],
+['Editorial Planning','../official-editorial-planning/DAILY-EDITORIAL-PLAN-TEMPLATE.md'],
+['Assignment Management','../official-assignment-system/index.html'],
+['Contributor Management','../official-correspondent-system/correspondents.html'],
+['Daily Workflow / Fact-checking','../official-daily-workflow/workflow.html'],
+['Editorial Standards','../official-editorial-standards/standards.html'],
+['Legal & Risk','../official-legal-system/legal.html'],
+['CMS Publishing','../official-cms-admin/admin.html'],
+['Social Dashboard','../official-social-dashboard/social.html'],
+['Content Calendar','../official-content-calendar/calendar.html'],
+['Translation','../official-translation-system/translation.html'],
+['YouTube System','../official-youtube-system/youtube.html'],
+['Facebook/Instagram','../official-meta-system/meta.html'],
+['TikTok/X','../official-tiktok-x-system/tiktok-x.html'],
+['Website','../official-website/index.html']];
+let stories=JSON.parse(localStorage.getItem('sarhad-command-stories')||'[]');
+let tasks=JSON.parse(localStorage.getItem('sarhad-command-tasks')||'[]');
+let corrections=JSON.parse(localStorage.getItem('sarhad-command-corrections')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-command-logs')||'[]');
+const $=id=>document.getElementById(id);
+STAGES.forEach(s=>$('sStage').innerHTML+=`<option>${s}</option>`);
+$('modules').innerHTML=MODULES.map(m=>`<a class="mod" href="${m[1]}" target="_blank">${m[0]}</a>`).join('');
+function arr(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
+function persist(){localStorage.setItem('sarhad-command-stories',JSON.stringify(stories));localStorage.setItem('sarhad-command-tasks',JSON.stringify(tasks));localStorage.setItem('sarhad-command-corrections',JSON.stringify(corrections));localStorage.setItem('sarhad-command-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function isEditor(){return ['Founder / Editor-in-Chief','Editor'].includes($('role').value)}
+function saveStory(){
+ const stage=$('sStage').value;
+ if(!$('sTitle').value.trim())return alert('Story title required.');
+ if(['10 Final approval','11 Published'].includes(stage)&&!isEditor())return alert('Blocked: only authorized editor approves/publishes.');
+ if(['10 Final approval','11 Published'].includes(stage)&&!$('sVerified').checked)return alert('Blocked: verification required, priority never overrides.');
+ if($('sHighRisk').checked&&['10 Final approval','11 Published'].includes(stage)&&!$('sLegal').checked)return alert('Blocked: high-risk requires additional/legal review.');
+ stories.unshift({id:Date.now(),title:$('sTitle').value,stage,priority:$('sPriority').value,reason:$('sReason').value,assignee:$('sAssignee').value,deadline:$('sDeadline').value,category:$('sCategory').value,notes:$('sNotes').value,verified:$('sVerified').checked,legal:$('sLegal').checked,highRisk:$('sHighRisk').checked,created:new Date().toISOString(),history:[stage+' '+new Date().toISOString()]});
+ log('Story '+stage+': '+$('sTitle').value);persist();render();
+}
+function moveStory(id,stage){
+ if(['10 Final approval','11 Published'].includes(stage)&&!isEditor())return alert('Blocked: unauthorized approval/publish.');
+ const s=stories.find(x=>x.id===id);
+ if(stage==='11 Published'&&s.stage!=='10 Final approval')return alert('Blocked: drafts/submitted cannot publish without final approval.');
+ if(['10 Final approval','11 Published'].includes(stage)&&!s.verified)return alert('Blocked: verification incomplete.');
+ if(s.highRisk&&['10 Final approval','11 Published'].includes(stage)&&!s.legal)return alert('Blocked: high-risk legal review required.');
+ s.stage=stage;s.history.push(stage+' '+new Date().toISOString());log('Story '+stage+': '+s.title);persist();render();
+}
+function setPriority(id,p){if(!isEditor())return alert('Editor only.');const s=stories.find(x=>x.id===id);const reason=prompt('Reason for priority change');if(reason===null)return;s.priority=p;s.reason=reason;log('Priority '+p+': '+s.title+' — '+reason);persist();render()}
+function saveTask(){if(!$('tTitle').value.trim())return;tasks.unshift({id:Date.now(),title:$('tTitle').value,desc:$('tDesc').value,assignee:$('tAssignee').value,priority:$('tPriority').value,due:$('tDue').value,story:$('tStory').value,status:$('tStatus').value,history:[]});log('Task: '+$('tTitle').value);persist();render()}
+function moveTask(id,status){const t=tasks.find(x=>x.id===id);t.status=status;t.history.push(status+' '+new Date().toISOString());log('Task '+status+': '+t.title);persist();render()}
+function addCorrection(){corrections.unshift({story:$('corrStory').value,text:$('corrText').value,at:new Date().toISOString(),status:'Pending review'});log('Correction recorded: '+$('corrStory').value);persist();render()}
+function render(){
+ const leads=arr('sarhad-intel-leads'),workflow=arr('sarhad-workflow-stories'),cms=arr('sarhad-cms-admin-articles'),social=arr('sarhad-social-posts'),legal=arr('sarhad-legal-risks');
+ const stageCount=n=>stories.filter(s=>s.stage.startsWith(n)).length;
+ const total=stories.length+leads.length+workflow.length+cms.length;
+ $('stats').innerHTML=[['Total stories/leads',total],['New leads',leads.filter(l=>l.status==='New Lead').length+stageCount('1')],['Under research',stageCount('4')+stageCount('5')],['Awaiting verification',leads.filter(l=>l.status.includes('Verification')).length+stageCount('6')],['Awaiting approval',stageCount('8')+stageCount('9')],['Approved',stageCount('10')],['Published',stageCount('11')+cms.filter(a=>a.status==='PUBLISHED').length],['Scheduled',social.filter(p=>p.status==='SCHEDULED').length],['Breaking developments',stories.filter(s=>s.category==='Breaking'||s.priority==='Critical').length],['Pending corrections',corrections.filter(c=>c.status.includes('Pending')).length],['Outstanding tasks',tasks.filter(t=>t.status!=='Completed').length],['Legal risks',legal.length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('stories').innerHTML=stories.map(s=>`<div class="item"><b>${s.title}</b> — ${s.stage} • ${s.priority}${s.highRisk?' ⚠️ high-risk':''}<br><span class="small">${s.category} • ${s.assignee} • Deadline ${s.deadline||'—'} • Verified ${s.verified?'yes':'no'} • Legal ${s.legal?'yes':'no'} • Priority reason: ${s.reason}</span><br><span class="small">${s.notes}</span><br>${STAGES.slice(0,14).map(st=>`<button class="ghost" onclick="moveStory(${s.id},'${st}')">${st.split(' ')[0]}</button>`).join('')}<br>${['Critical','High','Medium','Low'].map(p=>`<button class="ghost" onclick="setPriority(${s.id},'${p}')">${p}</button>`).join('')}<div class="small">History: ${s.history.join(' → ')}</div></div>`).join('')||'<p class="small">No command stories yet.</p>';
+ let breaking=stories.filter(s=>s.category==='Breaking'||['Critical','High'].includes(s.priority));
+ $('breaking').innerHTML=breaking.map(s=>`<div class="item"><b>${s.title}</b> — ${s.stage}<br><span class="small">Editor ${s.assignee} • Verified ${s.verified?'CONFIRMED facts recorded':'UNCONFIRMED — do not publish as confirmed'} • Notes: ${s.notes} • History: ${s.history.join(' → ')}</span></div>`).join('')||'<p class="small">No breaking developments recorded.</p>';
+ $('calendar').innerHTML=[...stories.filter(s=>s.deadline).map(s=>`<div class="small">${$('calView').value}: ${s.deadline} — STORY ${s.title} (${s.stage})</div>`),...tasks.filter(t=>t.due).map(t=>`<div class="small">${$('calView').value}: ${t.due} — TASK ${t.title} (${t.status})</div>`)].join('')||'<p class="small">No scheduled items.</p>';
+ $('tasks').innerHTML=tasks.map(t=>`<div class="item"><b>${t.title}</b> — ${t.status} • ${t.priority}<br><span class="small">${t.desc} • ${t.assignee} • Due ${t.due||'—'} • Story ${t.story} • History ${(t.history||[]).join('; ')}</span><br><button class="ghost" onclick="moveTask(${t.id},'In progress')">Start</button><button onclick="moveTask(${t.id},'Completed')">Complete</button></div>`).join('')||'<p class="small">No tasks.</p>';
+ $('corrections').innerHTML=corrections.map(c=>`<div class="item"><b>${c.story}</b> — ${c.status}<br><span class="small">${c.text} • ${c.at}</span></div>`).join('')||'<p class="small">No corrections.</p>';
+ const cats={};stories.forEach(s=>cats[s.category]=(cats[s.category]||0)+1);
+ $('analytics').innerHTML=`<p class="small">Stories produced: ${stories.length} • Published: ${stageCount('11')} • Verification complete: ${stories.filter(s=>s.verified).length}/${stories.length} • Corrections: ${corrections.length} • Categories: ${JSON.stringify(cats)} • Social records: ${social.length} • Contributor submissions: ${arr('sarhad-contrib-submissions').length}</p>`;
+ let notes=[];
+ stories.filter(s=>s.stage.startsWith('8')||s.stage.startsWith('9')).forEach(s=>notes.push('Pending approval/legal: '+s.title));
+ stories.filter(s=>s.deadline&&new Date(s.deadline)<new Date(Date.now()+864e5)&&!s.stage.startsWith('11')).forEach(s=>notes.push('Deadline approaching: '+s.title+' '+s.deadline));
+ breaking.forEach(s=>notes.push('Breaking development: '+s.title));
+ tasks.filter(t=>t.status!=='Completed').forEach(t=>notes.push('Outstanding task: '+t.title));
+ $('notifications').innerHTML=notes.map(n=>`<div class="small">🔔 ${n}</div>`).join('')||'<p class="small">No notifications from actual records.</p>';
+ $('history').innerHTML=logs.slice(0,50).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No activity yet.</p>';
+}
+render();
+</script></body></html>

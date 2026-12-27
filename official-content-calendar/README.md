@@ -1,0 +1,3 @@
+# SARHAD NEWS Content Calendar
+Open calendar.html. Daily/weekly/monthly/list, platform/category/status filters, 10 categories, 8 statuses, multi-platform entries, PKT/UTC/international timezones displayed per post, safeguards, duplicate prevention, activity history, persistent localStorage, responsive.
+Only APPROVED can schedule/publish; breaking requires verification. Analytics from real entries only. Notifications are in-app reminders (upcoming/pending/missed); failed publishing is handled in Social Dashboard/manual workflow — calendar does not claim API publishing. Admin protection: local founder tool; production needs server auth.

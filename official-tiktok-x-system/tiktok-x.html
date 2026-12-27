@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — TikTok & X Management</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1200px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:70px}.img{width:260px;max-width:90%;border-radius:10px;margin:6px}.post{border:1px solid #ccd;border-radius:10px;padding:10px;margin:8px 0}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">TikTok & X — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>TikTok/X APIs not connected to this dashboard:</b> status honest, publish attempts fail with manual instructions, analytics empty until authorized OAuth connection. Protect tokens server-side, respect permissions/rate limits. Never claim connected/published without confirmation.</div>
+<section class="grid">
+<div class="card"><h2>TikTok Workspace</h2><img class="img" src="tiktok-profile-1080x1080.png"><p class="small">@sarhad_news • Bio: English-language global news. Facts First. The World Informed. • Website only when real • Status: <b>Requires connection</b> • Publishing: manual until API permission</p><p class="small">Formats: Breaking Shorts, World Updates, Explainers, Technology, Business, Sports, Interview Clips, Global Developments, Educational, Special Reports.</p></div>
+<div class="card"><h2>X Workspace</h2><img class="img" src="x-profile-800x800.png"><img class="img" src="x-header-1500x500.png"><p class="small">@sarhad_news • Bio: English-language global news. Facts First. The World Informed. • Website only when real • Status: <b>Requires connection</b> • Recent updates: none synced</p><p class="small">Formats: Breaking, Headlines, Live Updates, Politics, Business, Technology, Sports, Explainers, Interview Announcements, Official Corrections.</p></div>
+</section>
+<section class="card"><select id="role"><option>Founder / Editor-in-Chief</option><option>Editor</option><option>Social Producer</option><option>Viewer</option></select><span class="small">Only Founder/Editor approve/publish.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>TikTok Video Production 9:16</h2><p class="small">Opening headline, presenter/voice-over, readable subtitles, supporting visuals, category, source attribution, closing identity. Reusable official studio v3 templates. Never unrelated footage for real event.</p>
+<input id="ttTitle" placeholder="TikTok video title" style="width:94%"><textarea id="ttCaption" placeholder="TikTok caption + hashtags"></textarea>
+<select id="ttFormat"></select><input id="ttSource" placeholder="Source references" style="width:94%"><input id="ttMedia" type="file" accept="video/*,image/*"><span class="small">Video/thumbnail preview file</span></section>
+<section class="card"><h2>X Composer</h2><textarea id="xText" placeholder="X post text (280 characters standard)" oninput="countX()"></textarea><div class="small" id="xCount">0 / 280</div>
+<input id="xLink" placeholder="Link / source attribution" style="width:94%"><input id="xMedia" type="file" accept="image/*,video/*">
+<select id="xType"><option>Post</option><option>Thread</option><option>Reply preparation</option><option>Quote-post preparation</option><option>Official Correction</option></select></section>
+<section class="card"><h2>X Breaking-News Thread Builder</h2><div id="thread"></div><button class="ghost" onclick="addPost()">Add post</button><p class="small">Never invent missing information. Confirmed vs developing clearly distinguished.</p></section>
+<section class="card"><h2>Save / Schedule / Publish</h2>
+<select id="platform"><option>TikTok</option><option>X</option><option>Both (separate captions)</option></select>
+<select id="status"><option>Draft</option><option>Pending approval</option><option>Approved</option><option>Scheduled</option><option>Published</option><option>Failed</option></select>
+<input id="when" type="datetime-local"><select id="tz"><option>Asia/Karachi (PKT)</option><option>UTC</option><option>America/Los_Angeles</option></select><br>
+<label class="small"><input type="checkbox" id="verified"> Verified sources</label>
+<label class="small"><input type="checkbox" id="rights"> Copyright/attribution checked</label>
+<label class="small"><input type="checkbox" id="sensitive"> Sensitive — extra review</label><br>
+<button onclick="save()">Save content</button><div id="items"></div>
+<p class="small">Manual publishing: TikTok app upload 9:16 with caption/cover; X app post/thread with source link. Confirm platform URL before marking published.</p></section>
+<section class="card"><h2>Combined Calendar</h2><select id="calView" onchange="render()"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>List</option></select><select id="calPlatform" onchange="render()"><option value="">All</option><option>TikTok</option><option>X</option></select><div id="calendar"></div><p class="small">PKT and UTC supported per item.</p></section>
+<section class="card"><h2>Engagement</h2><input id="engage" placeholder="Mention/reply/question/feedback/task" style="width:60%"><select id="engagePlatform"><option>TikTok</option><option>X</option></select><button onclick="addEngage()">Add</button><div id="engagements"></div><p class="small">Human approval sensitive replies. Never auto-endorse/repeat unverified claims. Moderation + follow-up tasks.</p></section>
+<section class="card"><h2>Analytics & Growth</h2><p class="small">Period: <b>Not connected</b>. TikTok views/likes/comments/shares/watch time/completion/followers/engagement and X performance only from authorized data. No fabricated analytics.</p>
+<p class="small"><b>TikTok growth:</b> clear opening headlines, concise explainers, subtitles, consistent quality, relevant topics, accurate storytelling. <b>X growth:</b> timely verified updates, informative threads, source links, meaningful discussion, transparent corrections, consistent reporting. No fake followers/bots/manipulation/spam/misinformation.</p></section>
+<section class="card"><h2>History</h2><div id="history"></div></section>
+</main>
+<script>
+const TT=['Breaking News Shorts','World News Updates','News Explainers','Technology News','Business Updates','Sports News','Interview Clips','Important Global Developments','Educational News Videos','Special Reports'];
+let items=JSON.parse(localStorage.getItem('sarhad-ttx-items')||'[]');
+let engagements=JSON.parse(localStorage.getItem('sarhad-ttx-engage')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-ttx-logs')||'[]');
+let thread=['POST 1 — Main verified headline','POST 2 — Background and context','POST 3 — Confirmed facts','POST 4 — Official statements / primary evidence','POST 5 — What remains unknown','POST 6 — Sources and further updates'];
+const $=id=>document.getElementById(id);
+TT.forEach(t=>$('ttFormat').innerHTML+=`<option>${t}</option>`);
+function persist(){localStorage.setItem('sarhad-ttx-items',JSON.stringify(items));localStorage.setItem('sarhad-ttx-engage',JSON.stringify(engagements));localStorage.setItem('sarhad-ttx-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canPublish(){return ['Founder / Editor-in-Chief','Editor'].includes($('role').value)}
+function countX(){$('xCount').textContent=$('xText').value.length+' / 280'+($('xText').value.length>280?' ⚠️ over standard limit':'')}
+function addPost(){thread.push('New post');renderThread()}
+function removePost(i){thread.splice(i,1);renderThread()}
+function renderThread(){$('thread').innerHTML=thread.map((p,i)=>`<div class="post"><b>Post ${i+1}</b> <input value="${p}" onchange="thread[${i}]=this.value" style="width:70%"><button class="ghost" onclick="removePost(${i})">Remove</button><div class="small">${p.length}/280</div></div>`).join('')}
+function save(){
+ const platform=$('platform').value,status=$('status').value;
+ const title=platform==='X'?$('xText').value.trim():$('ttTitle').value.trim();
+ if(!title)return alert('Title/X text required.');
+ if(['Approved','Scheduled','Published'].includes(status)&&!canPublish())return alert('Blocked: unapproved/unauthorized cannot publish.');
+ if(['Scheduled','Published'].includes(status)&&!($('verified').checked&&$('rights').checked))return alert('Blocked: verified sources + copyright check required.');
+ if($('sensitive').checked&&status==='Published')return alert('Blocked: sensitive review first.');
+ let finalStatus=status;
+ if(status==='Published'){finalStatus='Failed';alert('FAILED — API not connected. Use manual publishing instructions, confirm URL separately.');log('Publish FAILED (API not connected): '+title)}
+ items.unshift({id:Date.now(),platform,title,ttCaption:$('ttCaption').value,xText:$('xText').value,thread:[...thread],format:$('ttFormat').value,xType:$('xType').value,source:$('ttSource').value||$('xLink').value,status:finalStatus,when:$('when').value,tz:$('tz').value});
+ log('Content '+finalStatus+' ['+platform+']: '+title);persist();render();
+}
+function move(id,status){const p=items.find(x=>x.id===id);if(['Approved','Published'].includes(status)&&!canPublish())return alert('Blocked: unauthorized.');if(status==='Published'&&p.status!=='Approved'&&p.status!=='Scheduled')return alert('Blocked: unapproved cannot publish.');if(status==='Published'){p.status='Failed';log('Publish FAILED (API not connected): '+p.title);alert('FAILED — API not connected, reported accurately.')}else p.status=status;persist();render()}
+function addEngage(){if($('engage').value.trim()){engagements.unshift({platform:$('engagePlatform').value,text:$('engage').value,status:'Needs human review'});log('Engagement '+$('engagePlatform').value);persist();render()}}
+function render(){
+ renderThread();
+ const c=s=>items.filter(p=>p.status===s).length;
+ $('stats').innerHTML=[['Drafts',c('Draft')],['Pending approval',c('Pending approval')],['Approved',c('Approved')],['Scheduled',c('Scheduled')],['Published',c('Published')],['Failed',c('Failed')]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('items').innerHTML=items.length?items.map(p=>`<div class="item"><b>${p.title}</b> — ${p.status}<br><span class="small">${p.platform} • ${p.format||p.xType} • ${p.when||''} ${p.tz} • Source: ${p.source||'—'}</span><br><span class="small">TikTok caption: ${p.ttCaption||'—'}</span><br><span class="small">X: ${p.xText||'—'} • Thread posts: ${(p.thread||[]).length}</span><br><button class="ghost" onclick="move(${p.id},'Pending approval')">Request approval</button><button onclick="move(${p.id},'Approved')">Approve</button><button onclick="move(${p.id},'Scheduled')">Schedule</button><button onclick="move(${p.id},'Published')">Publish</button></div>`).join(''):'<p>No content yet.</p>';
+ let cal=items.filter(p=>!$('calPlatform').value||p.platform.includes($('calPlatform').value));
+ $('calendar').innerHTML=cal.map(p=>`<div class="small">${$('calView').value}: ${p.when||'unscheduled'} ${p.tz} — ${p.title} (${p.platform}, ${p.status})</div>`).join('')||'<p class="small">No calendar items.</p>';
+ $('engagements').innerHTML=engagements.map(e=>`<div class="item">${e.platform}: ${e.text} — ${e.status}</div>`).join('')||'<p class="small">No engagement items.</p>';
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history yet.</p>';
+}
+render();
+</script></body></html>

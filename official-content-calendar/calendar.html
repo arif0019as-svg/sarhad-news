@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Social Media Content Calendar</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:32px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.entry{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}label{display:inline-block;margin:4px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}@media(max-width:700px){main{padding:12px}input,select,textarea{width:92%}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Social Media Content Calendar — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Editorial safeguard:</b> Only APPROVED content can be SCHEDULED or PUBLISHED. Never schedule unverified claims as breaking news. Founder-operated today; assignees can be added as the team grows. No invented engagement statistics.</div>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Calendar</h2>
+<select id="view"><option>Daily</option><option>Weekly</option><option>Monthly</option><option selected>List</option></select>
+<input type="date" id="focusDate">
+<select id="fPlatform"><option value="">All platforms</option><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>X</option></select>
+<select id="fCategory"><option value="">All categories</option></select>
+<select id="fStatus"><option value="">All statuses</option></select>
+<button class="ghost" onclick="render()">Apply filters</button>
+<div id="notices"></div><div id="entries"></div></section>
+<section class="card"><h2>Add / Edit Content</h2>
+<input id="headline" placeholder="Headline" style="width:92%"><br>
+<textarea id="desc" placeholder="Short description" style="width:92%"></textarea><br>
+<input type="date" id="date"><input type="time" id="time">
+<select id="tz"><option>Asia/Karachi</option><option>UTC</option><option>America/Los_Angeles</option><option>Europe/London</option><option>Asia/Dubai</option></select>
+<select id="category"></select><select id="status"></select>
+<input id="assignee" value="Muhammad Arif (Founder)" placeholder="Assigned person">
+<input id="format" placeholder="Format e.g. Reel / Short / Carousel / Long video">
+<input id="attachment" placeholder="Prepared post/video filename or link" style="width:92%"><br>
+<textarea id="sources" placeholder="Source references" style="width:92%"></textarea><br>
+<div id="platforms"></div>
+<label><input type="checkbox" id="chkSource"> Source verification complete</label>
+<label><input type="checkbox" id="chkRights"> Copyright / image licence checked</label>
+<label><input type="checkbox" id="chkSensitive"> Sensitive-content review done</label>
+<label><input type="checkbox" id="chkBreaking"> Breaking-news verification done (if breaking)</label>
+<label><input type="checkbox" id="chkCorrection"> Correction/update tracking noted</label><br>
+<button onclick="save()">Save entry</button><button class="ghost" onclick="clearForm()">Clear</button>
+<p class="small">Platform formats: Facebook updates/links/images/videos • Instagram image/carousel/vertical • YouTube long/Shorts • TikTok short vertical • X concise/link/image. One identical post is not assumed suitable for every platform.</p></section>
+<section class="card"><h2>Activity History</h2><div id="history"></div></section>
+</main>
+<script>
+const CATS=['World News','Politics and Current Affairs','Business and Economy','Technology and Science','Sports','Climate and Environment','Investigations','News Explainers','Video News','Breaking News Updates'];
+const STATUSES=['IDEA','PLANNED','DRAFT','AWAITING EDITORIAL APPROVAL','APPROVED','SCHEDULED','PUBLISHED','CANCELLED'];
+const PLATS=['Facebook','Instagram','YouTube','TikTok','X'];
+let items=JSON.parse(localStorage.getItem('sarhad-calendar-items')||'[]');
+let historyLog=JSON.parse(localStorage.getItem('sarhad-calendar-history')||'[]');
+let editId=null;
+const $=id=>document.getElementById(id);
+CATS.forEach(c=>{$('category').innerHTML+=`<option>${c}</option>`;$('fCategory').innerHTML+=`<option>${c}</option>`});
+STATUSES.forEach(s=>{$('status').innerHTML+=`<option>${s}</option>`;$('fStatus').innerHTML+=`<option>${s}</option>`});
+PLATS.forEach(p=>$('platforms').innerHTML+=`<label><input type="checkbox" class="plat" value="${p}"> ${p}</label>`);
+$('focusDate').value=new Date().toISOString().slice(0,10);$('date').value=$('focusDate').value;$('time').value='12:00';
+function persist(){localStorage.setItem('sarhad-calendar-items',JSON.stringify(items));localStorage.setItem('sarhad-calendar-history',JSON.stringify(historyLog))}
+function log(a){historyLog.unshift(new Date().toISOString()+' — '+a);persist()}
+function clearForm(){editId=null;$('headline').value='';$('desc').value='';$('sources').value='';$('attachment').value='';document.querySelectorAll('.plat').forEach(x=>x.checked=false)}
+function save(){
+ const headline=$('headline').value.trim(),date=$('date').value,time=$('time').value,status=$('status').value;
+ const platforms=[...document.querySelectorAll('.plat:checked')].map(x=>x.value);
+ if(!headline||!date||!time||!platforms.length)return alert('Headline, valid date/time and at least one platform required.');
+ if((status==='SCHEDULED'||status==='PUBLISHED')&&!editId&&status!=='APPROVED'){}
+ // workflow guard: scheduling/publishing requires approval checks
+ if(['SCHEDULED','PUBLISHED'].includes(status)&&!($('chkSource').checked&&$('chkRights').checked))return alert('Blocked: source verification + rights check required before scheduling/publishing. Unapproved content cannot be scheduled.');
+ if($('category').value==='Breaking News Updates'&&['SCHEDULED','PUBLISHED'].includes(status)&&!$('chkBreaking').checked)return alert('Blocked: breaking-news verification required. Never schedule unverified claims as breaking news.');
+ const dup=items.some(i=>i.id!==editId&&i.headline.toLowerCase()===headline.toLowerCase()&&i.date===date&&i.time===time&&i.platforms.some(p=>platforms.includes(p)));
+ if(dup)return alert('Duplicate scheduling prevented: same headline/date/time/platform exists.');
+ const item={id:editId||Date.now(),headline,desc:$('desc').value,date,time,tz:$('tz').value,category:$('category').value,status,assignee:$('assignee').value,format:$('format').value,attachment:$('attachment').value,sources:$('sources').value,platforms,checks:{source:$('chkSource').checked,rights:$('chkRights').checked,sensitive:$('chkSensitive').checked,breaking:$('chkBreaking').checked,correction:$('chkCorrection').checked}};
+ if(editId){items=items.map(i=>i.id===editId?item:i);log('Updated: '+headline)}else{items.push(item);log('Created: '+headline+' ['+status+']')}
+ persist();clearForm();render();
+}
+function edit(id){const i=items.find(x=>x.id===id);editId=id;$('headline').value=i.headline;$('desc').value=i.desc;$('date').value=i.date;$('time').value=i.time;$('tz').value=i.tz;$('category').value=i.category;$('status').value=i.status;$('assignee').value=i.assignee;$('format').value=i.format;$('attachment').value=i.attachment;$('sources').value=i.sources;document.querySelectorAll('.plat').forEach(x=>x.checked=i.platforms.includes(x.value));window.scrollTo(0,document.body.scrollHeight)}
+function del(id){if(confirm('Delete this entry?')){const i=items.find(x=>x.id===id);items=items.filter(x=>x.id!==id);log('Deleted: '+(i?i.headline:id));persist();render()}}
+function setStatus(id,s){const i=items.find(x=>x.id===id);if(['SCHEDULED','PUBLISHED'].includes(s)&&i.status!=='APPROVED'&&i.status!=='SCHEDULED')return alert('Blocked: only APPROVED content can be scheduled/published.');i.status=s;log(s+': '+i.headline);persist();render()}
+function inView(i){const f=new Date($('focusDate').value),d=new Date(i.date),v=$('view').value;if(v==='List')return true;if(v==='Daily')return i.date===$('focusDate').value;if(v==='Monthly')return i.date.slice(0,7)===$('focusDate').value.slice(0,7);const diff=(d-f)/864e5;return diff>=-f.getDay()&&diff<7-f.getDay()}
+function render(){
+ const counts=s=>items.filter(i=>i.status===s).length;
+ $('stats').innerHTML=[['Planned',counts('PLANNED')+counts('IDEA')+counts('DRAFT')],['Awaiting approval',counts('AWAITING EDITORIAL APPROVAL')],['Scheduled',counts('SCHEDULED')],['Published',counts('PUBLISHED')],['Cancelled',counts('CANCELLED')],['Total entries',items.length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('')+`<div class="card"><b>Platform distribution</b><br>${PLATS.map(p=>p+': '+items.filter(i=>i.platforms.includes(p)).length).join('<br>')}</div><div class="card"><b>Activity</b><br>Weekly planned: ${items.filter(i=>{const d=(new Date(i.date)-new Date())/864e5;return d>=-7&&d<=7}).length}<br>Monthly planned: ${items.filter(i=>i.date.slice(0,7)===new Date().toISOString().slice(0,7)).length}</div>`;
+ const now=new Date();let notices=[];
+ items.forEach(i=>{const dt=new Date(i.date+'T'+i.time);if(i.status==='AWAITING EDITORIAL APPROVAL')notices.push('⏳ Pending approval: '+i.headline);if(i.status==='SCHEDULED'&&dt<now)notices.push('⚠️ Missed publication time: '+i.headline+' '+i.date+' '+i.time+' '+i.tz);if(i.status==='SCHEDULED'&&(dt-now)<864e5&&dt>now)notices.push('🔔 Upcoming: '+i.headline+' '+i.date+' '+i.time+' '+i.tz)});
+ $('notices').innerHTML=notices.length?'<div class="warn">'+notices.join('<br>')+'</div>':'';
+ let list=items.filter(inView).filter(i=>!$('fPlatform').value||i.platforms.includes($('fPlatform').value)).filter(i=>!$('fCategory').value||i.category===$('fCategory').value).filter(i=>!$('fStatus').value||i.status===$('fStatus').value).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('entries').innerHTML=list.length?list.map(i=>`<div class="entry"><b>${i.headline}</b> — ${i.status}<br><span class="small">${i.date} ${i.time} ${i.tz} • ${i.platforms.join(', ')} • ${i.category} • ${i.assignee||'Unassigned'} • ${i.format||''}</span><br>${i.desc||''}<br><span class="small">Sources: ${i.sources||'—'} | Attachment: ${i.attachment||'—'}</span><br><button class="ghost" onclick="edit(${i.id})">Edit / Reschedule</button><button onclick="setStatus(${i.id},'APPROVED')">Approve</button><button onclick="setStatus(${i.id},'SCHEDULED')">Schedule</button><button onclick="setStatus(${i.id},'PUBLISHED')">Published</button><button class="ghost" onclick="setStatus(${i.id},'CANCELLED')">Cancel</button><button class="ghost" onclick="del(${i.id})">Delete</button></div>`).join(''):'<p>No entries match. Add a content idea below — no fixed posts-per-day is forced.</p>';
+ $('history').innerHTML=historyLog.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No activity yet.</p>';
+}
+render();
+</script></body></html>

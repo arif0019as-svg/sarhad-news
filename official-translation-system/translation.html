@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Multilingual Translation & Localization</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:150px}label{display:inline-block;margin:4px}[dir=rtl]{text-align:right}@media(max-width:800px){.cols{grid-template-columns:1fr}main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Multilingual Translation & Localization — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>AI translation API not connected:</b> “AI draft” creates an editable draft shell with glossary/preservation notes — it does not claim live machine translation. Connect a translation API/model server-side with protected credentials for automated drafts. AI translations are never auto-published; human review mandatory. English remains original publishing language.</div>
+<section class="card"><h2>Access</h2><select id="role"><option>Founder / Editor-in-Chief</option><option>Language Reviewer</option><option>Translator</option><option>Viewer</option></select><span class="small">Only Founder/Reviewer can approve/publish translations.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Translation Workspace</h2>
+<input id="title" placeholder="Original English headline (approved article)" style="width:94%"><br>
+<select id="lang"></select><input id="customLang" placeholder="Add language (optional)">
+<select id="type"><option>News article</option><option>Headline</option><option>Short update</option><option>Social caption</option><option>Video script</option><option>Subtitles</option><option>Explainer</option></select>
+<select id="status"></select>
+<input id="translator" value="Muhammad Arif (Founder)" placeholder="Assigned translator"><input id="reviewer" placeholder="Reviewer">
+<input id="originalUrl" placeholder="Link to original article" style="width:94%">
+<div class="cols"><div><h3>Original English</h3><textarea id="original" placeholder="Approved English text. Preserve facts, names, dates, numbers, quotations, attribution, tone."></textarea></div>
+<div><h3>Translation</h3><textarea id="translated" placeholder="Editable translation draft (Unicode / RTL supported)"></textarea></div></div>
+<button class="ghost" onclick="aiDraft()">Create AI translation draft shell</button>
+<button class="ghost" onclick="compare()">Compare original vs translation</button>
+<div id="compareOut"></div>
+<h3>Quality Assurance Checklist</h3><div id="qa"></div>
+<label><input type="checkbox" id="highRisk"> High-risk / sensitive political-cultural — qualified human review required</label><br>
+<button onclick="save()">Save translation</button><button class="ghost" onclick="clearForm()">Clear</button>
+<p class="small">Localization: date/timezone/unit/currency presentation may localize; factual figures/currency values never change without explained conversion. Subtitles: short lines, safe margins. Synthetic voices must be labelled; never imitate real presenters without authorization.</p></section>
+<section class="card"><h2>Translations</h2><input id="search" placeholder="Search history" oninput="render()"><div id="items"></div></section>
+<section class="card"><h2>Website Integration</h2><p class="small">Language-specific URLs planned as /ur/, /ar/, /fr/ etc. linked to original, multilingual search/metadata, per-language status. Empty language sections must not display as published reporting. CMS integration requires backend/API.</p><div id="web"></div></section>
+<section class="card"><h2>History</h2><div id="history"></div></section>
+</main>
+<script>
+const LANGS=[['English','en','ltr'],['Urdu','ur','rtl'],['Arabic','ar','rtl'],['French','fr','ltr'],['Spanish','es','ltr'],['Chinese','zh','ltr'],['Russian','ru','ltr'],['German','de','ltr'],['Portuguese','pt','ltr'],['Hindi','hi','ltr']];
+const STATUSES=['ORIGINAL ARTICLE APPROVED','TRANSLATION REQUESTED','AI TRANSLATION DRAFT','HUMAN REVIEW','APPROVED TRANSLATION','PUBLISHED','REJECTED','NEEDS REVIEW — ORIGINAL CORRECTED'];
+const QA=['Accuracy of meaning','Correct names/titles','Correct numbers/dates','Correct quotation translation','Grammar/readability','Cultural sensitivity','Political terminology','Source attribution preserved','Completeness'];
+let items=JSON.parse(localStorage.getItem('sarhad-translations')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-translation-logs')||'[]');
+let editId=null;const $=id=>document.getElementById(id);
+LANGS.forEach(l=>$('lang').innerHTML+=`<option value="${l[0]}" data-dir="${l[2]}" data-code="${l[1]}">${l[0]}</option>`);
+STATUSES.forEach(s=>$('status').innerHTML+=`<option>${s}</option>`);
+QA.forEach((q,i)=>$('qa').innerHTML+=`<label><input type="checkbox" class="qa" value="${i}"> ${q}</label><br>`);
+$('lang').onchange=()=>{$('translated').dir=$('lang').selectedOptions[0].dataset.dir};
+function persist(){localStorage.setItem('sarhad-translations',JSON.stringify(items));localStorage.setItem('sarhad-translation-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canApprove(){return ['Founder / Editor-in-Chief','Language Reviewer'].includes($('role').value)}
+function nums(t){return (t.match(/\d+(?:[.,]\d+)?/g)||[]).sort()}
+function names(t){return [...new Set(t.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)+\b/g)||[])]}
+function compare(){
+ const o=$('original').value,t=$('translated').value;let warns=[];
+ const no=nums(o),nt=nums(t);if(JSON.stringify(no)!==JSON.stringify(nt))warns.push('⚠️ Numbers/dates differ: original ['+no.join(', ')+'] vs translation ['+nt.join(', ')+']');
+ names(o).forEach(n=>{if(t&&!t.includes(n.split(' ')[0]))warns.push('⚠️ Name may be missing/changed: '+n)});
+ const so=o.split(/[.!?]+/).filter(x=>x.trim()).length,st=t.split(/[.!?۔]+/).filter(x=>x.trim()).length;
+ if(t&&Math.abs(so-st)>1)warns.push('⚠️ Sentence count differs ('+so+' vs '+st+') — check missing/added information.');
+ if(o.includes('"')&&t&&!t.includes('"')&&!t.includes('“'))warns.push('⚠️ Quotation marks missing — check direct quotation preserved.');
+ $('compareOut').innerHTML='<div class="warn">'+(warns.length?warns.join('<br>'):'✅ No number/name/sentence/quote flags. Human meaning review still required.')+'</div>';
+ return warns;
+}
+function aiDraft(){
+ if(!$('original').value.trim())return alert('Enter approved English original first.');
+ $('status').value='AI TRANSLATION DRAFT';
+ if(!$('translated').value)$('translated').value='[AI DRAFT SHELL — translation API not connected. Translate here preserving: facts, names/titles, dates/numbers, quotations, attribution, tone. Do not add facts.]\n\n'+$('original').value;
+ log('AI draft shell created: '+$('title').value+' → '+$('lang').value);render();
+}
+function clearForm(){editId=null;['title','original','translated','originalUrl'].forEach(i=>$(i).value='');document.querySelectorAll('.qa').forEach(x=>x.checked=false)}
+function save(){
+ const title=$('title').value.trim(),status=$('status').value;
+ if(!title||!$('original').value.trim())return alert('Approved English headline + original required.');
+ const qa=[...document.querySelectorAll('.qa:checked')].length;
+ if(['APPROVED TRANSLATION','PUBLISHED'].includes(status)&&qa<QA.length)return alert('Blocked: complete QA checklist before approval.');
+ if(['APPROVED TRANSLATION','PUBLISHED'].includes(status)&&!canApprove())return alert('Blocked: human reviewer approval required.');
+ if(status==='PUBLISHED'&&!confirm('Approved translation ready to publish with original link + dates?'))return;
+ const lang=$('customLang').value.trim()||$('lang').value;
+ const item={id:editId||Date.now(),title,lang,type:$('type').value,status,translator:$('translator').value,reviewer:$('reviewer').value,originalUrl:$('originalUrl').value,original:$('original').value,translated:$('translated').value,qa,highRisk:$('highRisk').checked,updated:new Date().toISOString(),history:[]};
+ if(editId){const old=items.find(x=>x.id===editId);item.history=[...(old.history||[]),{at:old.updated,status:old.status}];
+   if(old.original!==item.original){items.forEach(x=>{if(x.title===old.title&&x.id!==editId)x.status='NEEDS REVIEW — ORIGINAL CORRECTED'});log('Original corrected — related translations flagged: '+title)}
+   items=items.map(x=>x.id===editId?item:x);log('Updated translation: '+title+' → '+lang+' ['+status+']')}
+ else{items.unshift(item);log('Translation requested: '+title+' → '+lang)}
+ persist();clearForm();render();
+}
+function edit(id){const s=items.find(x=>x.id===id);editId=id;$('title').value=s.title;$('lang').value=s.lang;$('type').value=s.type;$('status').value=s.status;$('translator').value=s.translator;$('reviewer').value=s.reviewer;$('originalUrl').value=s.originalUrl;$('original').value=s.original;$('translated').value=s.translated;window.scrollTo(0,500)}
+function move(id,status){const s=items.find(x=>x.id===id);if(['APPROVED TRANSLATION','PUBLISHED'].includes(status)&&!canApprove())return alert('Blocked: reviewer only.');if(status==='PUBLISHED'&&s.status!=='APPROVED TRANSLATION')return alert('Blocked: unapproved translation cannot publish.');s.status=status;s.updated=new Date().toISOString();log(status+': '+s.title+' → '+s.lang);persist();render()}
+function render(){
+ const c=s=>items.filter(x=>x.status===s).length;
+ $('stats').innerHTML=[['Requested',c('TRANSLATION REQUESTED')],['AI drafts',c('AI TRANSLATION DRAFT')],['Human review',c('HUMAN REVIEW')],['Approved',c('APPROVED TRANSLATION')],['Published',c('PUBLISHED')],['Languages',new Set(items.map(x=>x.lang)).size]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ let list=items.filter(s=>(s.title+s.lang).toLowerCase().includes($('search').value.toLowerCase()));
+ $('items').innerHTML=list.length?list.map(s=>`<div class="item"><b>${s.title}</b> → ${s.lang} — ${s.status}${s.highRisk?' ⚠️ high-risk':''}<br><span class="small">${s.type} • Translator: ${s.translator} • Reviewer: ${s.reviewer||'—'} • QA ${s.qa}/9 • Updated ${s.updated} • History ${(s.history||[]).length}</span><br><span class="small">Original: ${s.originalUrl||'—'}</span><br><button class="ghost" onclick="edit(${s.id})">Edit / Compare</button><button onclick="move(${s.id},'HUMAN REVIEW')">Human review</button><button onclick="move(${s.id},'APPROVED TRANSLATION')">Approve</button><button onclick="move(${s.id},'PUBLISHED')">Publish</button><button class="ghost" onclick="move(${s.id},'REJECTED')">Reject</button></div>`).join(''):'<p>No translations yet.</p>';
+ $('web').innerHTML=LANGS.map(l=>{const n=items.filter(x=>x.lang===l[0]&&x.status==='PUBLISHED').length;return `<div class="small">/${l[1]}/ ${l[0]}: ${n} published${n?'':' — section hidden until published reporting exists'}</div>`}).join('');
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history yet.</p>';
+}
+render();
+</script></body></html>

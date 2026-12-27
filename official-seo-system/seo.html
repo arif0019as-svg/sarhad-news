@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Global SEO & Search Visibility</title>
+<meta name="description" content="SARHAD NEWS SEO management. Facts First. The World Informed.">
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:26px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:80px}pre{background:#0b1f3a;color:#fff;padding:14px;border-radius:10px;overflow:auto}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:10px 14px;border-radius:10px;margin:4px;text-decoration:none;font-weight:700}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Global SEO & Search Engine Visibility — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>No invented visibility:</b> Search Console/GA4/Bing not connected, website not yet published on a domain, Google News inclusion <b>not claimed</b>. Rankings/traffic/impressions/CTR/position show “—” until genuine data connects. SEO never overrides accuracy.</div>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Integrations</h2><div id="integrations"></div>
+<a class="mod" href="../official-website/index.html" target="_blank">Website</a><a class="mod" href="../official-website/sitemap.xml" target="_blank">Sitemap.xml</a><a class="mod" href="../official-website/robots.txt" target="_blank">Robots.txt</a><a class="mod" href="../official-cms-admin/admin.html" target="_blank">CMS</a><a class="mod" href="../official-audience-system/audience.html" target="_blank">Audience</a></section>
+<section class="card"><h2>Article SEO Editor</h2>
+<input id="seoTitle" placeholder="SEO title (50–60 chars)" style="width:70%"><span class="small" id="titleCount"></span><br>
+<textarea id="metaDesc" placeholder="Meta description (140–160 chars)"></textarea><span class="small" id="metaCount"></span><br>
+<input id="slug" placeholder="url-slug"><input id="keyword" placeholder="Primary keyword"><input id="keywords2" placeholder="Secondary keywords">
+<select id="category"><option>World</option><option>Politics</option><option>Business</option><option>Technology</option><option>Sports</option><option>Climate</option><option>Investigations</option><option>Video</option></select>
+<input id="author" value="Muhammad Arif" placeholder="Author (genuine only)"><input id="pubDate" type="datetime-local"><input id="updDate" type="datetime-local">
+<input id="image" placeholder="Featured image filename"><input id="alt" placeholder="Image alt text" style="width:45%"><input id="canonical" placeholder="Canonical URL https://…">
+<select id="contentType"><option>News</option><option>Opinion</option><option>Analysis</option><option>Sponsored</option></select>
+<label class="small"><input type="checkbox" id="noindex"> Noindex (private/draft only)</label><br>
+<button onclick="runQC()">Run SEO quality control</button><button class="ghost" onclick="saveArticle()">Save SEO record</button><div id="qc"></div><div id="articles"></div></section>
+<section class="card"><h2>Structured Data Generator</h2><button onclick="makeSchema()">Generate NewsArticle + Organization + WebSite + Breadcrumb schema</button><pre id="schema">Schema will appear here. Validate before publishing; no invented authors/dates/credentials.</pre>
+<p class="small">VideoObject for genuine videos, Person only genuine author profiles.</p></section>
+<section class="card"><h2>Google News & Technical SEO Readiness</h2><div id="readiness"></div>
+<p class="small">Clear identity, author, editorial policy, contact, dates, accessible pages, news/opinion/analysis/sponsored separation. Technical: speed/mobile/Core Web Vitals/image compression/lazy loading/HTTPS/canonical/robots/sitemap/redirects/broken links/crawlability — verify on real domain/hosting. Private newsroom must stay noindex/authenticated, never in sitemap.</p>
+<input id="domain" placeholder="https://your-domain.example" style="width:55%"><button onclick="makeSitemap()">Generate sitemap + robots for domain</button><pre id="sitemapOut"></pre></section>
+<section class="card"><h2>International SEO & Keyword Research</h2>
+<p class="small">English initial. Language URLs/hreflang only when genuine translations published; no fake/incomplete language versions. Regional pages only where justified.</p>
+<select id="kwTopic"><option>International news</option><option>Breaking news</option><option>Politics/current affairs</option><option>Business/economy</option><option>Technology/science</option><option>Sports</option><option>Climate/environment</option><option>Investigative journalism</option></select>
+<input id="kw" placeholder="Keyword/topic" style="width:45%"><button onclick="saveKeyword()">Save research topic</button><div id="keywords"></div>
+<p class="small">Difficulty/volume/trends only from genuine provider — currently not connected, shown as —.</p></section>
+<section class="card"><h2>Internal Linking, Image & Video SEO</h2>
+<input id="linkFrom" placeholder="From article"><input id="linkTo" placeholder="Related article/explainer/topic/author page"><input id="linkAnchor" placeholder="Relevant anchor text">
+<button onclick="saveLink()">Save internal link</button><div id="links"></div>
+<p class="small">Relevant links only. Images: descriptive filename/alt/caption/dimensions/compression, preserve copyright/licence. Video: title/description/thumbnail/VideoObject.</p></section>
+<section class="card"><h2>Newsroom SEO Workflow & History</h2><p class="small">Story Draft → Keyword Research → SEO Optimization → Editorial Verification → Metadata Review → Publication → Indexing Monitoring → Performance Analysis.</p><div id="history"></div></section>
+</main>
+<script>
+let articles=JSON.parse(localStorage.getItem('sarhad-seo-articles')||'[]');
+let keywords=JSON.parse(localStorage.getItem('sarhad-seo-keywords')||'[]');
+let links=JSON.parse(localStorage.getItem('sarhad-seo-links')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-seo-logs')||'[]');
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('sarhad-seo-articles',JSON.stringify(articles));localStorage.setItem('sarhad-seo-keywords',JSON.stringify(keywords));localStorage.setItem('sarhad-seo-links',JSON.stringify(links));localStorage.setItem('sarhad-seo-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+$('seoTitle').oninput=e=>$('titleCount').textContent=e.target.value.length+' chars';
+$('metaDesc').oninput=e=>$('metaCount').textContent=e.target.value.length+' chars';
+function runQC(){
+ let w=[];
+ if(!$('seoTitle').value)w.push('❌ Missing SEO title'); else if($('seoTitle').value.length<30||$('seoTitle').value.length>65)w.push('⚠️ SEO title length '+$('seoTitle').value.length+' (aim 50–60)');
+ if(!$('metaDesc').value)w.push('❌ Missing meta description'); else if($('metaDesc').value.length<120||$('metaDesc').value.length>165)w.push('⚠️ Meta description length '+$('metaDesc').value.length+' (aim 140–160)');
+ if(!$('slug').value||!/^[a-z0-9-]+$/.test($('slug').value))w.push('❌ Slug missing/invalid (lowercase-hyphens)');
+ if(articles.some(a=>a.title===$('seoTitle').value))w.push('⚠️ Duplicate SEO title');
+ if(!$('alt').value)w.push('❌ Missing image alt text');
+ if(!$('canonical').value||!$('canonical').value.startsWith('https://'))w.push('⚠️ Canonical missing/not HTTPS');
+ if($('noindex').checked)w.push('⚠️ Noindex ON — confirm private/draft only, not public news');
+ if(!$('author').value||!$('pubDate').value)w.push('❌ Missing author/publication date');
+ if(!$('keyword').value)w.push('⚠️ Missing primary keyword');
+ if(!w.length)w.push('✅ SEO QC passed. Editorial verification still required.');
+ $('qc').innerHTML=w.map(x=>`<div class="small">${x}</div>`).join('');log('SEO QC: '+w.join(' | '));render();return w;
+}
+function saveArticle(){runQC();articles.unshift({title:$('seoTitle').value,meta:$('metaDesc').value,slug:$('slug').value,keyword:$('keyword').value,category:$('category').value,author:$('author').value,type:$('contentType').value});log('SEO record saved: '+$('seoTitle').value);persist();render()}
+function makeSchema(){
+ const s={"@context":"https://schema.org","@graph":[
+  {"@type":"NewsArticle","headline":$('seoTitle').value||"SAMPLE HEADLINE","description":$('metaDesc').value,"author":{"@type":"Person","name":$('author').value},"publisher":{"@type":"Organization","name":"SARHAD NEWS","slogan":"Facts First. The World Informed."},"datePublished":$('pubDate').value,"dateModified":$('updDate').value||$('pubDate').value,"articleSection":$('category').value,"mainEntityOfPage":$('canonical').value},
+  {"@type":"Organization","name":"SARHAD NEWS","slogan":"Facts First. The World Informed."},
+  {"@type":"WebSite","name":"SARHAD NEWS","inLanguage":"en"},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"},{"@type":"ListItem","position":2,"name":$('category').value}]}]};
+ $('schema').textContent=JSON.stringify(s,null,2);log('Structured data generated');
+}
+function makeSitemap(){
+ const d=($('domain').value||'https://example.com').replace(/\/$/,'');
+ const pages=['index','world','politics','business','technology','sports','climate','investigations','videos','live','about','contact','editorial-policy'];
+ $('sitemapOut').textContent='sitemap.xml:\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>`<url><loc>${d}/${p}.html</loc></url>`).join('\n')+'\n</urlset>\n\nrobots.txt:\nUser-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: '+d+'/sitemap.xml';
+ log('Sitemap/robots generated for domain placeholder');
+}
+function saveKeyword(){keywords.unshift({topic:$('kwTopic').value,kw:$('kw').value});log('Keyword research: '+$('kw').value);persist();render()}
+function saveLink(){links.unshift({from:$('linkFrom').value,to:$('linkTo').value,anchor:$('linkAnchor').value});log('Internal link saved');persist();render()}
+function render(){
+ $('stats').innerHTML=[['Indexing status','Not published'],['Organic traffic','—'],['Impressions','—'],['Clicks','—'],['CTR','—'],['Avg position','—'],['Indexed pages','—'],['SEO records',articles.length],['Broken links','Check on domain'],['Sitemap','Ready in website'],['Technical issues','Domain pending']].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('integrations').innerHTML=['Google Search Console','Google Analytics 4','Bing Webmaster Tools'].map(x=>`<div class="item"><b>${x}</b> — Not connected. Secure OAuth after domain published; never pretend connected.</div>`).join('');
+ $('readiness').innerHTML=['Publication identity: SARHAD NEWS, Facts First. The World Informed.','Author transparency: founder Muhammad Arif','Editorial policy + contact pages in official website','Publication/update dates in SEO editor','NewsArticle schema generator above','Accessible responsive website','News/opinion/analysis/sponsored label in editor','Google News: NOT claimed/included until genuinely granted'].map(x=>`<div class="small">✅ ${x}</div>`).join('');
+ $('articles').innerHTML=articles.map(a=>`<div class="item"><b>${a.title}</b> — ${a.category} — ${a.type}<br><span class="small">/${a.slug} • ${a.keyword} • ${a.author}</span></div>`).join('');
+ $('keywords').innerHTML=keywords.map(k=>`<div class="small">${k.topic}: <b>${k.kw}</b> • Difficulty — • Volume — • Trends — (provider not connected)</div>`).join('')||'<p class="small">No keyword research yet.</p>';
+ $('links').innerHTML=links.map(l=>`<div class="small">${l.from} → <b>${l.anchor}</b> → ${l.to}</div>`).join('')||'<p class="small">No internal links planned.</p>';
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('');
+}
+render();
+</script></body></html>

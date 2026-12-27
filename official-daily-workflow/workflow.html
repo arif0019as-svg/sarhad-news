@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Daily Social Media News Production Workflow</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.story{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}label{display:inline-block;margin:4px}@media(max-width:700px){main{padding:12px}input,select,textarea{width:92%}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Daily Production Workflow — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Journey:</b> DISCOVERY → SOURCE COLLECTION → VERIFICATION → WRITING → EDITORIAL REVIEW → PRODUCTION → APPROVAL → PUBLICATION → PERFORMANCE REVIEW. Human approval required before publication. Checklist does not certify truth. AI text stays draft until human-checked. Platform APIs/backend not connected — published only on platform confirmation/manual confirm.</div>
+<section class="card"><h2>Access & Role</h2><select id="role"><option>Founder / Editor-in-Chief</option><option>Editor</option><option>Journalist</option><option>Viewer</option></select><span class="small">Founder-operated today. Viewer/Journalist cannot approve/publish. Production needs server auth.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Daily Planning Board</h2><div id="board"></div></section>
+<section class="card"><h2>Story Discovery / Writing Workspace</h2>
+<input id="headline" placeholder="Headline / topic" style="width:92%"><br>
+<input id="sourceUrl" placeholder="Original source URL" style="width:92%"><br>
+<input type="date" id="sourceDate"><input id="region" placeholder="Country / region">
+<select id="category"><option>World News</option><option>Politics</option><option>Business</option><option>Technology</option><option>Sports</option><option>Climate</option><option>Investigations</option><option>Explainers</option><option>Video News</option><option>Breaking</option></select>
+<select id="stage"></select><input id="assignee" value="Muhammad Arif (Founder)">
+<textarea id="why" placeholder="Why it matters / notes" style="width:92%"></textarea><br>
+<textarea id="summary" placeholder="Short summary" style="width:92%"></textarea><br>
+<textarea id="body" placeholder="Article body / video script / presenter intro / caption draft" style="width:92%;height:110px"></textarea><br>
+<textarea id="sources" placeholder="Source references + image/video credits" style="width:92%"></textarea><br>
+<div id="platforms"></div>
+<label><input type="checkbox" id="sensitive"> Sensitive / allegation / election / investigation — extra editorial/legal review</label>
+<h3>Verification Checklist</h3><div id="checks"></div>
+<button onclick="save()">Save story</button><button class="ghost" onclick="clearForm()">Clear</button>
+<p class="small">Production: Facebook post, Instagram/carousel, X update, YouTube/Shorts script, TikTok/Reels, graphics — reuse approved templates. Platform-specific captions/sizes/formats.</p></section>
+<section class="card"><h2>Stories</h2><input id="search" placeholder="Search stories" oninput="render()"><select id="fStage" onchange="render()"><option value="">All stages</option></select><div id="stories"></div></section>
+<section class="card"><h2>Correction / Update System</h2>
+<input id="corrStory" placeholder="Affected published story" style="width:92%"><br>
+<textarea id="corrOld" placeholder="Original information" style="width:92%"></textarea><br>
+<textarea id="corrNew" placeholder="Corrected information + reason" style="width:92%"></textarea><br>
+<button onclick="addCorrection()">Record correction (history preserved)</button><div id="corrections"></div></section>
+<section class="card"><h2>Performance Review (real data only)</h2>
+<p class="small">No platform API connected — enter only real platform-confirmed numbers. Nothing is fabricated.</p>
+<input id="perfStory" placeholder="Story"><input id="perfViews" type="number" placeholder="Views"><input id="perfEng" type="number" placeholder="Engagement"><input id="perfNotes" placeholder="Format/topic learning">
+<button onclick="addPerf()">Save review</button><div id="perf"></div></section>
+<section class="card"><h2>Activity Log</h2><div id="history"></div></section>
+</main>
+<script>
+const STAGES=['IDEA','RESEARCHING','VERIFYING','WRITING','EDITORIAL REVIEW','APPROVED','READY TO PUBLISH','PUBLISHED','REJECTED','ON HOLD','UPDATE REQUIRED','CORRECTION REQUIRED'];
+const CHECKS=['Original source identified','Source credibility assessed','Important claims checked','Primary evidence reviewed','Independent corroboration sought','Names/dates/locations/figures checked','Images/footage authenticated','Relevant parties contacted (serious allegations)','Uncertainty identified','Copyright/licensing reviewed'];
+const PLATS=['Facebook','Instagram','YouTube','TikTok','X','Website'];
+let stories=JSON.parse(localStorage.getItem('sarhad-workflow-stories')||'[]');
+let corrections=JSON.parse(localStorage.getItem('sarhad-workflow-corrections')||'[]');
+let perf=JSON.parse(localStorage.getItem('sarhad-workflow-perf')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-workflow-logs')||'[]');
+let editId=null;const $=id=>document.getElementById(id);
+STAGES.forEach(s=>{$('stage').innerHTML+=`<option>${s}</option>`;$('fStage').innerHTML+=`<option>${s}</option>`});
+PLATS.forEach(p=>$('platforms').innerHTML+=`<label><input type="checkbox" class="plat" value="${p}"> ${p}</label>`);
+CHECKS.forEach((c,i)=>$('checks').innerHTML+=`<label><input type="checkbox" class="chk" value="${i}"> ${c}</label><br>`);
+function persist(){localStorage.setItem('sarhad-workflow-stories',JSON.stringify(stories));localStorage.setItem('sarhad-workflow-corrections',JSON.stringify(corrections));localStorage.setItem('sarhad-workflow-perf',JSON.stringify(perf));localStorage.setItem('sarhad-workflow-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canApprove(){return ['Founder / Editor-in-Chief','Editor'].includes($('role').value)}
+function clearForm(){editId=null;['headline','sourceUrl','region','why','summary','body','sources'].forEach(i=>$(i).value='');document.querySelectorAll('.plat,.chk').forEach(x=>x.checked=false)}
+function save(){
+ const headline=$('headline').value.trim(),stage=$('stage').value;
+ if(!headline)return alert('Headline required.');
+ const checks=[...document.querySelectorAll('.chk:checked')].length;
+ if(['EDITORIAL REVIEW','APPROVED','READY TO PUBLISH','PUBLISHED'].includes(stage)&&checks<CHECKS.length)return alert('Blocked: complete verification checklist before editorial approval. Human judgment still required.');
+ if(['APPROVED','READY TO PUBLISH','PUBLISHED'].includes(stage)&&!canApprove())return alert('Blocked: your role cannot approve/publish.');
+ if(stage==='PUBLISHED'&&!confirm('Platform confirmed successful publication?'))return;
+ const platforms=[...document.querySelectorAll('.plat:checked')].map(x=>x.value);
+ const item={id:editId||Date.now(),headline,sourceUrl:$('sourceUrl').value,sourceDate:$('sourceDate').value,region:$('region').value,category:$('category').value,stage,assignee:$('assignee').value,why:$('why').value,summary:$('summary').value,body:$('body').value,sources:$('sources').value,platforms,sensitive:$('sensitive').checked,checks,revisions:[]};
+ if(editId){const old=stories.find(s=>s.id===editId);item.revisions=[...(old.revisions||[]),{at:new Date().toISOString(),headline:old.headline,stage:old.stage}];stories=stories.map(s=>s.id===editId?item:s);log('Updated: '+headline+' ['+stage+']')}
+ else{stories.push(item);log('Lead added: '+headline+' ['+stage+']')}
+ persist();clearForm();render();
+}
+function edit(id){const s=stories.find(x=>x.id===id);editId=id;$('headline').value=s.headline;$('sourceUrl').value=s.sourceUrl;$('sourceDate').value=s.sourceDate;$('region').value=s.region;$('category').value=s.category;$('stage').value=s.stage;$('assignee').value=s.assignee;$('why').value=s.why;$('summary').value=s.summary;$('body').value=s.body;$('sources').value=s.sources;$('sensitive').checked=s.sensitive;document.querySelectorAll('.plat').forEach(x=>x.checked=s.platforms.includes(x.value));window.scrollTo(0,600)}
+function move(id,stage){const s=stories.find(x=>x.id===id);if(['APPROVED','READY TO PUBLISH','PUBLISHED'].includes(stage)&&!canApprove())return alert('Blocked: role cannot approve/publish.');if(['APPROVED','READY TO PUBLISH','PUBLISHED'].includes(stage)&&s.checks<CHECKS.length)return alert('Blocked: verification incomplete.');if(stage==='PUBLISHED'&&s.stage!=='READY TO PUBLISH'&&s.stage!=='APPROVED')return alert('Blocked: human approval required before publication.');if(stage==='PUBLISHED'&&!confirm('Platform confirmed publication?'))return;s.stage=stage;log(stage+': '+s.headline);persist();render()}
+function addCorrection(){if(!$('corrStory').value||!$('corrNew').value)return alert('Story + corrected info required.');corrections.unshift({story:$('corrStory').value,old:$('corrOld').value,new:$('corrNew').value,at:new Date().toISOString()});log('Correction recorded: '+$('corrStory').value);persist();render()}
+function addPerf(){perf.unshift({story:$('perfStory').value,views:$('perfViews').value,eng:$('perfEng').value,notes:$('perfNotes').value,at:new Date().toISOString()});log('Performance review: '+$('perfStory').value);persist();render()}
+function render(){
+ const c=s=>stories.filter(x=>x.stage===s).length;
+ const cards=[['New ideas',c('IDEA')],['Researching',c('RESEARCHING')],['Awaiting verification',c('VERIFYING')],['Writing',c('WRITING')],['Editorial review',c('EDITORIAL REVIEW')],['Approved',c('APPROVED')],['Ready to publish',c('READY TO PUBLISH')],['Published',c('PUBLISHED')],['Update/correction',c('UPDATE REQUIRED')+c('CORRECTION REQUIRED')]];
+ $('stats').innerHTML=cards.map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('board').innerHTML='<b>Top priorities:</b> '+(stories.filter(s=>['EDITORIAL REVIEW','READY TO PUBLISH','CORRECTION REQUIRED'].includes(s.stage)).map(s=>s.headline).join(' • ')||'None yet')+'<br><b>Developing:</b> '+(stories.filter(s=>['RESEARCHING','VERIFYING'].includes(s.stage)).map(s=>s.headline).join(' • ')||'None')+'<br><span class="small">Accuracy/public interest over volume. No fixed story count.</span>';
+ let list=stories.filter(s=>!$('fStage').value||s.stage===$('fStage').value).filter(s=>s.headline.toLowerCase().includes($('search').value.toLowerCase()));
+ $('stories').innerHTML=list.length?list.map(s=>`<div class="story"><b>${s.headline}</b> — ${s.stage}${s.sensitive?' ⚠️ extra review':''}<br><span class="small">${s.category} • ${s.region||''} • ${s.platforms.join(', ')} • ${s.assignee} • verification ${s.checks}/10 • revisions ${(s.revisions||[]).length}</span><br>${s.summary||''}<br><span class="small">Source: ${s.sourceUrl||'—'} ${s.sourceDate||''}</span><br><button class="ghost" onclick="edit(${s.id})">Edit</button><button onclick="move(${s.id},'EDITORIAL REVIEW')">Review</button><button onclick="move(${s.id},'APPROVED')">Approve</button><button onclick="move(${s.id},'READY TO PUBLISH')">Ready</button><button onclick="move(${s.id},'PUBLISHED')">Published (confirmed)</button><button class="ghost" onclick="move(${s.id},'ON HOLD')">Hold</button><button class="ghost" onclick="move(${s.id},'CORRECTION REQUIRED')">Correction required</button></div>`).join(''):'<p>No stories yet. Add a lead above — leads are not verified news.</p>';
+ $('corrections').innerHTML=corrections.map(x=>`<div class="small">${x.at} — <b>${x.story}</b><br>Was: ${x.old}<br>Now: ${x.new}</div>`).join('')||'<p class="small">No corrections.</p>';
+ $('perf').innerHTML=perf.map(x=>`<div class="small">${x.story}: views ${x.views||'—'}, engagement ${x.eng||'—'} — ${x.notes}</div>`).join('')||'<p class="small">No real performance data entered.</p>';
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No activity yet.</p>';
+}
+render();
+</script></body></html>

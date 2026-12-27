@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Revenue, Monetization & Business Development</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:24px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:70px}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:10px 14px;border-radius:10px;margin:4px;text-decoration:none;font-weight:700}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Revenue, Monetization & Business Development — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Startup, founder-operated, no assumed revenue.</b> Genuine records only — no invented advertisers, sponsors, subscribers, contracts or partnerships. Payment processing not connected; do not charge until payment + legal/tax/consumer requirements configured. Advertising/sponsorship clearly labelled, never controls editorial.</div>
+<section class="card"><select id="role"><option>Founder / Finance</option><option>Editor (no finance)</option><option>Viewer</option></select><span class="small">Financial records restricted to Founder/Finance.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Connected Systems</h2><a class="mod" href="../official-website/index.html" target="_blank">Website/CMS</a><a class="mod" href="../official-audience-system/audience.html" target="_blank">Audience/Newsletter</a><a class="mod" href="../official-social-dashboard/social.html" target="_blank">Social</a><a class="mod" href="../official-website/videos.html" target="_blank">Video Portal</a><a class="mod" href="../official-command-center/command.html" target="_blank">Command Center</a></section>
+<section class="card"><h2>Advertising & Sponsorship</h2>
+<select id="dealType"><option>Website banner</option><option>Display ad</option><option>Newsletter ad</option><option>Video ad</option><option>Sponsored campaign</option><option>Programme sponsorship</option><option>Special report sponsorship</option><option>Video series sponsorship</option><option>Podcast sponsorship</option><option>Newsletter sponsorship</option><option>Event sponsorship</option></select>
+<input id="dealClient" placeholder="Advertiser/sponsor (genuine only)"><input id="dealTitle" placeholder="Campaign/proposal title">
+<input id="dealPlacement" placeholder="Placement"><input id="dealStart" type="date"><input id="dealEnd" type="date"><input id="dealPrice" type="number" placeholder="Price USD">
+<select id="dealStatus"><option>Proposal</option><option>Agreement</option><option>Active — labelled</option><option>Completed</option><option>Rejected (ethics)</option></select>
+<select id="dealPay"><option>Unpaid</option><option>Partial</option><option>Paid</option></select>
+<textarea id="dealNotes" placeholder="Contract/deliverables/reporting. Sponsor must not influence editorial."></textarea>
+<button onclick="saveDeal()">Save advertising/sponsorship</button><div id="deals"></div></section>
+<section class="card"><h2>Subscription Architecture</h2>
+<select id="planType"><option>Free reader</option><option>Premium monthly</option><option>Premium annual</option><option>Premium newsletter</option><option>Exclusive journalism</option></select>
+<input id="planName" placeholder="Plan name"><input id="planPrice" type="number" placeholder="Price USD">
+<select id="planStatus"><option>Configured — not charging</option><option>Active (payment connected only)</option><option>Paused</option></select>
+<button onclick="savePlan()">Save plan</button><div id="plans"></div>
+<p class="small">Subscriber/renewal/cancellation/billing records only after genuine payment provider + legal setup.</p></section>
+<section class="card"><h2>Partnership CRM & Business Pipeline</h2>
+<input id="partnerOrg" placeholder="Organization"><input id="partnerContact" placeholder="Contact person">
+<select id="partnerCat"><option>Advertising agency</option><option>Media organization</option><option>Technology provider</option><option>Distribution partner</option><option>Commercial sponsor</option><option>Business client</option></select>
+<input id="partnerDetails" placeholder="Contact details"><input id="partnerProposal" placeholder="Proposal"><input id="partnerFollow" type="date">
+<select id="partnerStage"><option>Potential Client</option><option>Initial Contact</option><option>Proposal Sent</option><option>Negotiation</option><option>Agreement</option><option>Active Relationship</option><option>Completed</option><option>Lost</option></select>
+<button onclick="savePartner()">Save opportunity</button><div id="partners"></div></section>
+<section class="card"><h2>Media Kit Generator</h2><button onclick="makeKit()">Generate media kit</button><button class="ghost" onclick="window.print()">Print / PDF</button><div id="kit"></div></section>
+<section class="card"><h2>Invoices, Expenses & Financial Records</h2>
+<select id="finType"><option>Customer invoice</option><option>Supplier invoice</option><option>Operating expense</option><option>Advertising payment</option><option>Sponsorship payment</option><option>Subscription revenue</option><option>Partnership revenue</option></select>
+<input id="finName" placeholder="Customer/supplier/description"><input id="finAmount" type="number" placeholder="Amount USD"><input id="finDate" type="date">
+<select id="finStatus"><option>Outstanding</option><option>Paid</option><option>Overdue</option><option>Cancelled</option></select>
+<input id="finReceipt" placeholder="Receipt reference">
+<button onclick="saveFinance()">Save financial record</button><button class="ghost" onclick="exportCSV()">Export CSV for accounting</button><div id="finance"></div></section>
+<section class="card"><h2>Planning, Forecasting & Analytics</h2>
+<input id="budgetMonthly" type="number" placeholder="Monthly budget USD (estimate)"><input id="targetMonthly" type="number" placeholder="Monthly revenue target USD (estimate)">
+<button onclick="savePlanFinance()">Save estimates</button><div id="analytics"></div>
+<p class="small">Estimates/projections clearly separate from actuals. Break-even = actual expenses covered by actual paid revenue. Reports show period/source: local genuine records.</p></section>
+<section class="card"><h2>Ethics, Security & Audit</h2><p class="small">Label ads/sponsored, separate commercial/editorial, reject misleading/harmful ads, disclose relationships, protect independence. Secure auth/roles/protected records/document storage/backups require backend; local audit below.</p><div id="history"></div></section>
+</main>
+<script>
+let deals=JSON.parse(localStorage.getItem('sarhad-revenue-deals')||'[]');
+let plans=JSON.parse(localStorage.getItem('sarhad-revenue-plans')||'[]');
+let partners=JSON.parse(localStorage.getItem('sarhad-revenue-partners')||'[]');
+let finance=JSON.parse(localStorage.getItem('sarhad-revenue-finance')||'[]');
+let estimates=JSON.parse(localStorage.getItem('sarhad-revenue-estimates')||'{}');
+let logs=JSON.parse(localStorage.getItem('sarhad-revenue-logs')||'[]');
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('sarhad-revenue-deals',JSON.stringify(deals));localStorage.setItem('sarhad-revenue-plans',JSON.stringify(plans));localStorage.setItem('sarhad-revenue-partners',JSON.stringify(partners));localStorage.setItem('sarhad-revenue-finance',JSON.stringify(finance));localStorage.setItem('sarhad-revenue-estimates',JSON.stringify(estimates));localStorage.setItem('sarhad-revenue-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canFinance(){return $('role').value==='Founder / Finance'}
+function guard(){if(!canFinance()){alert('Blocked: Founder/Finance only.');return false}return true}
+function money(n){return '$'+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2})}
+function saveDeal(){if(!guard())return;deals.unshift({type:$('dealType').value,client:$('dealClient').value,title:$('dealTitle').value,placement:$('dealPlacement').value,start:$('dealStart').value,end:$('dealEnd').value,price:+$('dealPrice').value||0,status:$('dealStatus').value,pay:$('dealPay').value,notes:$('dealNotes').value});log('Deal saved: '+$('dealTitle').value);persist();render()}
+function savePlan(){if($('planStatus').value.includes('Active')&&!confirm('Is genuine payment processing + legal setup connected? Cancel if not.'))return alert('Blocked: paid subscriptions not activated.');plans.unshift({type:$('planType').value,name:$('planName').value,price:+$('planPrice').value||0,status:$('planStatus').value});log('Subscription plan: '+$('planName').value);persist();render()}
+function savePartner(){partners.unshift({org:$('partnerOrg').value,contact:$('partnerContact').value,cat:$('partnerCat').value,details:$('partnerDetails').value,proposal:$('partnerProposal').value,follow:$('partnerFollow').value,stage:$('partnerStage').value});log('Pipeline: '+$('partnerOrg').value+' '+$('partnerStage').value);persist();render()}
+function makeKit(){$('kit').innerHTML=`<div class="item"><img src="logo.png" style="width:90px"><h3>SARHAD NEWS Media Kit</h3><p><b>Facts First. The World Informed.</b> Independent English-language digital news, founder-operated by Muhammad Arif, building toward international-standard reporting.</p><p><b>Mission:</b> accurate, independent journalism giving voice to communities and informing the world. <b>Principles:</b> accuracy, independence, fairness, transparency, accountability.</p><p><b>Formats:</b> website display, newsletter, video, clearly labelled sponsored content, programme/report/video-series sponsorship.</p><p><b>Audience:</b> verified analytics not yet connected — no figures claimed. Platforms: YouTube @thesarhadnews, Facebook thesarhadnews, Instagram @sarhadnews7, TikTok @sarhad_news, X @sarhad_news.</p><p><b>Ethics:</b> sponsors/advertisers never control editorial decisions; all commercial content labelled.</p><p><b>Advertising inquiry:</b> contact SARHAD NEWS founder via official social channels.</p></div>`;log('Media kit generated')}
+function saveFinance(){if(!guard())return;finance.unshift({type:$('finType').value,name:$('finName').value,amount:+$('finAmount').value||0,date:$('finDate').value,status:$('finStatus').value,receipt:$('finReceipt').value});log('Finance: '+$('finType').value+' '+money($('finAmount').value));persist();render()}
+function exportCSV(){const csv='type,name,amount,date,status,receipt\n'+finance.map(f=>[f.type,f.name,f.amount,f.date,f.status,f.receipt].map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sarhad-news-finance.csv';a.click();log('Finance CSV exported')}
+function savePlanFinance(){estimates={budget:+$('budgetMonthly').value||0,target:+$('targetMonthly').value||0};log('Estimates saved');persist();render()}
+function render(){
+ const paid=finance.filter(f=>f.status==='Paid');
+ const revenueTypes=['Advertising payment','Sponsorship payment','Subscription revenue','Partnership revenue'];
+ const rev=paid.filter(f=>revenueTypes.includes(f.type)).reduce((a,f)=>a+f.amount,0);
+ const exp=paid.filter(f=>['Operating expense','Supplier invoice'].includes(f.type)).reduce((a,f)=>a+f.amount,0);
+ const month=new Date().toISOString().slice(0,7);
+ const revM=paid.filter(f=>revenueTypes.includes(f.type)&&(f.date||'').startsWith(month)).reduce((a,f)=>a+f.amount,0);
+ const by=t=>paid.filter(f=>f.type===t).reduce((a,f)=>a+f.amount,0);
+ $('stats').innerHTML=[['Total revenue (actual paid)',money(rev)],['Monthly revenue',money(revM)],['Advertising',money(by('Advertising payment'))],['Sponsorship',money(by('Sponsorship payment'))],['Subscription',money(by('Subscription revenue'))],['Partnership',money(by('Partnership revenue'))],['Operating expenses',money(exp)],['Outstanding invoices',finance.filter(f=>f.status==='Outstanding').length],['Profit/loss actual',money(rev-exp)],['Revenue growth','— no prior period']].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('deals').innerHTML=deals.map(d=>`<div class="item"><b>${d.title}</b> — ${d.type} — ${d.status} — ${d.pay}<br><span class="small">${d.client} • ${d.placement} • ${d.start} to ${d.end} • ${money(d.price)} • ${d.notes}</span></div>`).join('')||'<p class="small">No advertisers/sponsors recorded.</p>';
+ $('plans').innerHTML=plans.map(p=>`<div class="small">${p.name} — ${p.type} — ${money(p.price)} — ${p.status}</div>`).join('')||'<p class="small">No subscription plans configured.</p>';
+ $('partners').innerHTML=partners.map(p=>`<div class="item"><b>${p.org}</b> — ${p.stage}<br><span class="small">${p.cat} • ${p.contact} • ${p.details} • Proposal ${p.proposal} • Follow-up ${p.follow}</span></div>`).join('')||'<p class="small">No partnership opportunities recorded.</p>';
+ $('finance').innerHTML=finance.map(f=>`<div class="small">${f.date} — ${f.type}: <b>${f.name}</b> ${money(f.amount)} — ${f.status} — Receipt ${f.receipt}</div>`).join('')||'<p class="small">No financial records.</p>';
+ $('analytics').innerHTML=`<p class="small">Actual paid revenue ${money(rev)} • Actual expenses ${money(exp)} • P/L ${money(rev-exp)} • Break-even ${rev>=exp&&exp>0?'reached on actuals':'not reached / no expenses recorded'}<br>Estimates (not actuals): monthly budget ${money(estimates.budget)}, monthly target ${money(estimates.target)} • Annual budget estimate ${money((estimates.budget||0)*12)}<br>Source: local genuine records, period all recorded / month ${month}.</p>`;
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('');
+}
+render();
+</script></body></html>

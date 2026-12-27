@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Facebook & Instagram Management</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1200px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}textarea{width:94%;height:70px}.img{width:280px;max-width:90%;border-radius:10px;margin:6px}.slide{border:1px solid #ccd;border-radius:10px;padding:10px;margin:8px 0}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Facebook & Instagram — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Meta API/OAuth not connected to this dashboard:</b> connection status shown honestly, publish attempts fail with manual workflow, analytics empty until authorized Meta connection. Use official Meta authorization, tokens server-side, never enter/store passwords. Instagram professional conversion still needed for full insights.</div>
+<section class="grid">
+<div class="card"><h2>Facebook</h2><img class="img" src="facebook-profile-1080x1080.png"><img class="img" src="facebook-cover-1640x924.png"><p class="small">Page: facebook.com/thesarhadnews • About: English-language global news. Facts First. The World Informed. • Website/contact only when real • Status: <b>Requires Meta connection</b> • Last sync: Never</p></div>
+<div class="card"><h2>Instagram</h2><img class="img" src="instagram-profile-1080x1080.png"><p class="small">@sarhadnews7 • Bio: English-language global news. Facts First. The World Informed. • Website/contact only when real • Status: <b>Requires Meta connection / professional account</b> • Last sync: Never</p></div>
+</section>
+<section class="card"><select id="role"><option>Founder / Editor-in-Chief</option><option>Editor</option><option>Social Producer</option><option>Viewer</option></select><span class="small">Only Founder/Editor approve/publish.</span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Content Strategy</h2><p class="small"><b>Facebook:</b> Breaking, World, Politics, Business, Technology, Sports, Climate, Explainers, Interviews, Video, Community discussions — reusable layouts from official social templates. <b>Instagram:</b> single-image, carousel explainers, Reels, graphics, breaking, Stories, behind-scenes, interview clips — consistent branding.</p></section>
+<section class="card"><h2>Content Composer</h2>
+<input id="headline" placeholder="Headline" style="width:94%"><br>
+<label class="small"><input type="checkbox" id="fb" checked> Facebook</label><label class="small"><input type="checkbox" id="ig" checked> Instagram</label>
+<select id="category"></select><select id="format"><option>Post</option><option>Reel 9:16</option><option>Carousel</option><option>Story</option><option>Video</option></select>
+<select id="status"><option>Draft</option><option>Awaiting approval</option><option>Approved</option><option>Scheduled</option><option>Published</option><option>Failed</option></select>
+<input id="when" type="datetime-local"><input id="media" type="file" accept="image/*,video/*"><br>
+<textarea id="fbCaption" placeholder="Facebook caption (separate)"></textarea>
+<textarea id="igCaption" placeholder="Instagram caption (separate) + hashtags"></textarea>
+<input id="source" placeholder="Source link (required for news)" style="width:94%"><br>
+<label class="small"><input type="checkbox" id="verified"> Verified information</label>
+<label class="small"><input type="checkbox" id="rights"> Image/video licensed, AI illustrative labelled</label>
+<label class="small"><input type="checkbox" id="sensitive"> Sensitive — extra review</label><br>
+<button onclick="save()">Save draft / post</button><button class="ghost" onclick="preview()">Preview</button><div id="prev"></div><div id="posts"></div></section>
+<section class="card"><h2>Instagram Carousel Builder</h2><div id="slides"></div><button class="ghost" onclick="addSlide()">Add slide</button><p class="small">Opening headline → context → verified facts → evidence → explanation → sources/final. Never invent facts/quotes/statistics.</p></section>
+<section class="card"><h2>Reels Production 9:16</h2><p class="small">Opening headline, voice-over, presenter footage, subtitles, supporting visuals, source credits, closing branding. Use official studio v3 front-anchor video templates. Prepare Reel in composer with format Reel 9:16.</p></section>
+<section class="card"><h2>Publishing Calendar</h2><select id="calView" onchange="render()"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>List</option></select><select id="calPlatform" onchange="render()"><option value="">All platforms</option><option>Facebook</option><option>Instagram</option></select><div id="calendar"></div></section>
+<section class="card"><h2>Community Management</h2><input id="engage" placeholder="Comment/DM/question/feedback" style="width:60%"><select id="engagePlatform"><option>Facebook</option><option>Instagram</option></select><button onclick="addEngage()">Add</button><div id="engagements"></div>
+<p class="small"><b>Moderation:</b> respectful discussion; no threats/harassment, spam, impersonation, hate speech, deliberate misinformation as fact. Do not remove legitimate criticism. Protect privacy; human review sensitive/editorial complaints. Reply/hide/report/follow-up where permissions support.</p></section>
+<section class="card"><h2>Analytics & Growth</h2><p class="small">Period: <b>Not connected</b>. Reach, impressions, views, likes, comments, shares, saves, engagement rate, follower growth, Reels performance, audience activity + period comparison only from authorized Meta analytics. No invented statistics.</p>
+<p class="small"><b>Growth:</b> consistent publishing, explainers, short video, carousel storytelling, community engagement, strong accurate headlines, platform-specific content, feedback analysis. No fake followers, manipulation, spam, clickbait.</p></section>
+<section class="card"><h2>History / Logs</h2><div id="history"></div></section>
+</main>
+<script>
+const CATS=['Breaking News','World News','Politics and Current Affairs','Business and Economy','Technology and Science','Sports','Climate and Environment','News Explainers','Interviews','Video News','Community discussions'];
+let posts=JSON.parse(localStorage.getItem('sarhad-meta-posts')||'[]');
+let engagements=JSON.parse(localStorage.getItem('sarhad-meta-engage')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-meta-logs')||'[]');
+let slides=['Opening headline slide','Background and context','Main verified facts','Important supporting evidence','Additional explanation','Sources and final slide'];
+const $=id=>document.getElementById(id);
+CATS.forEach(c=>$('category').innerHTML+=`<option>${c}</option>`);
+function persist(){localStorage.setItem('sarhad-meta-posts',JSON.stringify(posts));localStorage.setItem('sarhad-meta-engage',JSON.stringify(engagements));localStorage.setItem('sarhad-meta-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canPublish(){return ['Founder / Editor-in-Chief','Editor'].includes($('role').value)}
+function preview(){$('prev').innerHTML=`<div class="item"><b>Facebook:</b> ${$('headline').value}<br>${$('fbCaption').value}<br><b>Instagram:</b> ${$('headline').value}<br>${$('igCaption').value}<br><span class="small">Source: ${$('source').value}</span></div>`}
+function save(){
+ const status=$('status').value;
+ if(!$('headline').value.trim())return alert('Headline required.');
+ if(!$('fb').checked&&!$('ig').checked)return alert('Select platform.');
+ if(['Approved','Scheduled','Published'].includes(status)&&!canPublish())return alert('Blocked: unapproved/unauthorized cannot publish.');
+ if(['Scheduled','Published'].includes(status)&&!($('verified').checked&&$('rights').checked&&$('source').value.trim()))return alert('Blocked: verified + licensed + source link required.');
+ if($('sensitive').checked&&status==='Published')return alert('Blocked: sensitive story needs extra review first.');
+ let finalStatus=status;
+ if(status==='Published'){finalStatus='Failed';alert('FAILED — Meta API not connected. Manual workflow: publish in Meta Business Suite/app, then confirm. Not claimed published.');log('Publish FAILED (API not connected): '+$('headline').value)}
+ const f=$('media').files[0];
+ posts.unshift({id:Date.now(),headline:$('headline').value,platforms:[$('fb').checked?'Facebook':null,$('ig').checked?'Instagram':null].filter(Boolean),category:$('category').value,format:$('format').value,status:finalStatus,when:$('when').value,fbCaption:$('fbCaption').value,igCaption:$('igCaption').value,source:$('source').value,media:f?f.name:'',slides:[...slides]});
+ log('Post '+finalStatus+': '+$('headline').value);persist();render();
+}
+function move(id,status){const p=posts.find(x=>x.id===id);if(['Approved','Published'].includes(status)&&!canPublish())return alert('Blocked: unauthorized.');if(status==='Published'&&p.status!=='Approved'&&p.status!=='Scheduled')return alert('Blocked: unapproved cannot publish.');if(status==='Published'){p.status='Failed';log('Publish FAILED (API not connected): '+p.headline);alert('FAILED — Meta API not connected, reported accurately.')}else p.status=status;persist();render()}
+function addSlide(){slides.push('New slide');renderSlides()}
+function removeSlide(i){slides.splice(i,1);renderSlides()}
+function renderSlides(){$('slides').innerHTML=slides.map((s,i)=>`<div class="slide"><b>Slide ${i+1}</b> <input value="${s}" onchange="slides[${i}]=this.value" style="width:70%"><button class="ghost" onclick="removeSlide(${i})">Remove</button></div>`).join('')}
+function addEngage(){if($('engage').value.trim()){engagements.unshift({platform:$('engagePlatform').value,text:$('engage').value,status:'Needs human review'});log('Engagement '+$('engagePlatform').value);persist();render()}}
+function render(){
+ renderSlides();
+ const c=s=>posts.filter(p=>p.status===s).length;
+ $('stats').innerHTML=[['Drafts',c('Draft')],['Awaiting approval',c('Awaiting approval')],['Approved',c('Approved')],['Scheduled',c('Scheduled')],['Published',c('Published')],['Failed',c('Failed')]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('posts').innerHTML=posts.length?posts.map(p=>`<div class="item"><b>${p.headline}</b> — ${p.status}<br><span class="small">${p.platforms.join(', ')} • ${p.category} • ${p.format} • ${p.when||''} • Source: ${p.source||'—'}</span><br><span class="small">FB: ${p.fbCaption}</span><br><span class="small">IG: ${p.igCaption}</span><br><button class="ghost" onclick="move(${p.id},'Awaiting approval')">Request approval</button><button onclick="move(${p.id},'Approved')">Approve</button><button onclick="move(${p.id},'Scheduled')">Schedule</button><button onclick="move(${p.id},'Published')">Publish</button></div>`).join(''):'<p>No posts yet.</p>';
+ let cal=posts.filter(p=>!$('calPlatform').value||p.platforms.includes($('calPlatform').value));
+ $('calendar').innerHTML=cal.map(p=>`<div class="small">${$('calView').value}: ${p.when||'unscheduled'} — ${p.headline} (${p.platforms.join('/')}, ${p.status})</div>`).join('')||'<p class="small">No calendar items.</p>';
+ $('engagements').innerHTML=engagements.map(e=>`<div class="item">${e.platform}: ${e.text} — ${e.status}<br><button class="ghost">Reply (human review)</button><button class="ghost">Hide inappropriate</button><button class="ghost">Report abusive</button><button class="ghost">Follow-up</button></div>`).join('')||'<p class="small">No community items.</p>';
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history yet.</p>';
+}
+render();
+</script></body></html>

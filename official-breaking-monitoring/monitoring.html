@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Breaking News Monitoring & Alerts</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:30px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}label{display:inline-block;margin:4px}@media(max-width:700px){main{padding:12px}input,select,textarea{width:92%}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Breaking News Monitoring & Alerts — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Live feeds NOT connected:</b> No authorized news API/RSS credentials are configured, so this is integration-ready monitoring — add leads manually or connect authorized RSS/APIs server-side. No real-time coverage is claimed. Trending/social posts are leads, never verified news. Last successful sync: <b id="sync">Never</b> • Monitoring status: <b>Unavailable (no feed connected)</b></div>
+<section class="card"><h2>Editor Access</h2><select id="role"><option>Founder / Editor-in-Chief</option><option>Editor</option><option>Journalist</option><option>Viewer</option></select><span class="small">Only authorized editors may assign VERIFIED. API credentials must stay server-side.</span>
+<button class="ghost" onclick="browserNotify()">Enable browser notifications</button></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Alerts</h2><div id="alerts"></div></section>
+<section class="card"><h2>Add Monitored Item / Lead</h2>
+<input id="headline" placeholder="Headline" style="width:92%"><br>
+<input id="source" placeholder="Source organization"><input id="url" placeholder="Original URL" style="width:55%"><br>
+<input type="datetime-local" id="pubTime"><input id="region" placeholder="Country / region">
+<select id="category"></select>
+<select id="status"><option>Emerging lead</option><option>Unverified report</option><option>Developing story</option><option>Verified news event</option><option>Officially confirmed update</option></select>
+<select id="level"><option>LEVEL 1 — MONITOR</option><option>LEVEL 2 — DEVELOPING</option><option>LEVEL 3 — VERIFIED</option><option>LEVEL 4 — MAJOR UPDATE</option></select>
+<select id="locType"><option>Location uncertain</option><option>Approximate location</option><option>Confirmed location</option></select>
+<textarea id="notes" placeholder="Verification notes: primary docs, corroboration, conflicts, unanswered questions, timeline, credibility" style="width:92%"></textarea><br>
+<div id="checks"></div>
+<button onclick="save()">Add to monitoring</button>
+<p class="small">Sources to connect (authorized only): reputable international news, official government/agency/emergency announcements, international organizations, press releases, RSS, authorized APIs. Respect terms/copyright; no scraping restricted content or bypassing paywalls.</p></section>
+<section class="card"><h2>Monitoring Dashboard</h2>
+<input id="fRegion" placeholder="Filter country/region" oninput="render()"><select id="fCategory" onchange="render()"><option value="">All categories</option></select>
+<input id="fSource" placeholder="Filter source" oninput="render()"><select id="fStatus" onchange="render()"><option value="">All verification statuses</option><option>Emerging lead</option><option>Unverified report</option><option>Developing story</option><option>Verified news event</option><option>Officially confirmed update</option></select>
+<div id="items"></div></section>
+<section class="card"><h2>Connected RSS Feeds List</h2><div id="feeds"></div><p class="small">Verified server-side check in rss-feeds.json. Browser sync may be blocked by CORS; production sync must run server-side respecting feed terms.</p></section><section class="card"><h2>Geographic Monitoring</h2><div id="geo"></div><p class="small">Region list only — no invented coordinates. Confirmed vs approximate/uncertain labelled per item. Map pins require reliable geo data from a connected source.</p></section>
+<section class="card"><h2>History & Activity</h2><div id="history"></div></section>
+</main>
+<script>
+const CATS=['World News','International Politics','Conflicts and Diplomacy','Business and Economy','Technology and Science','Health and Public Safety','Sports','Climate and Natural Disasters','Elections and Government','Major Investigations'];
+const CHECKS=['Names checked','Locations checked','Dates/times checked','Images/videos authenticated','Statistics checked','Direct quotations checked','Context checked','Independent corroboration (not same report repeated)'];
+let items=JSON.parse(localStorage.getItem('sarhad-monitor-items')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-monitor-logs')||'[]');
+const $=id=>document.getElementById(id);
+CATS.forEach(c=>{$('category').innerHTML+=`<option>${c}</option>`;$('fCategory').innerHTML+=`<option>${c}</option>`});
+CHECKS.forEach((c,i)=>$('checks').innerHTML+=`<label><input type="checkbox" class="chk" value="${i}"> ${c}</label><br>`);
+function persist(){localStorage.setItem('sarhad-monitor-items',JSON.stringify(items));localStorage.setItem('sarhad-monitor-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function canVerify(){return ['Founder / Editor-in-Chief','Editor'].includes($('role').value)}
+function browserNotify(){if('Notification' in window)Notification.requestPermission().then(p=>alert('Browser notifications: '+p));else alert('Browser notifications not supported here.')}
+function similar(a,b){const wa=new Set(a.toLowerCase().split(/\W+/).filter(x=>x.length>3)),wb=b.toLowerCase().split(/\W+/).filter(x=>x.length>3);return wb.filter(x=>wa.has(x)).length>=3}
+function save(){
+ const headline=$('headline').value.trim(),url=$('url').value.trim(),level=$('level').value,status=$('status').value;
+ if(!headline||!url)return alert('Headline + original source URL required for every item.');
+ if((level.includes('VERIFIED')||status.includes('Verified'))&&!canVerify())return alert('Blocked: only authorized editors may assign VERIFIED.');
+ const dupUrl=items.some(i=>i.url===url),dupHead=items.some(i=>similar(i.headline,headline));
+ const old=$('pubTime').value&&(Date.now()-new Date($('pubTime').value))>7*864e5;
+ const item={id:Date.now(),headline,source:$('source').value,url,pubTime:$('pubTime').value,detected:new Date().toISOString(),region:$('region').value,category:$('category').value,status,level,locType:$('locType').value,notes:$('notes').value,checks:[...document.querySelectorAll('.chk:checked')].length,mark:'Relevant',warnings:[dupUrl?'Duplicate URL':null,dupHead?'Similar headline — possible duplicate':null,old?'Old story resurfacing?':null,status.includes('Unverified')?'UNVERIFIED — label clearly':null].filter(Boolean)};
+ items.unshift(item);log('Detected: '+headline+' ['+level+']');persist();render();
+ if(window.Notification&&Notification.permission==='granted')new Notification('SARHAD NEWS '+level,{body:headline});
+}
+function mark(id,m){const i=items.find(x=>x.id===id);i.mark=m;log(m+': '+i.headline);persist();render()}
+function verify(id){if(!canVerify())return alert('Blocked: only authorized editors can mark verified.');const i=items.find(x=>x.id===id);if(i.checks<CHECKS.length)return alert('Blocked: verification checklist incomplete ('+i.checks+'/'+CHECKS.length+').');i.status='Verified news event';i.level='LEVEL 3 — VERIFIED';log('VERIFIED by editor: '+i.headline);persist();render()}
+function transfer(id){const i=items.find(x=>x.id===id);if(!i.status.includes('Verified')&&!i.status.includes('Officially'))return alert('Blocked: only verified/approved stories enter publishing workflow.');let wf=JSON.parse(localStorage.getItem('sarhad-workflow-stories')||'[]');wf.unshift({id:Date.now(),headline:i.headline,sourceUrl:i.url,sourceDate:(i.pubTime||'').slice(0,10),region:i.region,category:'World News',stage:'EDITORIAL REVIEW',assignee:'Muhammad Arif (Founder)',why:i.notes,summary:'',body:'',sources:i.source,platforms:[],sensitive:false,checks:10,revisions:[]});localStorage.setItem('sarhad-workflow-stories',JSON.stringify(wf));log('Transferred to workflow: '+i.headline);alert('Transferred to Daily Workflow (same browser) at EDITORIAL REVIEW.');render()}
+function render(){
+ const c=l=>items.filter(i=>i.level.includes(l)).length;
+ $('stats').innerHTML=[['Level 1 Monitor',c('LEVEL 1')],['Level 2 Developing',c('LEVEL 2')],['Level 3 Verified',c('LEVEL 3')],['Level 4 Major update',c('LEVEL 4')],['Unverified labelled',items.filter(i=>i.status.includes('Unverified')).length],['Total monitored',items.length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('alerts').innerHTML=items.slice(0,8).map(i=>`<div class="small">🚨 <b>${i.level}</b> ${i.headline} — ${i.source||'source?'} • ${i.region||''} • detected ${i.detected} • ${i.status} • <a href="${i.url}" target="_blank" rel="noopener">original</a>${i.warnings.length?' ⚠️ '+i.warnings.join('; '):''}</div>`).join('')||'<p class="small">No alerts. No fabricated items.</p>';
+ let list=items.filter(i=>i.region.toLowerCase().includes($('fRegion').value.toLowerCase())).filter(i=>!$('fCategory').value||i.category===$('fCategory').value).filter(i=>i.source.toLowerCase().includes($('fSource').value.toLowerCase())).filter(i=>!$('fStatus').value||i.status===$('fStatus').value);
+ $('items').innerHTML=list.length?list.map(i=>`<div class="item"><b>${i.headline}</b><br><span class="small">${i.level} • ${i.status} • ${i.category} • ${i.region} (${i.locType}) • ${i.mark}</span><br><span class="small">Source: ${i.source} • Published: ${i.pubTime||'—'} • Detected: ${i.detected} • Checklist ${i.checks}/8</span><br><a href="${i.url}" target="_blank" rel="noopener">Original source link</a><br>${i.notes||''}${i.warnings.length?'<br>⚠️ '+i.warnings.join('; '):''}<br><button onclick="verify(${i.id})">Mark VERIFIED (editor)</button><button class="ghost" onclick="transfer(${i.id})">Transfer to workflow</button><button class="ghost" onclick="mark(${i.id},'Duplicate')">Duplicate</button><button class="ghost" onclick="mark(${i.id},'Unreliable')">Unreliable</button><button class="ghost" onclick="mark(${i.id},'Resolved')">Resolved</button><button class="ghost" onclick="mark(${i.id},'Requires further research')">Further research</button></div>`).join(''):'<p>No monitored items match. Connect authorized feeds or add a lead — nothing is invented.</p>';
+ const regions={};items.forEach(i=>{regions[i.region||'Unknown']=(regions[i.region||'Unknown']||0)+1});
+ $('geo').innerHTML=Object.entries(regions).map(([r,n])=>`<div class="small">🌍 ${r}: ${n} item(s)</div>`).join('')||'<p class="small">No locations yet.</p>';
+ $('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No history yet. Failed connections: live feed not connected (visible above).</p>';
+}
+fetch('rss-feeds.json').then(r=>r.json()).then(d=>{$('sync').textContent=d.checked;$('feeds').innerHTML=d.feeds.map(f=>`<div class="small">${f.status==='OK'?'✅':'⚠️'} <b>${f.name}</b> (${f.category}) — ${f.items} items — ${f.url} — ${f.status}</div>`).join('')}).catch(e=>{$('feeds').textContent='Feed list file not loaded: '+e});
+render();
+</script></body></html>

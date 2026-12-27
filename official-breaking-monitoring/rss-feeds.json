@@ -1,0 +1,133 @@
+{
+  "checked": "2026-12-27T11:50:38.369332+00:00",
+  "feeds": [
+    {
+      "name": "BBC World",
+      "category": "World News",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "status": "OK",
+      "items": 32,
+      "sample": [
+        "Hezbollah's top military commander killed in Israeli air strike",
+        "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+        "US ambassador says Cuba's regime is 'shaky' as military activity draws attention"
+      ]
+    },
+    {
+      "name": "BBC Top Stories",
+      "category": "World News",
+      "url": "https://feeds.bbci.co.uk/news/rss.xml",
+      "status": "OK",
+      "items": 30,
+      "sample": [
+        "England faces more water restrictions this summer unless heavy rain falls",
+        "Hezbollah's top military commander killed in Israeli air strike",
+        "Scores injured as pro-Netanyahu protesters clash with Israeli police"
+      ]
+    },
+    {
+      "name": "Al Jazeera",
+      "category": "World News",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "status": "OK",
+      "items": 25,
+      "sample": [
+        "Trabzonspor and Salah: Can the team and its city harness his star power?",
+        "Nurse survives DR Congo clinic attack as Ebola cases soar",
+        "Indian cricket star Kohli slams \u2018frightening\u2019 fans and calls for privacy"
+      ]
+    },
+    {
+      "name": "France 24 English",
+      "category": "World News",
+      "url": "https://www.france24.com/en/rss",
+      "status": "FAILED: <urlopen error Tunnel connection failed: 403 Forbidden>",
+      "items": 0,
+      "sample": []
+    },
+    {
+      "name": "DW English",
+      "category": "World News",
+      "url": "https://rss.dw.com/xml/rss-en-all",
+      "status": "OK",
+      "items": 123,
+      "sample": [
+        "Israel hits east Lebanon after strike kills Hezbollah leader",
+        "Serbia votes for president in shadow of factory blasts",
+        "Four killed in helicopter crash in Nepal"
+      ]
+    },
+    {
+      "name": "BBC Business",
+      "category": "Business and Economy",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "status": "OK",
+      "items": 50,
+      "sample": [
+        "Boxing Day sales footfall down 11% year on year",
+        "Keep the labels and sell it straight away - how to make money from unwanted Christmas pres",
+        "China warns of global economic chaos over US chip law"
+      ]
+    },
+    {
+      "name": "BBC Technology",
+      "category": "Technology and Science",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "status": "OK",
+      "items": 21,
+      "sample": [
+        "German voice actors who fear being dubbed out of existence by AI",
+        "China warns of global economic chaos over US chip law",
+        "Sale of Meta smart glasses banned in Netherlands"
+      ]
+    },
+    {
+      "name": "BBC Science & Environment",
+      "category": "Climate and Natural Disasters",
+      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "status": "OK",
+      "items": 42,
+      "sample": [
+        "Can putting away digital screens make for a happier life?",
+        "US storm continues to disrupt holiday travel ",
+        "I'm spending Christmas Day on Christmas Island with 100 million crabs"
+      ]
+    },
+    {
+      "name": "BBC Sport",
+      "category": "Sports",
+      "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+      "status": "OK",
+      "items": 78,
+      "sample": [
+        "Another 'huge mistake' - even Maresca says Donnarumma may need rest",
+        "The basketball player who has a whole tribe watching him",
+        "'She's world class' - Greaves' stock continues to rise"
+      ]
+    },
+    {
+      "name": "WHO News",
+      "category": "Health and Public Safety",
+      "url": "https://www.who.int/rss-feeds/news-english.xml",
+      "status": "OK",
+      "items": 83,
+      "sample": [
+        "New WHO technical package to help countries improve health data for COVID-19 response and ",
+        "COVID-19 disrupting mental health services in most countries, WHO survey",
+        "Global partnership to make available 120 million affordable, quality COVID-19 rapid tests "
+      ]
+    },
+    {
+      "name": "NASA Breaking News",
+      "category": "Technology and Science",
+      "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+      "status": "OK",
+      "items": 10,
+      "sample": [
+        "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
+        "APOD: 2026 December 26 \u2013 Starry Night by Jean-Fran\u00e7ois Millet",
+        "APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celestial Snow Angel"
+      ]
+    }
+  ]
+}

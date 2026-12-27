@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Global Analytics & Performance Intelligence</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:24px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:10px 14px;border-radius:10px;margin:4px;text-decoration:none;font-weight:700}@media(max-width:700px){main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Global Analytics & Performance Intelligence — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Genuine data only.</b> External analytics APIs (website, social, SEO, newsletter, streaming) are not connected yet — unavailable metrics show “Unavailable”, never invented. Local module records are read when opened from same origin/folder structure. Privacy-conscious aggregates only; no individual identities.</div>
+<section class="card"><select id="role"><option>Founder / Admin</option><option>Editor</option><option>Viewer</option></select>
+<select id="period"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Yearly</option></select>
+<button onclick="render()">Refresh from local modules</button><button class="ghost" onclick="exportCSV()">Export CSV</button><button class="ghost" onclick="window.print()">Print / PDF report</button>
+<span class="small" id="syncInfo"></span></section>
+<section class="grid" id="stats"></section>
+<section class="card"><h2>Module Integration</h2>
+<a class="mod" href="../official-website/index.html" target="_blank">Website/CMS</a><a class="mod" href="../official-command-center/command.html" target="_blank">Command Center</a><a class="mod" href="../official-intelligence-center/intelligence.html" target="_blank">Monitoring</a><a class="mod" href="../official-tv-system/tv.html" target="_blank">TV</a><a class="mod" href="../official-live-system/live.html" target="_blank">Live</a><a class="mod" href="../official-social-dashboard/social.html" target="_blank">Social</a><a class="mod" href="../official-audience-system/audience.html" target="_blank">Audience/Newsletter</a><a class="mod" href="../official-seo-system/seo.html" target="_blank">SEO</a><a class="mod" href="../official-revenue-system/revenue.html" target="_blank">Revenue</a>
+<div id="sources"></div></section>
+<section class="card"><h2>Website, Editorial, Social, Video, SEO, Newsletter, Business</h2><div id="sections"></div>
+<p class="small">Journalistic quality is not judged by clicks alone. Live viewers only from genuine streaming provider. Financial actuals separate from forecasts.</p></section>
+<section class="card"><h2>AI Performance Analysis (Local, Data-Based)</h2><button onclick="aiSummary()">Generate summary from available data</button><div id="ai"></div>
+<p class="small">Based only on available records; no invented explanations or growth guarantees. Full AI API not connected.</p></section>
+<section class="card"><h2>Performance Goals & KPIs</h2>
+<select id="kpiArea"><option>Editorial production</option><option>Website growth</option><option>Newsletter growth</option><option>Social development</option><option>Video production</option><option>Audience retention</option><option>Revenue</option><option>Operational efficiency</option></select>
+<input id="kpiName" placeholder="KPI name"><input id="kpiTarget" type="number" placeholder="Target"><input id="kpiActual" type="number" placeholder="Actual (measured only)">
+<button onclick="saveKPI()">Save KPI</button><div id="kpis"></div></section>
+<section class="card"><h2>Data Reliability, Security & Audit</h2><div id="reliability"></div><div id="history"></div>
+<p class="small">Secure API credentials server-side only, never frontend. Role access, retention controls, protected finance, secure exports, backups require backend.</p></section>
+</main>
+<script>
+let kpis=JSON.parse(localStorage.getItem('sarhad-analytics-kpis')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-analytics-logs')||'[]');
+const $=id=>document.getElementById(id);
+function get(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
+function persist(){localStorage.setItem('sarhad-analytics-kpis',JSON.stringify(kpis));localStorage.setItem('sarhad-analytics-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function data(){
+ const cms=get('sarhad-cms-admin-articles'), workflow=get('sarhad-workflow-stories'), social=get('sarhad-social-posts'),
+ subs=get('sarhad-audience-subs'), feedback=get('sarhad-audience-feedback'), seo=get('sarhad-seo-articles'),
+ finance=get('sarhad-revenue-finance'), tvSeg=get('sarhad-tv-segments'), tvBul=get('sarhad-tv-bulletins'),
+ liveRec=get('sarhad-live-recordings'), liveBul=get('sarhad-live-broadcasts'), monitor=get('sarhad-monitor-items');
+ const paid=finance.filter(f=>f.status==='Paid');
+ const rev=paid.filter(f=>['Advertising payment','Sponsorship payment','Subscription revenue','Partnership revenue'].includes(f.type)).reduce((a,f)=>a+(+f.amount||0),0);
+ const exp=paid.filter(f=>['Operating expense','Supplier invoice'].includes(f.type)).reduce((a,f)=>a+(+f.amount||0),0);
+ return {cms,workflow,social,subs,feedback,seo,finance,tvSeg,tvBul,liveRec,liveBul,monitor,rev,exp,
+ published:cms.filter(a=>(a.status||'').toUpperCase().includes('PUBLISH')).length+workflow.filter(s=>(s.status||'').toUpperCase().includes('PUBLISH')).length};
+}
+function aiSummary(){
+ const d=data();let lines=[];
+ lines.push('Available local records: CMS articles '+d.cms.length+', workflow stories '+d.workflow.length+', social posts planned '+d.social.length+', newsletter subscribers (local) '+d.subs.filter(s=>s.status!=='Unsubscribed').length+', SEO records '+d.seo.length+', TV segments '+d.tvSeg.length+', recordings '+d.liveRec.length+'.');
+ lines.push('Actual paid revenue $'+d.rev+' and expenses $'+d.exp+' from genuine finance records; forecasts excluded.');
+ lines.push('Unavailable: website visitors, social followers/views, search performance, video views, live viewers — connect authorized APIs/domain/provider before judging growth.');
+ if(d.published===0)lines.push('Bottleneck: no published articles in local CMS/workflow records — publish approved stories first, then measure.');
+ if(d.subs.length===0)lines.push('Newsletter: no local subscribers yet — consent-based promotion needed, email provider pending.');
+ lines.push('Recommendation: publish consistently, connect Search Console/GA4/social APIs after domain launch, compare periods only with same source/methodology.');
+ $('ai').innerHTML=lines.map(x=>`<div class="small">• ${x}</div>`).join('');log('AI local summary generated');renderHistory();
+}
+function saveKPI(){kpis.unshift({area:$('kpiArea').value,name:$('kpiName').value,target:+$('kpiTarget').value||0,actual:+$('kpiActual').value||0});log('KPI saved: '+$('kpiName').value);persist();render()}
+function exportCSV(){
+ const d=data();const rows=[['metric','value','source','period'],['published_local',d.published,'CMS/workflow local',$('period').value],['newsletter_subscribers_local',d.subs.length,'Audience local',$('period').value],['revenue_actual_paid',d.rev,'Revenue local',$('period').value],['expenses_actual_paid',d.exp,'Revenue local',$('period').value],['website_visitors','Unavailable','Analytics not connected',$('period').value]];
+ const csv=rows.map(r=>r.map(x=>`"${x}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sarhad-news-analytics.csv';a.click();log('Analytics CSV exported');
+}
+function renderHistory(){$('history').innerHTML=logs.slice(0,30).map(h=>`<div class="small">${h}</div>`).join('')}
+function render(){
+ const d=data();$('syncInfo').textContent='Local sync checked '+new Date().toLocaleString()+' • Period '+$('period').value;
+ $('stats').innerHTML=[['Website visitors','Unavailable'],['Returning readers','Unavailable'],['Published articles (local)',d.published],['Video views','Unavailable'],['Newsletter subscribers (local)',d.subs.filter(s=>s.status!=='Unsubscribed').length],['Social followers','Unavailable'],['Engagement','Unavailable'],['Search performance','Unavailable'],['Editorial activity (local)',d.cms.length+d.workflow.length],['Revenue actual','$'+d.rev],['Expenses actual','$'+d.exp],['Geography','Unavailable']].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('sources').innerHTML=['Website/CMS local','Command Center local','Monitoring local','TV/Live local','Social local planner','Audience/Newsletter local','SEO local','Revenue local'].map(s=>`<div class="small">✅ ${s} records readable same-origin</div>`).join('')+['GA4','Search Console','Bing','Social APIs','Email provider','Streaming provider'].map(s=>`<div class="small">⚠️ ${s}: not connected — missing-data warning</div>`).join('');
+ $('sections').innerHTML=[
+  ['Website','Visitors/unique/pageviews/time/most-read/sources/devices/geo/landing/exit: Unavailable until GA4/domain. Daily/weekly/monthly/yearly selector ready.'],
+  ['Editorial','Drafted/local CMS '+d.cms.length+' • Published local '+d.published+' • Workflow '+d.workflow.length+' • Corrections/feedback '+d.feedback.length+' • Turnaround/fact-check from workflow records.'],
+  ['Social','YouTube/Facebook/Instagram/TikTok/X followers/views/impressions/engagement/shares/comments/retention/completion: Unavailable until authorized APIs. Planned posts local '+d.social.length+'.'],
+  ['Video/Broadcast','TV bulletins '+d.tvBul.length+' • Segments '+d.tvSeg.length+' • Live schedules '+d.liveBul.length+' • Recordings '+d.liveRec.length+' • Views/watch/completion/live viewers Unavailable.'],
+  ['Audience Geography','Country/region/size/patterns/categories/language/returning: Unavailable, privacy aggregates only.'],
+  ['SEO','Organic/impressions/clicks/CTR/position/indexed/keywords/errors/trends: Unavailable until Search Console. SEO records local '+d.seo.length+'.'],
+  ['Newsletter','Subscribers local '+d.subs.length+' • Unsubscribes '+d.subs.filter(s=>s.status==='Unsubscribed').length+' • Delivery/open/click Unavailable until email provider; privacy limits noted.'],
+  ['Business','Actual revenue $'+d.rev+' • Expenses $'+d.exp+' • P/L $'+(d.rev-d.exp)+' • Growth/forecast separate estimates only.']
+ ].map(x=>`<div class="item"><b>${x[0]}</b><br><span class="small">${x[1]}</span></div>`).join('');
+ $('kpis').innerHTML=kpis.map(k=>`<div class="small">${k.area}: <b>${k.name}</b> — Actual ${k.actual} / Target ${k.target} (${k.target?Math.round(k.actual/k.target*100):0}%)</div>`).join('')||'<p class="small">No KPIs configured. Targets are not results.</p>';
+ $('reliability').innerHTML='<p class="small">Central model: local module records with source labels. Duplicate/missing-data warnings shown for unconnected APIs. Sync history in audit. No credentials in frontend.</p>';
+ renderHistory();
+}
+render();
+</script></body></html>

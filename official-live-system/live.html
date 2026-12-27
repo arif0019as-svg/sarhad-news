@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SARHAD NEWS — Live Streaming & Digital Broadcasting</title>
+<style>body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f6f9;color:#282a2b}header{background:#0b1f3a;color:#fff;padding:16px 5%;display:flex;gap:14px;align-items:center}header img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px}main{max-width:1250px;margin:auto;padding:22px}h1{margin:0}.tag{color:#ffb3ba}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:12px 0}.num{font-size:26px;font-weight:900;color:#cc0c21}input,select,textarea,button{padding:10px;border:1px solid #ccd;border-radius:8px;margin:4px}button{background:#cc0c21;color:#fff;border:0;font-weight:700;cursor:pointer}.ghost{background:#0b1f3a}.item{border-left:6px solid #cc0c21;background:#f8f9fb;padding:12px;margin:10px 0;border-radius:8px}.small{color:#5c6063;font-size:14px}.warn{background:#fff3f3;border:1px solid #f3b3ba;padding:12px;border-radius:10px}.screen{background:#000;color:#fff;border-radius:14px;overflow:hidden;position:relative}.screen img{width:100%;display:block;opacity:.92}.screen .label{position:absolute;top:12px;left:12px;background:#cc0c21;padding:6px 12px;border-radius:6px;font-weight:900}.screen .lower{position:absolute;left:0;right:0;bottom:0;background:#000c;padding:12px}.mod{display:inline-block;background:#0b1f3a;color:#fff;padding:10px 14px;border-radius:10px;margin:4px;text-decoration:none;font-weight:700}video{width:100%;border-radius:14px;background:#000}@media(max-width:800px){.cols{grid-template-columns:1fr}main{padding:12px}}</style></head>
+<body><header><img src="logo.png" alt="SARHAD NEWS logo"><div><h1>SARHAD NEWS</h1><div class="tag">Live Streaming & Digital Broadcasting — Facts First. The World Informed.</div></div></header>
+<main>
+<div class="warn"><b>Streaming NOT operational yet:</b> no provider/RTMP/HLS/WebRTC/OBS connection tested, no stream keys in frontend, no active live broadcast claimed. Preview/program below are <b>simulated preparation screens</b>. Genuine live only after authorized provider connection + test broadcast confirms.</div>
+<section class="card"><select id="role"><option>Founder / Broadcaster</option><option>Editor</option><option>Producer</option><option>Viewer</option></select><span class="small">Only Founder/Editor authorize broadcast. Emergency termination available.</span>
+<button class="ghost" onclick="emergencyStop()">⛔ Emergency stream termination</button></section>
+<section class="grid" id="stats"></section>
+<section class="cols">
+<div class="card"><h2>Preview Screen (Simulated)</h2><div class="screen"><img src="studio.jpg"><div class="label">PREVIEW — NOT LIVE</div><div class="lower"><b id="previewHeadline">SARHAD NEWS World Update</b><br><span class="small" style="color:#ddd">Lower-third • Ticker • Breaking banner ready</span></div></div>
+<select id="videoSource"><option>Orbital Studio background</option><option>Presenter camera (not connected)</option><option>Video playback file</option><option>Opening sequence</option><option>Closing sequence</option></select>
+<select id="audioSource"><option>Presenter microphone (not connected)</option><option>Video audio</option><option>Studio music</option></select>
+<input id="headline" placeholder="Headline graphic text" oninput="document.getElementById('previewHeadline').textContent=this.value"></div>
+<div class="card"><h2>Program Output (Simulated)</h2><div class="screen"><img src="studio.jpg"><div class="label" id="programLabel">PROGRAM — OFF AIR</div><div class="lower"><b>SARHAD NEWS</b> • Facts First. The World Informed.</div></div>
+<p class="small">Graphics: opening/closing, headline, lower-thirds, ticker, breaking banners from official TV set.</p>
+<a class="mod" href="../official-tv-system/tv.html" target="_blank">TV Production</a><a class="mod" href="../official-command-center/command.html" target="_blank">Command Center</a><a class="mod" href="../official-website/videos.html" target="_blank">Video Portal</a><a class="mod" href="../official-cms-admin/admin.html" target="_blank">CMS</a><a class="mod" href="../official-social-dashboard/social.html" target="_blank">Social Dashboard</a></div>
+</section>
+<section class="card"><h2>Streaming Technology Architecture</h2><p class="small">Prepared integration points: <b>RTMP input</b> (OBS Studio compatible), <b>HLS delivery</b> website player, <b>WebRTC</b> low-latency interviews where required, configurable authorized providers. Stream keys/credentials server-side encrypted only, never frontend. Status: <b>Pending provider connection + test</b>.</p>
+<div id="platforms"></div></section>
+<section class="card"><h2>Live Bulletin Scheduling</h2>
+<select id="bType"><option>Morning News</option><option>Afternoon News</option><option>Evening News</option><option>Nightly News</option><option>Special News Bulletin</option><option>Breaking News Special</option><option>Live Interview</option><option>Special Report</option></select>
+<input id="bTitle" placeholder="Programme title"><input id="bWhen" type="datetime-local"><select id="bTz"><option>America/Los_Angeles</option><option>Asia/Karachi (PKT)</option><option>UTC</option></select>
+<input id="bDuration" type="number" placeholder="Minutes"><input id="bProduction" placeholder="Assigned production">
+<select id="bStatus"><option>Scheduled</option><option>Preparing</option><option>Ready — pending stream test</option><option>Completed recording</option><option>Cancelled</option></select>
+<button onclick="saveBroadcast()">Schedule broadcast</button><div id="broadcasts"></div></section>
+<section class="card"><h2>Broadcast Preparation Checklist</h2><div id="checklist"></div>
+<button onclick="authorize()">Authorize broadcast preparation</button><div id="authOut"></div>
+<p class="small">Unauthorized broadcasts prevented. Even after checklist, genuine provider test required before LIVE.</p></section>
+<section class="card"><h2>Live Breaking News Workflow</h2><p class="small">Lead → Verification → Editorial Assessment → Script Approval → Broadcast Preparation → Authorized Live Broadcast → Updates/Corrections. Unverified never shown as confirmed.</p>
+<input id="breakTitle" placeholder="Breaking lead title" style="width:60%"><select id="breakStatus"><option>Breaking Lead</option><option>Verification</option><option>Editorial Assessment</option><option>Script Approval</option><option>Broadcast Preparation</option><option>Authorized Live Broadcast (provider confirmed only)</option><option>Updates/Corrections</option></select>
+<button onclick="saveBreaking()">Record workflow</button><div id="breaking"></div></section>
+<section class="card"><h2>Website Live News Player</h2>
+<video id="player" controls poster="studio.jpg" playsinline></video>
+<p><b id="playerTitle">No live programme</b> — <span id="playerStatus">OFF AIR</span></p>
+<p class="small">No live stream is available. Watch recorded SARHAD NEWS content in the Video News portal. Captions shown when available. Play/pause, volume, full-screen and responsive layout supported by player controls.</p>
+<input id="hlsUrl" placeholder="Authorized HLS playback URL (public, no stream key)" style="width:70%"><button class="ghost" onclick="loadPlayer()">Load test playback</button></section>
+<section class="card"><h2>Recording & Archive</h2>
+<input id="recTitle" placeholder="Recording title"><input id="recDesc" placeholder="Description"><input id="recFile" type="file" accept="video/*"><input id="recThumb" type="file" accept="image/*">
+<select id="recStatus"><option>Recorded</option><option>Captioning</option><option>Approved recording</option><option>Published recording (confirmed)</option><option>Archived</option></select>
+<button onclick="saveRecording()">Save recording</button><div id="recordings"></div></section>
+<section class="card"><h2>Stream Health & Audience Analytics</h2><div id="health"></div>
+<p class="small">Connection/resolution/frame-rate/audio/interruptions/encoding/playback monitoring and live viewers/views/duration/engagement/platform comparison only from connected provider data with source + period. Currently: <b>not connected, no statistics invented</b>.</p></section>
+<section class="card"><h2>Security & Audit</h2><p class="small">Secure broadcaster auth, roles, protected stream keys, encrypted credentials, authorization, sessions, emergency termination, backups require production backend. Local audit below.</p><div id="history"></div></section>
+</main>
+<script>
+const CHECKS=['Approved rundown','Approved scripts','Verified news information','Audio check','Video check','Graphics check','Copyright/licensing review','Streaming connection check','Final editorial authorization'];
+const PLATFORMS=['YouTube Live','Facebook Live','Website live player','Other compatible service'];
+let broadcasts=JSON.parse(localStorage.getItem('sarhad-live-broadcasts')||'[]');
+let breaking=JSON.parse(localStorage.getItem('sarhad-live-breaking')||'[]');
+let recordings=JSON.parse(localStorage.getItem('sarhad-live-recordings')||'[]');
+let logs=JSON.parse(localStorage.getItem('sarhad-live-logs')||'[]');
+const $=id=>document.getElementById(id);
+CHECKS.forEach(c=>$('checklist').innerHTML+=`<label class="small"><input type="checkbox" class="check"> ${c}</label><br>`);
+$('platforms').innerHTML=PLATFORMS.map(p=>`<div class="item"><b>${p}</b> — Status: <b>Not connected</b> • Configure separately via authorized OAuth/provider server-side • Viewers: —</div>`).join('');
+function persist(){localStorage.setItem('sarhad-live-broadcasts',JSON.stringify(broadcasts));localStorage.setItem('sarhad-live-breaking',JSON.stringify(breaking));localStorage.setItem('sarhad-live-recordings',JSON.stringify(recordings));localStorage.setItem('sarhad-live-logs',JSON.stringify(logs))}
+function log(a){logs.unshift(new Date().toISOString()+' — '+a);persist()}
+function isEditor(){return ['Founder / Broadcaster','Editor'].includes($('role').value)}
+function saveBroadcast(){if(!$('bTitle').value.trim())return alert('Programme title required.');broadcasts.unshift({type:$('bType').value,title:$('bTitle').value,when:$('bWhen').value,tz:$('bTz').value,duration:$('bDuration').value,production:$('bProduction').value,status:$('bStatus').value});log('Broadcast scheduled: '+$('bTitle').value);persist();render()}
+function authorize(){
+ if(!isEditor())return alert('Blocked: unauthorized broadcast.');
+ const done=[...document.querySelectorAll('.check:checked')].length;
+ if(done<CHECKS.length)return alert('Blocked: preparation checklist '+done+'/'+CHECKS.length);
+ $('authOut').innerHTML='<div class="warn">✅ Preparation authorized. <b>Still OFF AIR</b> until genuine provider connection + test broadcast confirms live.</div>';
+ log('Broadcast preparation authorized (still off air pending provider test)');render();
+}
+function emergencyStop(){$('programLabel').textContent='PROGRAM — OFF AIR (EMERGENCY STOP)';$('playerStatus').textContent='OFF AIR';log('Emergency stream termination triggered');render();alert('Emergency termination recorded. Program OFF AIR.')}
+function saveBreaking(){
+ if($('breakStatus').value.includes('Authorized Live')&&!confirm('Has genuine provider confirmed live stream? Cancel if not.'))return alert('Blocked: live not claimed without provider confirmation.');
+ breaking.unshift({title:$('breakTitle').value,status:$('breakStatus').value,at:new Date().toISOString()});log('Breaking workflow '+$('breakStatus').value+': '+$('breakTitle').value);persist();render();
+}
+function loadPlayer(){
+ const url=$('hlsUrl').value.trim();if(!url)return alert('Enter authorized public HLS URL.');
+ if(/key|token|secret/i.test(url))return alert('Blocked: never put stream keys/secrets in frontend.');
+ $('player').src=url;$('playerTitle').textContent='Test playback';$('playerStatus').textContent='TEST PLAYBACK — not claimed live';log('Test playback loaded');render();
+}
+function saveRecording(){const f=$('recFile').files[0];recordings.unshift({title:$('recTitle').value,desc:$('recDesc').value,file:f?f.name:'',status:$('recStatus').value,date:new Date().toISOString().slice(0,10)});log('Recording '+$('recStatus').value+': '+$('recTitle').value);persist();render()}
+function render(){
+ $('stats').innerHTML=[['Streaming status','OFF AIR'],['Upcoming broadcasts',broadcasts.length],['Scheduled bulletins',broadcasts.filter(b=>b.status==='Scheduled').length],['Active sessions',0],['Preparation',document.querySelectorAll('.check:checked').length+'/'+CHECKS.length],['Video source',$('videoSource').value.split('(')[0]],['Stream health','Not connected'],['Recent broadcasts',recordings.length],['Technical alerts',logs.filter(h=>h.includes('Emergency')).length]].map(x=>`<div class="card"><div class="num">${x[1]}</div>${x[0]}</div>`).join('');
+ $('broadcasts').innerHTML=broadcasts.map(b=>`<div class="item"><b>${b.title}</b> — ${b.type} — ${b.status}<br><span class="small">${b.when} ${b.tz} • ${b.duration} min • Production ${b.production}</span></div>`).join('')||'<p class="small">No broadcasts scheduled.</p>';
+ $('breaking').innerHTML=breaking.map(b=>`<div class="item"><b>${b.title}</b> — ${b.status}<br><span class="small">${b.at}</span></div>`).join('')||'<p class="small">No breaking workflow records.</p>';
+ $('recordings').innerHTML=recordings.map(r=>`<div class="item">🎬 <b>${r.title}</b> — ${r.status}<br><span class="small">${r.date} • ${r.desc} • ${r.file}</span></div>`).join('')||'<p class="small">No recordings archived.</p>';
+ $('health').innerHTML='<p class="small">Connection: not connected • Resolution/frame rate/audio: — • Interruptions/encoding/playback errors: no genuine monitoring yet • Alerts only from real monitoring.</p>';
+ $('history').innerHTML=logs.slice(0,40).map(h=>`<div class="small">${h}</div>`).join('')||'<p class="small">No audit history.</p>';
+}
+document.querySelectorAll('.check').forEach(c=>c.onchange=render);
+render();
+</script></body></html>
